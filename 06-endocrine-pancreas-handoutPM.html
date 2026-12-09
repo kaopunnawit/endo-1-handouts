@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endocrine pancreas · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Endocrine pancreas</h1>
+  <p class="meta">Thasinas Dissayabutra, MD, PhD · Pakkapon Rattanachaisit, MD, MSc · Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 120369 Endocrine pancreas Physiology อจฐสิณัส.pdf (61 pages, PDF page numbering used)</p>
+  <p class="meta">22 topics · 54 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/06-endocrine-pancreas-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m3 0h2m1 0h2m2 0h2m1 0h2m1 0h2m5 0h7m-37 1h1m5 0h1m4 0h2m1 0h2m1 0h1m3 0h2m4 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m4 0h4m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h6m1 0h1m1 0h2m3 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h4m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h2m4 0h2m1 0h1m1 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h4m4 0h1m3 0h3m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m2 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h5m-35 1h2m1 0h3m3 0h2m1 0h2m1 0h4m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-33 1h1m2 0h1m1 0h3m1 0h1m1 0h1m10 0h3m4 0h1m1 0h3m-37 1h3m2 0h1m1 0h1m3 0h4m1 0h1m3 0h2m2 0h1m1 0h1m1 0h2m1 0h3m2 0h1m-34 1h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h2m5 0h3m2 0h2m1 0h5m-37 1h2m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1m4 0h1m2 0h1m3 0h1m-36 1h1m2 0h1m1 0h3m4 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h5m1 0h2m-35 1h1m2 0h1m6 0h1m1 0h3m1 0h4m6 0h1m1 0h3m3 0h1m-34 1h2m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m1 0h1m1 0h3m-34 1h1m3 0h2m1 0h1m1 0h4m2 0h3m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m-35 1h6m3 0h1m4 0h1m2 0h1m1 0h1m1 0h1m4 0h2m1 0h2m2 0h3m-37 1h1m1 0h1m1 0h2m6 0h4m4 0h2m4 0h2m1 0h3m1 0h1m2 0h1m-37 1h3m1 0h1m1 0h2m2 0h2m1 0h3m1 0h2m3 0h1m2 0h2m2 0h2m1 0h1m1 0h1m-35 1h1m1 0h2m1 0h1m2 0h1m5 0h1m1 0h6m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m-36 1h2m3 0h2m8 0h1m2 0h1m1 0h2m5 0h3m1 0h3m1 0h2m-36 1h2m2 0h1m2 0h2m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h2m-32 1h2m1 0h1m1 0h3m4 0h1m2 0h1m1 0h6m1 0h2m1 0h1m1 0h3m-37 1h2m5 0h2m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m4 0h1m2 0h1m1 0h1m-34 1h1m1 0h1m3 0h2m1 0h2m1 0h1m2 0h1m4 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-37 1h1m3 0h2m5 0h3m1 0h2m2 0h6m4 0h1m1 0h3m-34 1h1m1 0h1m1 0h3m1 0h4m1 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h6m1 0h1m1 0h1m-29 1h2m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h7m4 0h1m2 0h3m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h2m2 0h1m2 0h1m2 0h4m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m2 0h8m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h5m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m3 0h1m2 0h3m1 0h1m3 0h4m-37 1h1m5 0h1m5 0h2m1 0h2m1 0h1m1 0h5m3 0h1m1 0h1m1 0h2m2 0h1m-37 1h7m1 0h2m1 0h1m5 0h1m6 0h3m2 0h1m2 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Islet cell types and the two metabolic states</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Insulin synthesis and receptor</td><td>8–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Glucose transporters and timing of insulin action</td><td>10–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Insulin and carbohydrate metabolism in muscle and liver</td><td>12–14</td><td>5</td></tr>
+    <tr><td>5</td><td>Insulin and fat and protein metabolism</td><td>15–17</td><td>6</td></tr>
+    <tr><td>6</td><td>Insulin effects tissue by tissue</td><td>18–21</td><td>7</td></tr>
+    <tr><td>7</td><td>Mechanism of insulin secretion from the B cell</td><td>22–23</td><td>8</td></tr>
+    <tr><td>8</td><td>Time course and regulators of insulin secretion</td><td>24–25</td><td>10</td></tr>
+    <tr><td>9</td><td>Incretins and the incretin effect</td><td>26–27</td><td>11</td></tr>
+    <tr><td>10</td><td>Insulin and potassium, and the fed and fasting states</td><td>28–29</td><td>12</td></tr>
+    <tr><td>11</td><td>Insulin resistance</td><td>30–31</td><td>13</td></tr>
+    <tr><td>12</td><td>Resistance mechanisms and insulin sensitizers</td><td>32–33</td><td>14</td></tr>
+    <tr><td>13</td><td>Glucagon synthesis, receptor signalling and overview</td><td>35–37</td><td>15</td></tr>
+    <tr><td>14</td><td>Glucagon effects on glucose and lipid metabolism</td><td>38–39</td><td>16</td></tr>
+    <tr><td>15</td><td>Glucagon effects on protein metabolism and other actions</td><td>40–42</td><td>17</td></tr>
+    <tr><td>16</td><td>Regulation of glucagon secretion</td><td>43–44</td><td>18</td></tr>
+    <tr><td>17</td><td>Somatostatin: source, actions and regulation</td><td>46–49</td><td>19</td></tr>
+    <tr><td>18</td><td>Pancreatic polypeptide and hormone interaction in the islet</td><td>51–52</td><td>20</td></tr>
+    <tr><td>19</td><td>Other hormones, GLP-1 and DPP-4, and glucose-raising synergy</td><td>53–54</td><td>21</td></tr>
+    <tr><td>20</td><td>Diabetes mellitus: definition and the two types</td><td>56–57</td><td>22</td></tr>
+    <tr><td>21</td><td>Diabetes complications and ketoacidosis</td><td>58–59</td><td>23</td></tr>
+    <tr><td>22</td><td>Somatostatinoma and PPoma in MEN-1</td><td>60</td><td>24</td></tr>
+    <tr><td></td><td>Summary: insulin and its secretion</td><td>3–33</td><td>25</td></tr>
+    <tr><td></td><td>Summary: glucagon, somatostatin, pancreatic polypeptide and diabetes</td><td>35–60</td><td>26</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 1 of 22</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Islet cell types and the two metabolic states</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="06-endocrine-pancreas-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="06-endocrine-pancreas-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="06-endocrine-pancreas-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="06-endocrine-pancreas-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Cell types of the islets <small>p3–4</small></h2>
+<ul>
+<li>Islets of Langerhans are collections of cells, scattered through the pancreas but more in the <span class="k">tail</span>.</li>
+<li>Four distinct cell types: A, B, D and F.</li>
+<li>A cells (20%) make <span class="k">glucagon</span>; B cells (60–75%) make <span class="k">insulin</span> and amylin.</li>
+<li>D cells (10%) make <span class="k">somatostatin</span>; F cells (PP cells) make pancreatic polypeptide.</li>
+</ul>
+<h2>Fed and fasting state <small>p5–6</small></h2>
+<ul>
+<li>The fed state belongs to the hormone that:<ul><li>↑ glucose utilization ({glycolysis})</li><li>↑ glucose storage ({glycogenesis})</li><li>↑ fat synthesis ({lipogenesis})</li><li>↑ protein synthesis and glucose uptake</li></ul></li>
+<li>The fasting state belongs to the hormone that:<ul><li>↑ glucose synthesis ({gluconeogenesis})</li><li>↑ glycogen breakdown ({glycogenolysis})</li><li>↑ fat breakdown ({lipolysis}) with {β-oxidation}</li><li>↑ protein breakdown and {ketogenesis}</li></ul></li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดผิด <span class="gloss">(Which pair is wrong?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Gamma cell- Ghrelin</span><span>B. Beta cell - insulin</span><span>C. Alpha cell - glucagon</span><span>D. PP cell - pancreatic polypeptide</span><span>E. Delta cell – SS</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Islet cells are A glucagon, B insulin, D somatostatin and F (PP) pancreatic polypeptide. Ghrelin is not an islet product in the lecture.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 2 of 22</span><span><b>Pages 8–9</b> · p. 3</span></div>
+  <h1>Insulin synthesis and receptor</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="06-endocrine-pancreas-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="06-endocrine-pancreas-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Synthesis <small>p8</small></h2>
+<ul>
+<li>Insulin gene → preproinsulin → proinsulin → mature insulin.</li>
+<li>Proinsulin loses its signal peptide.</li>
+<li>Mature insulin keeps A and B chains; the <span class="k">C-peptide</span> is released.</li>
+</ul>
+<h2>Receptor <small>p9</small></h2>
+<ul>
+<li><span class="k">IR-A</span> binds insulin and IGF-2; IR-B binds insulin.</li>
+<li>IR-B predominates in liver, skeletal muscle, kidney, adipose tissue and thyroid.</li>
+<li><span class="k">IR-A</span> predominates in foetal tissues, brain, intestine, placenta, ovary and cancers.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In a patient with severe hypoglycemia, which of the followings can be used for differential diagnosis between self-administered insulin overdose and a tumor that produces excess insulin? <span class="src">AC72</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Ghrelin</span><span>C. Glucagon</span><span>D. C peptide</span><span>E. Somatostatin</span></div></li>
+      <li>Which of the following pancreatic secretion has a receptor with four subunits, two of which have tyrosine kinase activity? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Glucagon</span><span>C. Trypsinogen</span><span>D. Somatostatin</span><span>E. Pancreatic lipase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Proinsulin splits into insulin plus C-peptide, so an insulin-secreting tumour raises C-peptide while injected insulin carries none (not in the handout).</p>
+    <p><b>2. A</b> The insulin receptor has two α and two β subunits, the β subunits carrying tyrosine kinase activity (Topic 3). Glucagon's receptor is G-protein coupled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 3 of 22</span><span><b>Pages 10–11</b> · p. 4</span></div>
+  <h1>Glucose transporters and timing of insulin action</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="06-endocrine-pancreas-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="06-endocrine-pancreas-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Glucose transporters <small>p10</small></h2>
+<ul>
+<li>Skeletal muscle uses <span class="k">GLUT4</span>; liver uses <span class="k">GLUT2</span>.</li>
+<li>Intestine uses <span class="k">GLUT2</span> with SGLT1; kidney uses GLUT1,2 with SGLT1,2.</li>
+</ul>
+<h2>Receptor action <small>p11</small></h2>
+<ul>
+<li>Two α and two β subunits, with <span class="k">tyrosine kinase</span> on the β subunits.</li>
+<li>Binding → <span class="k">autophosphorylation</span> → insulin receptor substrates (IRS) phosphorylate enzymes.</li>
+</ul>
+<h2>Timing of insulin action <small>p11</small></h2>
+<ul>
+<li>Seconds: ↑ transport of glucose, amino acids and <span class="k">K<sup>+</sup></span> into sensitive cells.</li>
+<li>Minutes: ↑ protein synthesis, ↓ protein degradation, activates ⟨glycogen synthase⟩, inhibits ⟨phosphorylase⟩.</li>
+<li>Hours: ↑ mRNAs for <span class="k">lipogenic</span> and other enzymes.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Glucose ขนส่งเข้ากระแสเลือดด้วยวิธีใด <span class="gloss">(By what route is glucose transported into the bloodstream?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Active transport ผ่าน GLUT2 transporter</span><span>B. Passive transport ผ่าน GLUT2 transporter</span><span>C. Passive transport ผ่าน GLUT4 transporter</span><span>D. Active transport ผ่าน Na glucose co transporter</span><span>E. Passive transport ผ่าน Na glucose co transporter</span></div></li>
+      <li>Which of the following is correct regarding transport of glucose into tissues and cells? <span class="src">AC73</span>
+        <div class="opts"><span>A. Adipose tissue : insulin sensitive, Active transport</span><span>B. Red blood cells : insulin insensitive, Active transport</span><span>C. Renal tubular cells : insulin insensitive, Active transport</span><span>D. Most of neuronal cells : insulin sensitive, facilitated diffusion</span><span>E. Intestine epithelium : insulin insensitive, facilitated diffusion</span></div></li>
+      <li>Which is the next molecular action after insulin binds to its receptor on the target cell? <span class="src">AC79</span>
+        <div class="opts"><span>A. Dimerization</span><span>B. Phosphorylation</span><span>C. Activation of PPAR-γ</span><span>D. Detachment of G protein subunits</span><span>E. Activation of gated ion channels</span></div></li>
+      <li>What is the most important function of insulin in lowering blood sugar levels after binding with the receptors? <span class="src">AC80</span>
+        <div class="opts"><span>1. Increased expression of glucose receptor on target cell membrane</span><span>2. Inhibit lipogenesis and promote ketogenesis</span><span>3. Promote glycogenolysis in the liver</span><span>4. Decreased glycolysis in tissue</span><span>5. Increased ureagenesis from amino acid metabolism</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Glucose leaves liver and gut cells through GLUT2 by passive diffusion (passive is not in the handout); SGLT is the uptake route. Recall note: the MDCU70 key picks D (active transport through the Na-glucose cotransporter).</p>
+    <p><b>2. C</b> Kidney tubule glucose reabsorption uses SGLT, active and insulin independent. Adipose cells use insulin-driven GLUT4, facilitated diffusion, so A fails (not in the handout).</p>
+    <p><b>3. B</b> Binding makes the receptor's β subunits autophosphorylate. The receptor is already a linked α2β2 unit, so dimerization is not the next step.</p>
+    <p><b>4. 1</b> Insulin's main glucose-lowering action is faster glucose transport into cells by GLUT4 at the membrane; it ↓ glycogenolysis and ketogenesis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 4 of 22</span><span><b>Pages 12–14</b> · p. 5</span></div>
+  <h1>Insulin and carbohydrate metabolism in muscle and liver</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="06-endocrine-pancreas-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="06-endocrine-pancreas-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="06-endocrine-pancreas-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Overall effect <small>p12</small></h2>
+<ul>
+<li>Insulin ↑ uptake, storage and use of glucose, especially in <span class="k">muscles, liver, adipose tissue</span>.</li>
+<li>↑ glucose phosphorylation, {glycogenesis}, {glycolysis}, ⟨pyruvate dehydrogenase⟩ activity.</li>
+<li>↓ {gluconeogenesis} and {glycogenolysis}.</li>
+</ul>
+<h2>In muscle <small>p13</small></h2>
+<ul>
+<li>↑ glucose uptake through <span class="k">GLUT4</span>.</li>
+<li>Excess glucose is stored as <span class="k">muscle glycogen</span>.</li>
+</ul>
+<h2>In liver <small>p14</small></h2>
+<ul>
+<li>Inactivates liver ⟨phosphorylase⟩, which prevents glycogen breakdown.</li>
+<li>Enhances <span class="k">⟨glucokinase⟩</span>, so more glucose is phosphorylated and trapped in cells.</li>
+<li>Enhances ⟨glycogen synthase⟩, so more glycogen is made.</li>
+<li>Excess glucose → fatty acids → TG in VLDL → adipose tissue.</li>
+<li>Inhibits {gluconeogenesis}.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Decreased glycogenolysis in liver Which of the liver’s response to insulin that leads to increased hepatic uptake of glucose? <span class="src">AC79</span>
+        <div class="opts"><span>A. Signaling to increase insulin secretion</span><span>B. Decreased glycogenolysis</span><span>C. Increased glycolysis and glycogenesis</span><span>D. Increased attachment of GLUT4 receptors</span><span>E. Increased cotransport of glucose with potassium ions</span></div></li>
+      <li>The lack of insulin causes what event in the liver? <span class="src">AC74</span>
+        <div class="opts"><span>A. decreased activity of HSL</span><span>B. decreased gluconeogenesis from lactate</span><span>C. decreased 3-hydroxyhyperbutylate formation</span><span>D. increased hepatic gluconeogenesis</span><span>E. increased activity of LPL</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Insulin raises ⟨glucokinase⟩ and ⟨glycogen synthase⟩ activity, so liver glucose is phosphorylated, used and stored. Recall note: the long key gives C, B, judging B (↓ glycogenolysis) better.</p>
+    <p><b>2. D</b> Without insulin the liver loses its brake, so {gluconeogenesis} rises. ⟨Hormone-sensitive lipase⟩ and ketone formation rise, while ⟨lipoprotein lipase⟩ is no longer activated.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 5 of 22</span><span><b>Pages 15–17</b> · p. 6</span></div>
+  <h1>Insulin and fat and protein metabolism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="06-endocrine-pancreas-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="06-endocrine-pancreas-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="06-endocrine-pancreas-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Insulin and fat <small>p15</small></h2>
+<ul>
+<li>Promotes glucose utilization and spares fat as energy.</li>
+<li>↑ TG synthesis; liver sends fatty acids as TG in VLDL to adipose tissue.</li>
+<li>Activates <span class="k">⟨lipoprotein lipase⟩</span> on adipose capillary walls, splitting TG into fatty acids for uptake.</li>
+<li>Inhibits <span class="k">⟨hormone-sensitive lipase⟩</span>, so less TG breaks down.</li>
+</ul>
+<h2>Insulin deficiency <small>p16</small></h2>
+<ul>
+<li><span class="k">⟨Hormone-sensitive lipase⟩</span> is activated → TG hydrolysis → fatty acids, the main fuel of every cell except brain.</li>
+<li>Excess fatty acids → cholesterol and lipoproteins → ↑ atherosclerosis.</li>
+<li>Excess fatty acids in liver → ↑ {β-oxidation} → ↑ acetoacetic acid → β-hydroxybutyrate and acetone → <span class="k">ketoacidosis</span>.</li>
+</ul>
+<h2>Insulin and protein <small>p17</small></h2>
+<ul>
+<li>↑ amino acid transport into cells.</li>
+<li>Inhibits <span class="k">protein breakdown</span>.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 47-year-old man is diagnosed with a rare neoplastic condition in the pancreas called insulinoma. Which of these mechanisms shouldn’t be true in this condition? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased glucose uptake into muscles and adipose tissues</span><span>B. Hormone-induced hypokalemia</span><span>C. Increased release of beta-hydroxybutyrate</span><span>D. Decreased function of phosphofructokinase-1</span></div></li>
+      <li>Which of the following is most likely to occur if we inject a substance which destroy pancreatic B cells? <span class="src">AC73</span>
+        <div class="opts"><span>A. falls in plasma PH</span><span>B. falls in glucagon</span><span>C. rise in C peptide</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Excess insulin suppresses lipolysis and ketogenesis, so β-hydroxybutyrate does not rise. Recall note: D (↓ PFK-1) also contradicts the lecture, since insulin activates glycolytic enzymes.</p>
+    <p><b>2. A</b> Losing B cells means no insulin: unrestrained fat breakdown makes ketone bodies, a metabolic acidosis, so plasma pH falls. Glucagon rises, C-peptide falls.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 6 of 22</span><span><b>Pages 18–21</b> · p. 7</span></div>
+  <h1>Insulin effects tissue by tissue</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="06-endocrine-pancreas-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="06-endocrine-pancreas-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="06-endocrine-pancreas-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="06-endocrine-pancreas-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Liver <small>p18, p21</small></h2>
+<ul>
+<li>↑ glucose uptake, glucose utilization, triglyceride synthesis, protein synthesis and glycogen synthesis.</li>
+<li>↓ gluconeogenesis, glycogenolysis, lipolysis, protein catabolism, <span class="k">ureagenesis</span> and ketogenesis.</li>
+</ul>
+<h2>Muscle <small>p19, p21</small></h2>
+<ul>
+<li>↑ glucose uptake (GLUT4 transport), glucose utilization, protein synthesis and glycogen synthesis.</li>
+<li>↓ glycogenolysis and protein catabolism.</li>
+</ul>
+<h2>Adipose tissue <small>p20, p21</small></h2>
+<ul>
+<li>↑ glucose uptake (GLUT4 transport).</li>
+<li>↑ triglyceride synthesis: ↑ lipoprotein lipase → ↑ uptake of fatty acids.</li>
+<li>↓ lipolysis through ↓ hormone-sensitive lipase.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which organ/tissue is increased glucose intake by insulin? <span class="src">AC74</span>
+        <div class="opts"><span>A. All tissue</span><span>B. Skeletal muscle</span></div></li>
+      <li>A 22-year-old woman presents with a recurrent vaginal candidiasis that is a refractory to nystatin treatment. Diabetes screening shows elevated fasting blood glucose, and the patient is started on 25 units of insulin per day. Which aspect of glucose transport is enhanced by insulin? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Transport into the brain</span><span>B. Transport into adipocytes</span><span>C. Transport through the intestinal mucosa</span><span>D. Transport against a concentration gradient</span><span>E. Transport across the tubular epithelium of the kidney</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Skeletal muscle takes up more glucose through insulin-driven GLUT4. “All tissue” is too broad: the lecture names muscle, liver and adipose tissue.</p>
+    <p><b>2. B</b> Insulin moves GLUT4 to the membrane of adipocytes and muscle cells. Glucose entry to brain, gut and tubule is insulin independent (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 7 of 22</span><span><b>Pages 22–23</b> · p. 8</span></div>
+  <h1>Mechanism of insulin secretion from the B cell</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="06-endocrine-pancreas-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="06-endocrine-pancreas-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Glucose sensing <small>p22–23</small></h2>
+<ul>
+<li>Blood glucose is the major control of insulin secretion from B cells.</li>
+<li>Glucose enters through <span class="k">GLUT2</span>.</li>
+<li>⟨Glucokinase⟩ makes glucose-6-phosphate, the <span class="k">rate-limiting step</span>.</li>
+<li>Oxidation of glucose-6-phosphate → ↑ ATP (↑ ATP/ADP).</li>
+</ul>
+<h2>Channel coupling <small>p22–23</small></h2>
+<ul>
+<li>↑ ATP closes the <span class="k">ATP-sensitive K<sup>+</sup> channel</span>.</li>
+<li>Membrane depolarization opens the Ca<sup>2+</sup> channel.</li>
+<li>Ca<sup>2+</sup> entry → <span class="k">exocytosis</span> of insulin granules.</li>
+<li>Sulfonylurea drugs block the <span class="k">ATP-sensitive K<sup>+</sup> channel</span>.</li>
+</ul>
+<h2>Other signals <small>p22–23</small></h2>
+<ul>
+<li>Glucagon, GIP, GLP-1 (via incretin receptors and cAMP) and acetylcholine ↑ insulin secretion in the presence of glucose.</li>
+<li>Somatostatin and norepinephrine inhibit insulin secretion.</li>
+</ul>
+<div class="aid"><p>[USMLE] Sulfonylureas close the β-cell K<sup>+</sup> channel and raise insulin release, so they work only while β cells function; hypoglycemia is the classic adverse effect.</p></div>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following receptors or transporters is primarily responsible for glucose sensing in pancreatic beta cells (site A)? <span class="src">AC81</span>
+        <div class="opts"><span>A. GLUT4</span><span>B. GLUT2</span><span>C. SGLT2</span><span>D. Glucagon receptor</span><span>E. ATP-sensitive potassium (K⁺) channel</span></div></li>
+      <li>Which of the following events occur during the initiation of insulin releasing? <span class="src">AC77</span>
+        <div class="opts"><span>A. Activation of AMK causing increased intracellular AMP</span><span>B. Hyperpolarization of cell membrane</span><span>C. Increasing intracellular Ca++ level</span><span>D. Activation of ATP sensitive-K+ channel</span><span>E. Increasing ATP utilizing pathway</span></div></li>
+      <li>An in vitro study on the induction of insulin release from beta cells of islets of Langerhans showed that glucose, arginine and sulfonylurea were able to inhibit insulin secretion. Then substance Z was added into each experiment and found that Z was able to reduce the action of glucose and sulfonylurea but did not affect the action of arginine. Which of following is the most likely the mechanism of action of Z? <span class="src">AC75</span>
+        <div class="opts"><span>A. Inhibit calcium transport into cell</span><span>B. Increase calcium transport into cell</span><span>C. Act as ATP-sensitive potassium channel opener</span><span>D. Act as ATP-sensitive potassium channel blocker</span><span>E. Make the cytoplasmic site of membrane more negative charge</span></div></li>
+      <li>Substance Z can inhibit diazoxide’s action. Which is the function of substance Z? <span class="src">AC76 · AC78</span>
+        <div class="opts"><span>A. Reduce ATP/ADP ratio</span><span>B. Increase ATP/ADP ratio</span><span>C. Inhibit calcium channel</span><span>D. Make cytoplasmic site of cell membrane more positive</span><span>E. Activate Protein kinase A</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> GLUT2 admits glucose to the B cell. The K<sup>+</sup> channel only responds later to ATP; GLUT4 is the muscle and fat transporter.</p>
+    <p><b>2. C</b> Glucose raises ATP, the K<sup>+</sup> channel closes, the membrane depolarizes and Ca<sup>2+</sup> rises. Hyperpolarization or an active K<sup>+</sup> channel would stop release.</p>
+    <p><b>3. C</b> Glucose and sulfonylurea act by closing the K<sup>+</sup> channel, so a channel opener (diazoxide, not in the handout) blocks both but not arginine. Recall note: the stem says the three agents “inhibit” insulin secretion; it presumably meant “stimulate”.</p>
+    <p><b>4. D</b> Diazoxide holds the K<sup>+</sup> channel open (hyperpolarized). Opposing it means depolarization, a more positive cytoplasmic side (diazoxide is not in the handout). Recall note: AC76 printed this in Thai; the AC78 modified version asks which agent inhibits diazoxide, and “positive charge around the membrane” fits it.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 7 of 22 (continued)</span><span><b>Pages 22–23</b> · p. 9</span></div>
+  <h1>Mechanism of insulin secretion from the B cell (continued)</h1>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Substance Z has the opposite effect of sulfonylurea; which is correct when administering substance Z? <span class="src">AC77</span>
+        <div class="opts"><span>A. Depolarization of Beta cells in pancreas</span><span>B. Excessive release of glucagon</span><span>C. Hypoglycemia</span><span>D. Rapid influx of Ca2+</span><span>E. Arginine can inhibit substance Z effect in Beta cells</span></div></li>
+      <li>Glucagon and GLP-1 have the most similar effect on which of the following? <span class="src">AC80</span>
+        <div class="opts"><span>1. Gastric emptying</span><span>2. Insulin secretion</span><span>3. Blood sugar</span><span>4. Glycogenolysis</span><span>5. Gluconeogenesis</span></div></li>
+    </ol>
+  </section>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B, E</b> Opposite to sulfonylurea means a channel opener: insulin release is blocked, lifting insulin's brake on glucagon, and arginine can overcome it.</p>
+    <p><b>2. 2</b> Glucagon and GLP-1 both ↑ insulin secretion in the presence of glucose. Gastric emptying is GLP-1 only; glycogenolysis and gluconeogenesis are glucagon only.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 8 of 22</span><span><b>Pages 24–25</b> · p. 10</span></div>
+  <h1>Time course and regulators of insulin secretion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="06-endocrine-pancreas-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="06-endocrine-pancreas-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Glucose and secretion <small>p24</small></h2>
+<ul>
+<li>Basal insulin secretion is <span class="k">40–50 units/day</span>.</li>
+<li>Rapid first phase: a surge from preformed insulin that fades within 5 to 10 minutes.</li>
+<li>Second phase: starts about 15 minutes later and lasts 2 to 3 hours.</li>
+<li>It combines release of stored insulin with synthesis and release of new insulin.</li>
+</ul>
+<h2>Factors that increase or decrease secretion <small>p25</small></h2>
+<ul>
+<li>Increase: blood glucose, free fatty acids, amino acids, GI hormones (gastrin, cholecystokinin, secretin, GIP, GLP-1), glucagon, growth hormone, cortisol, acetylcholine, β-adrenergic stimulation, insulin resistance, obesity, sulfonylurea drugs.</li>
+<li>Decrease: low blood glucose, fasting, <span class="k">somatostatin</span>, α-adrenergic activity and <span class="k">leptin</span>.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following does not increase insulin release? <span class="src">AC78</span>
+        <div class="opts"><span>A. Glucagon</span><span>B. Cortisol</span><span>C. Epinephrine</span><span>D. Glucagon-like peptide 1</span><span>E. Fatty acids</span></div></li>
+      <li>ข้อใดไม่กระตุ้นการหลั่ง insulin <span class="src">AC76</span>
+        <div class="opts"><span>A. Secretin</span><span>B. Leptin</span><span>C. GIP</span><span>D. GLP-1</span><span>E. Gastrin</span></div></li>
+      <li>สารใดต่อไปนี้ไม่มีฤทธิ์กระตุ้นการหลั่ง insulin <span class="gloss">(Which substance does not stimulate insulin secretion?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Glucose</span><span>B. Fatty acid</span><span>C. Amino acid</span><span>D. Somatostatin</span><span>E. Gut hormone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Catecholamines act mainly through α-adrenergic receptors, which decrease secretion; glucagon, cortisol, GLP-1 and fatty acids increase it (α dominance not in the handout).</p>
+    <p><b>2. B</b> Leptin is listed among the factors that decrease insulin secretion; secretin, GIP, GLP-1 and gastrin increase it.</p>
+    <p><b>3. D</b> Somatostatin lowers insulin secretion; glucose, fatty acids, amino acids and gut hormones raise it.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 9 of 22</span><span><b>Pages 26–27</b> · p. 11</span></div>
+  <h1>Incretins and the incretin effect</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="06-endocrine-pancreas-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="06-endocrine-pancreas-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Incretin hormones <small>p26</small></h2>
+<ul>
+<li>An incretin is a GI hormone that stimulates or helps stimulate secretion of pancreatic hormones (insulin, glucagon, PP, pancreatic somatostatin).</li>
+<li><span class="k">GLP-1</span> (glucagon-like peptide-1) comes from <span class="k">L cells</span> in the lower intestine (ileum and colon).</li>
+<li><span class="k">GIP</span> (gastric inhibitory peptide; glucose-dependent insulinotropic polypeptide) comes from <span class="k">K cells</span> in the upper small intestine (duodenum and jejunum).</li>
+<li>Gastrin, secretin and cholecystokinin (CCK) are also listed.</li>
+<li>They potentiate the action of oral glucose on insulin release, ahead of the absorbed nutrients.</li>
+</ul>
+<h2>Incretin effect <small>p27</small></h2>
+<ul>
+<li>Oral glucose gives a <span class="k">greater insulin response</span> than intravenous glucose.</li>
+<li>Plasma glucose is matched in both cases.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following causes higher insulin release when intake glucose orally than intravenous administration? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Glucagon-like peptide 1</span><span>B. Leptin</span><span>C. Ghrelin</span><span>D. Somatostatin</span><span>E. Pancreatic polypeptide</span></div></li>
+      <li>การให้น้ำตาลทางเลือดทำให้ insulin หลั่งน้อยกว่าการกินน้ำตาล เกี่ยวข้องกับฮอร์โมนใดน้อยที่สุด <span class="gloss">(Giving glucose into the blood makes less insulin come out than eating it; which hormone is least related?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. CCK</span><span>B. GLP</span><span>C. Leptin</span><span>D. Gastrin</span><span>E. Incretin</span></div></li>
+      <li>การที่กินกลูโคสเข้าไป กับการฉีดกลูโคสเข้ากระแสเลือด สามารถกระตุ้นการหลั่ง insulin ได้ต่างกันนั้น เกิดจากผลของฮอร์โมนใด <span class="gloss">(Why do oral glucose and IV glucose stimulate insulin secretion differently? Which hormone effect is it?)</span> <span class="src">AC71</span></li>
+      <li>(Case &amp; some choices by ChatGPT) A 45-year-old woman with a long-standing history of severe obesity and type 2 diabetes mellitus undergoes Roux-en-Y gastric bypass (RYGB) surgery after failing to achieve adequate weight loss through lifestyle and medical therapy. Three months post-surgery, she reports significant weight loss, markedly improved energy levels and reduced blood sugar levels. Her endocrinologist explains that, apart from weight loss, a specific hormone has increased after the surgery, contributing to better diabetic control. Which hormone is likely the cause? <span class="src">AC79</span>
+        <div class="opts"><span>A. GLP-1</span><span>B. Glucagon</span><span>C. Leptin</span><span>D. Ghrelin</span><span>E. Somatostatin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> GLP-1 is the incretin behind the effect. The AC78 printing also offered CCK, which the lecture lists as an incretin, but its key is GLP-1.</p>
+    <p><b>2. C</b> CCK, GLP, gastrin and incretin all drive the oral-over-IV advantage; leptin is not an incretin.</p>
+    <p><b>3.</b> Incretin: oral glucose releases GLP-1 and GIP from the gut, which boosts insulin beyond intravenous glucose. Recalled as a multiple-choice item whose options were lost.</p>
+    <p><b>4. A</b> GLP-1 is the incretin that raises insulin secretion. The surgery's own effect on it is not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 10 of 22</span><span><b>Pages 28–29</b> · p. 12</span></div>
+  <h1>Insulin and potassium, and the fed and fasting states</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="06-endocrine-pancreas-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="06-endocrine-pancreas-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Insulin and potassium <small>p28</small></h2>
+<ul>
+<li>Insulin stimulates <span class="k">⟨Na-K ATPase⟩</span> → ↑ K influx into cells.</li>
+<li>Insulin with IV glucose treats <span class="k">hyperkalemia</span> because of this effect.</li>
+<li>K depletion → ↓ insulin secretion: primary hyperaldosteronism can lead to diabetes and <span class="k">thiazide diuretics</span> worsen it.</li>
+</ul>
+<h2>Fed state <small>p29</small></h2>
+<ul>
+<li>Insulin ↑ after carbohydrate intake.</li>
+<li>Liver: ↑ glycogen synthesis, ↓ gluconeogenesis, ↑ de novo lipogenesis.</li>
+<li>Muscle: ↑ glucose transport and glycogen synthesis.</li>
+<li>Adipose tissue: ↓ lipolysis, ↑ TG.</li>
+</ul>
+<h2>Fasting state <small>p29</small></h2>
+<ul>
+<li>Insulin ↓.</li>
+<li>Liver: ↑ <span class="k">glycogenolysis</span> and ↑ gluconeogenesis, ↓ de novo lipogenesis.</li>
+<li>Adipose tissue: ↑ lipolysis → ↑ FA, ↓ TG.</li>
+</ul>
+<div class="aid"><p>[USMLE] High serum K<sup>+</sup>: IV insulin given with glucose shifts K<sup>+</sup> into cells, a temporizing step that lowers serum K<sup>+</sup> without removing it from the body.</p></div>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 70-year-old man was unconcious after he had insulin injection. Which of the following is mostly found if his blood is analyzed? <span class="src">AC75</span>
+        <div class="opts"><span>A. Hypokalemia</span><span>B. Hypocalcemia</span><span>C. Hyperglycemia</span><span>D. Hypermagnesemia</span><span>E. High level of c peptide</span></div></li>
+      <li>A patient with type 2 diabetes mellitus has well-controlled blood glucose on metformin. After starting a new antihypertensive medication, their blood glucose levels increase. Which of the following drugs is most likely responsible? <span class="src">AC81</span>
+        <div class="opts"><span>A. Alpha blocker</span><span>B. Beta blocker</span><span>C. Calcium blocker</span><span>D. Hydrochlorothiazide</span><span>E. ACE inhibitor</span></div></li>
+      <li>ภาวะใดมี insulin/ glucagon ration ต่ำที่สุด <span class="gloss">(Which state has the lowest insulin/glucagon ratio? A after a high-fat meal, B after a 3-day fast, C after a high-protein meal, D after an overnight fast, E after a high-carbohydrate meal.)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. หลังกิน high fat</span><span>B. หลังอดอาหาร 3 วัน</span><span>C. หลังกิน high protein</span><span>D. หลังอดอาหารข้ามคืน</span><span>E. หลังกิน high carbohydrate</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Insulin stimulates ⟨Na-K ATPase⟩ and moves K<sup>+</sup> into cells, so serum K<sup>+</sup> falls. Insulin lowers glucose, so C is wrong.</p>
+    <p><b>2. D</b> The lecture names thiazide diuretics as worsening diabetes through K depletion, which lowers insulin secretion. The other classes are not named.</p>
+    <p><b>3. B</b> Insulin is lowest and glucagon highest in fasting, and longer fasting lowers the ratio further (longer-fast effect not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 11 of 22</span><span><b>Pages 30–31</b> · p. 13</span></div>
+  <h1>Insulin resistance</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="06-endocrine-pancreas-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="06-endocrine-pancreas-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Definition and consequences <small>p30</small></h2>
+<ul>
+<li>Impaired response of target tissues to insulin, mainly liver, muscle and adipose tissue.</li>
+<li>Impaired glucose disposal → ↑ B-cell insulin production → <span class="k">hyperinsulinemia</span>.</li>
+<li>Consequences: hyperglycemia, hypertension, dyslipidemia, hyperuricemia, ↑ inflammatory markers, endothelial dysfunction and a prothrombotic state.</li>
+</ul>
+<h2>Type 2 diabetes states <small>p31</small></h2>
+<ul>
+<li>Fed state: liver ↓ glycogen synthesis and ↑ gluconeogenesis; muscle ↓ glucose transport and glycogen synthesis.</li>
+<li>Adipose tissue ↑ lipolysis, so FA and intramyocellular lipid (IMCL) rise.</li>
+<li>Fasting state: ↑↑ lipolysis, ↑↑ gluconeogenesis, ↓ insulin.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What happens the most with insulin resistance? <span class="src">AC80</span>
+        <div class="opts"><span>1. Impaired insulin signaling pathway</span><span>2. Mutation in insulin receptors</span><span>3. Decrease insulin receptor</span><span>4. Decrease insulin secretion</span><span>5. Insulin can’t bind with receptor</span></div></li>
+      <li>an individual with insulin resistance and decrease beta-cell function: <span class="src">AC73</span>
+        <div class="opts"><span>A. usually show elevated postpandial glucose</span><span>B. usually elevated postprandial insulin level</span><span>C. usually show normal OGTT</span><span>D. usually present with diabetic ketoacidosis</span><span>E. rarely found in overweight or obese patient</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Insulin resistance is mainly a failure of the post-receptor signalling pathway (IRS, PI3K, Akt, GLUT4), not a receptor loss or secretion failure.</p>
+    <p><b>2. A</b> Resistance with failing B cells cannot clear a glucose load, so postprandial glucose stays high. Ketoacidosis is not typical and obesity is common.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 12 of 22</span><span><b>Pages 32–33</b> · p. 14</span></div>
+  <h1>Resistance mechanisms and insulin sensitizers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="06-endocrine-pancreas-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="06-endocrine-pancreas-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Mechanisms <small>p32</small></h2>
+<ul>
+<li>B cell dysfunction (decreased sensitivity).</li>
+<li>Signalling defects:<ul><li>↑ IRS2 and ↓ IRS1 expression</li><li>PI3K: enhanced p85α monomer competes with the p85-p110 heterodimer</li><li>Protein kinase B (<span class="k">Akt</span>) inhibition, via inositol dysregulation</li></ul></li>
+<li>Overactivation of mTOR, ↓ <span class="k">GLUT4</span> expression, AMPK and SIRT1 suppression, AGE with RAGE.</li>
+</ul>
+<h2>Increased insulin sensitivity <small>p33</small></h2>
+<ul>
+<li><span class="k">Thiazolidinedione</span> drugs act on the PPARγ-RXR pair in adipocytes.</li>
+<li>Muscle ↑ glucose uptake and FA oxidation; liver ↓ gluconeogenesis; adipose tissue ↑ glucose uptake.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A researcher studying type II diabetes mellitus is inducing insulin resistance in normal mice. Inhibition of which of the following would produce this effect? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Serine kinases</span><span>B. Tyrosine kinases</span><span>C. Guanylate cyclase</span><span>D. Adenylate cyclase</span><span>E. Threonine kinase</span></div></li>
+      <li>ภาวะที่การกระตุ้นของ insulin-insulin receptor ไม่สามารถทำให้ GLUT-4 เคลื่อนย้ายไปที่เยื่อ หุ้มเซลล์ได้เรียกว่าอะไร <span class="gloss">(What is it called when insulin binding to its receptor cannot bring GLUT-4 to the cell membrane?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Insulin resistance</span><span>B. GLUT-4 resistance</span><span>C. Insulin desensitization</span><span>D. Insulin signaling failure</span><span>E. GLUT-4 irresponsiveness</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Insulin signals through receptor tyrosine kinase, so blocking it mimics resistance. Guanylate and adenylate cyclase belong to other receptor systems.</p>
+    <p><b>2. C</b> The recalled key picks C, desensitization. Recall note: the lecture's term for an impaired response to insulin stimulation is insulin resistance (A).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 13 of 22</span><span><b>Pages 35–37</b> · p. 15</span></div>
+  <h1>Glucagon synthesis, receptor signalling and overview</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="06-endocrine-pancreas-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="06-endocrine-pancreas-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="06-endocrine-pancreas-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Synthesis <small>p35</small></h2>
+<ul>
+<li>Glucagon is cut from <span class="k">proglucagon</span> by ⟨prohormone convertase 2⟩ (PC2) in the pancreas.</li>
+<li>In gut and brain, ⟨PC1/3⟩ releases GLP-1 and GLP-2 from <span class="k">proglucagon</span> instead.</li>
+</ul>
+<h2>Signalling <small>p36</small></h2>
+<ul>
+<li>The glucagon receptor is a <span class="k">G-protein-coupled receptor</span> that activates ⟨adenylate cyclase⟩ → ↑ cAMP → PKA.</li>
+<li>PKA → ↑ {glycogenolysis}; CREB → ↑ ⟨glucose-6-phosphatase⟩ and ⟨PEPCK⟩ → {gluconeogenesis}.</li>
+<li>Glycolysis falls through PFK-2/FBPase-2 and ⟨pyruvate kinase⟩.</li>
+<li>On B cells, glucagon and GLP-1 receptors also raise cAMP and PKA → insulin exocytosis.</li>
+</ul>
+<h2>Overview <small>p37</small></h2>
+<ul>
+<li>Promotes production of glucose; a <span class="k">catabolic hormone</span> and hormone of energy release.</li>
+<li>Major targets: liver and adipose tissue; muscle is struck out of the list.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the property of glucagon receptors? <span class="src">AC77</span>
+        <div class="opts"><span>A. Receptor Tyrosine Kinase</span><span>B. GPCR</span><span>C. Cytokine receptor</span><span>D. Nuclear receptor</span><span>E. Growth factor receptor</span></div></li>
+      <li>เมื่อ glucagon จับกับ receptor จะเกิดการ เปลี่ยนแปลงอย่างไร <span class="gloss">(What happens when glucagon binds its receptor? A activates tyrosine kinase, B activates adenylyl cyclase, C activates phospholipase B, D brings GLUT to the cell membrane.)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. กระตุ้น tyrosine kinase</span><span>B. กระตุ้น adenylyl cyclase</span><span>C. กระตุ้น phospholipase B</span><span>D. กระตุ้น GLUT ให้มาตรง cell membrane</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The glucagon receptor is G-protein coupled (Gα, ⟨adenylate cyclase⟩, cAMP). Insulin's receptor is the tyrosine kinase type.</p>
+    <p><b>2. B</b> Glucagon's G-protein-coupled receptor activates ⟨adenylate cyclase⟩ → cAMP → PKA. The MDCU69 file has no key; answer taken from the lecture.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 14 of 22</span><span><b>Pages 38–39</b> · p. 16</span></div>
+  <h1>Glucagon effects on glucose and lipid metabolism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="06-endocrine-pancreas-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="06-endocrine-pancreas-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Glucose metabolism <small>p38</small></h2>
+<ul>
+<li>↑ {glycogenolysis} in liver.</li>
+<li>↑ {gluconeogenesis} in liver.</li>
+<li>↓ {glycogenesis} in liver.</li>
+<li>↓ {glycolysis} in liver and adipose tissue.</li>
+<li>Glucagon does not cause glycogenolysis in <span class="k">muscle</span>.</li>
+</ul>
+<h2>Lipid metabolism <small>p39</small></h2>
+<ul>
+<li>↑ lipolysis: stimulates ⟨hormone-sensitive lipase⟩ in adipose tissue.</li>
+<li>↓ TG synthesis in liver and adipose tissue.</li>
+<li>↑ fatty acid oxidation in liver and adipose tissue.</li>
+<li>↑ <span class="k">ketone body</span> formation ({ketogenesis}) in liver.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case by ChatGPT) An 8-year-old girl is brought to the emergency department by his parents. She has been feeling unwell and increasingly lethargic for the past few hours and has rapid but shallow breathing. Her breath has a noticeably fruity odor. Laboratory investigations reveal extremely high plasma glucose and high levels of serum beta-hydroxybutyrate. Which of the following hormone(s) are released that lead to the development of this condition? <span class="src">AC79</span>
+        <div class="opts"><span>A. Somatostatin and insulin</span><span>B. Glucagon</span><span>C. Glucagon and somatostatin</span><span>D. Insulin</span><span>E. Insulin, glucagon and somatostatin</span></div></li>
+      <li>What is the cause for the increase in formation of ketone bodies during fasting? <span class="src">AC74</span>
+        <div class="opts"><span>A. Decreased level of circulating glucagon</span><span>B. Increased levels of free fatty acids in blood</span><span>C. Decreased formation of acetyl-CoA in liver</span><span>D. Inhibition of beta-oxidation of fatty acid in liver</span><span>E. Decreased activity of hormone-sensitive lipase in adipose tissue</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Insulin is absent and glucagon high: ↑ lipolysis and ↑ ketogenesis give β-hydroxybutyrate and ketoacidosis. Insulin and somatostatin are not the drivers.</p>
+    <p><b>2. B</b> Fasting: ↑ glucagon drives lipolysis, so free fatty acids rise and feed ketone production. Glucagon does not fall, and ⟨hormone-sensitive lipase⟩ is not decreased.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 15 of 22</span><span><b>Pages 40–42</b> · p. 17</span></div>
+  <h1>Glucagon effects on protein metabolism and other actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="06-endocrine-pancreas-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="06-endocrine-pancreas-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="06-endocrine-pancreas-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Protein metabolism <small>p40</small></h2>
+<ul>
+<li>↑ amino acid uptake by liver.</li>
+<li>↑ <span class="k">protein degradation</span>.</li>
+<li>↑ {gluconeogenesis} from amino acids: ↑ conversion of pyruvate to phosphoenolpyruvate, a rate-limiting step.</li>
+<li>↑ urea formation ({ureagenesis}) to get rid of NH<sub>3</sub>.</li>
+</ul>
+<h2>Other effects <small>p41</small></h2>
+<ul>
+<li>Stimulates <span class="k">insulin release</span>.</li>
+<li>In large doses: positive inotropic effect on the heart, ↑ blood flow to kidney, ↑ bile secretion, ↓ gastric acid secretion.</li>
+</ul>
+<h2>Whole-body pattern <small>p42</small></h2>
+<ul>
+<li>Liver: ↑ glycogenolysis, ↑ gluconeogenesis, ↑ urea formation.</li>
+<li>Adipose tissue: ↑ lipolysis, ↓ lipogenesis.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The second year medical students started a hunger strike to protest the reduction in library hours. After 3 days of fasting, the students will most likely manifest which of the following? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Decreased lipolysis</span><span>B. Decreased gluconeogenesis</span><span>C. Increased secretion of insulin</span><span>D. Increased urinary excretion of nitrogen</span><span>E. Increased glucose utilization by the brain</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Fasting raises glucagon: ↑ protein degradation and ureagenesis, so urinary nitrogen rises. Lipolysis and gluconeogenesis rise, insulin falls, and brain use shifts to ketones.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 16 of 22</span><span><b>Pages 43–44</b> · p. 18</span></div>
+  <h1>Regulation of glucagon secretion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="06-endocrine-pancreas-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="06-endocrine-pancreas-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Main triggers <small>p43</small></h2>
+<ul>
+<li>Stimulated by <span class="k">hypoglycemia</span>; inhibited by hyperglycemia.</li>
+<li>β-adrenergic and vagal stimulation ↑ secretion; α-adrenergic stimulation ↓ secretion, with β predominant.</li>
+<li>Amino acids ↑ glucagon secretion, which promotes gluconeogenesis.</li>
+</ul>
+<h2>Stimulators and inhibitors <small>p44</small></h2>
+<ul>
+<li>Stimulators: amino acids (alanine, serine, glycine, cysteine, threonine), <span class="k">CCK and gastrin</span>, cortisol, exercise, infections, other stresses, β-adrenergic stimulators, theophylline, acetylcholine.</li>
+<li>Inhibitors: glucose, insulin, <span class="k">somatostatin</span>, secretin, FFA, <span class="k">ketones</span>, GLP-1, phenytoin, α-adrenergic stimulators, GABA.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following does NOT inhibit glucagon secretion? <span class="src">AC81</span>
+        <div class="opts"><span>A. GLP-1</span><span>B. Ketone bodies</span><span>C. Glucose</span><span>D. Insulin</span><span>E. CCK</span></div></li>
+      <li>Eating food rich in proteins but low in carbohydrates will cause which of the following? <span class="src">AC76 · AC78</span>
+        <div class="opts"><span>A. Inhibition of Insulin and glucagon secretion</span><span>B. Increase in insulin and glucagon secretion</span><span>C. Hypoglycemia</span><span>D. Hyperglycemia</span><span>E. Increase in secretion of insulin but decrease in glucagon secretion</span></div></li>
+      <li>Why does high protein meal increases insulin level, with low carbohydrate but not hypoglycemia. <span class="src">AC71 · AC73</span>
+        <div class="opts"><span>A. Insulin increase T4 secretion</span><span>B. High protein inhibit insulin binding to its receptor</span><span>C. Circulating cortisol ...ไรสักอย่าง</span><span>D. Glucagon is secreted after high protein meal intake</span><span>E. Amino acids are promptly converted into glucose</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> CCK and gastrin stimulate glucagon; glucose, insulin, GLP-1 and ketones inhibit it. Recall note: both AC81 printings (options in two orders) key ketone bodies, but the lecture lists ketones as inhibitors, so E (CCK) fits.</p>
+    <p><b>2. B</b> Amino acids stimulate glucagon (here) and insulin (Topic 8), so glucose holds and no hypoglycemia follows.</p>
+    <p><b>3. D</b> Glucagon rises after a protein meal and keeps blood glucose from falling. Recall note: the AC73 printing (Thai, three options) is keyed “glucagon and insulin is secreted” in one file; the MDCU73 key picks “amino acids are promptly converted into glucose”.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 17 of 22</span><span><b>Pages 46–49</b> · p. 19</span></div>
+  <h1>Somatostatin: source, actions and regulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="06-endocrine-pancreas-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="06-endocrine-pancreas-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="06-endocrine-pancreas-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="06-endocrine-pancreas-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Source <small>p46–47</small></h2>
+<ul>
+<li>Growth hormone inhibitory hormone (GH-IH).</li>
+<li>Secreted by <span class="k">D cells</span> of the stomach, small intestine and pancreatic islet.</li>
+</ul>
+<h2>Actions: “stasis” <small>p48</small></h2>
+<ul>
+<li>Inhibits secretion of <span class="k">all GI hormones</span>.</li>
+<li>↓ intestinal secretion, bile flow and gall bladder contraction.</li>
+<li>↓ endocrine and exocrine pancreatic secretion.</li>
+<li>↓ gastric acid and enzyme secretion and motility.</li>
+<li>↓ absorption of glucose, amino acids and triglyceride; ↓ splanchnic blood flow.</li>
+</ul>
+<h2>Regulation and clinical use <small>p49</small></h2>
+<ul>
+<li>↑ by glucose, amino acids, GLP-1, gut hormones, GH and GHRH.</li>
+<li>Excess: somatostatinoma, with cholelithiasis, diabetes mellitus, weight loss and steatorrhea.</li>
+<li>Therapeutic uses: Von Hippel-Lindau disease, MEN type 1 and GI tract diseases.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Somatostatin ส่งผลอะไร <span class="gloss">(What does somatostatin do? A ↑ intestinal glucose reuptake, B stimulates pancreatic digestive enzymes, C ↑ gastric acid secretion, D lengthens food absorption time.)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. เพิ่ม glucose intestinal reuptake</span><span>B. Stimulate pancreatic enzyme ที่เกี่ยวข้องกับการ ย่อยอาหาร</span><span>C. เพิ่มการหลั่งกรดมาที่ stomach</span><span>D. เพิ่มเวลาการดูดซึมอาหาร</span></div></li>
+      <li>ข้อใดเป็นผลของ somatostatin ต่อร่างกาย <span class="gloss">(Which is an effect of somatostatin? A ↑ sugar absorption in the small intestine, B lengthens gastric emptying time, C ↑ gastrin and CCK secretion.)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. เพิ่มการดูดซึมของน้ำตาลที่ลำไส้เล็ก</span><span>B. เพิ่ม gastric emptying time ให้นานขึ้น</span><span>C. เพิ่มการหลั่ง gastrin &amp; CCK</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Somatostatin ↓ absorption and motility, so absorption takes longer; it lowers gastric acid and pancreatic secretion. Recall note: the MDCU73 key picks C (more gastric acid), which the lecture contradicts.</p>
+    <p><b>2. B</b> ↓ gastric motility slows emptying. It lowers absorption and gastrin and CCK. The MDCU69 file has no key; answer from the lecture.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 18 of 22</span><span><b>Pages 51–52</b> · p. 20</span></div>
+  <h1>Pancreatic polypeptide and hormone interaction in the islet</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="06-endocrine-pancreas-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="06-endocrine-pancreas-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Pancreatic polypeptide <small>p51</small></h2>
+<ul>
+<li>Made by pancreatic <span class="k">F cells</span> (PP).</li>
+<li>↓ gut motility, gut secretion and blood flow.</li>
+<li>Acts on arcuate POMC neurons in the brain, which inhibit food intake.</li>
+</ul>
+<h2>Islet interactions <small>p52</small></h2>
+<ul>
+<li>Insulin and amylin from B cells inhibit A cells.</li>
+<li>Somatostatin from D cells inhibits A cells.</li>
+<li>Glucagon acts on the liver and on B cells.</li>
+<li>GLP-1 and amylin inhibit the stomach.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case by ChatGPT) A 13-year-old boy was brought to the emergency department showing signs of starvation. The medical team immediately administered intravenous (IV) glucose to stabilize his condition. Shortly after the glucose infusion, the boy reported feeling more energetic and stated that he was no longer hungry. Which of the following hormones are most likely contributing to his sensation of fullness after receiving the IV glucose? <span class="src">AC79</span>
+        <div class="opts"><span>A. Pancreatic polypeptide</span><span>B. Pancreatic polypeptide &amp; Insulin</span><span>C. Glucagon, Pancreatic polypeptide &amp; Somatostatin</span><span>D. GLP-1 &amp; Glucagon</span><span>E. Somatostatin, GIP &amp; Insulin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Pancreatic polypeptide restrains food intake; insulin's satiety role is not in this handout. Recall note: the recaller marked B as unsure.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 19 of 22</span><span><b>Pages 53–54</b> · p. 21</span></div>
+  <h1>Other hormones, GLP-1 and DPP-4, and glucose-raising synergy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="06-endocrine-pancreas-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="06-endocrine-pancreas-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Interactions <small>p53</small></h2>
+<ul>
+<li>Glucose, cortisol, growth hormone and acetylcholine stimulate insulin; epinephrine inhibits it.</li>
+<li>Dietary fats and carbohydrates stimulate <span class="k">GIP</span> and GLP-1 in the intestines.</li>
+<li>GIP and GLP-1 stimulate insulin; GLP-1 inhibits glucagon.</li>
+<li>⟨DPP-4⟩ inhibits GIP and GLP-1.</li>
+<li>GLP-1 slows gastric emptying, promotes satiety and increases insulin sensitivity in adipose tissue and skeletal muscle.</li>
+</ul>
+<h2>Glucose-raising hormones <small>p54</small></h2>
+<ul>
+<li>Glucagon, catecholamines, cortisol and growth hormone ↑ liver glucose production.</li>
+<li>Insulin ↓ liver production and ↑ utilization in muscle and adipose tissue.</li>
+<li>Cortisol, glucagon and epinephrine together raise glucose far more than the sum of each alone: <span class="k">synergistic</span> effect.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Giving GLP-1 to treat obesity is done through the following mechanisms EXCEPT? <span class="src">AC80</span>
+        <div class="opts"><span>1. Slows gastric emptying</span><span>2. Promotes Satiety</span><span>3. Increases Insulin sensitivity</span><span>4. Increase insulin secretion</span><span>5. Stimulates glucose-dependent insulinotropic polypeptide (GIP)</span></div></li>
+      <li>DPP4 เป็นเอนไซม์ที่เปลี่ยน incretin เป็น inactive metabolites ดังนั้น สารที่ยับยั้งการทำงาน เอนไซม์ดังกล่าว (DPP4 inhibitor) จึงสามารถนำมาใช้ เป็นยา รักษาเบาหวานชนิดที่ 2 (Type 2 DM) ได้ ยา ดังกล่าวมี กลไกการออกฤทธิ์อย่างไร <span class="src">AC70</span>
+        <div class="opts"><span>A. Increase insulin secretion</span><span>B. Increase insulin sensitivity</span><span>C. Decrease glucose absorption</span><span>D. Decrease hepatic glucose output</span><span>E. Increase peripheral glucose uptake</span></div></li>
+      <li>DPP4 inhibitor ทำให้เกิดอะไรดังต่อไปนี้ <span class="src">AC73</span>
+        <div class="opts"><span>A. increase renal tubular absorption of glucose</span><span>B. increase muscle glucose uptake</span></div></li>
+      <li>Which of this following is the mechanism of DDP-4 inhibitor? <span class="src">AC74</span>
+        <div class="opts"><span>A. Delay glucose absorption in intestine</span><span>B. Decreased glucose secretion by liver</span><span>C. Increased uptake of glucose by intestine</span><span>D. Increased insulin sensitivity in renal tissue</span><span>E. Increased glucagon secretion from alpha cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 5</b> GLP-1 slows gastric emptying, promotes satiety, raises insulin sensitivity and insulin secretion. It does not stimulate GIP, a separate incretin.</p>
+    <p><b>2. A</b> DPP-4 inactivates incretins, so blocking it prolongs GLP-1 and GIP and raises insulin secretion (the inhibitor mechanism is not in the handout).</p>
+    <p><b>3. B</b> Longer-lived incretins raise insulin, which increases muscle glucose uptake. Renal glucose reabsorption is an SGLT2 matter (not in the handout).</p>
+    <p><b>4. B</b> Incretins ↓ glucagon, so hepatic glucose output falls. Raised incretins do not raise glucagon. Recall note: the key highlights C, which looks doubtful; DPP-4 inhibitors raise incretin action and ↓ glucagon.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 20 of 22</span><span><b>Pages 56–57</b> · p. 22</span></div>
+  <h1>Diabetes mellitus: definition and the two types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="06-endocrine-pancreas-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="06-endocrine-pancreas-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Definition and types <small>p56–57</small></h2>
+<ul>
+<li>Impaired carbohydrate, fat and protein metabolism from <span class="k">lack of insulin secretion</span> or decreased tissue sensitivity to insulin.</li>
+<li>Type 1 (insulin-dependent): <span class="k">lack of insulin secretion</span><br>* whereas type 2 (non-insulin-dependent): <span class="k">insulin resistance</span>.</li>
+<li>Onset usually under 20 yr in type 1<br>* whereas over 30 yr in type 2.</li>
+<li>Body mass low (wasted) to normal in type 1<br>* whereas visceral obesity in type 2.</li>
+<li>Plasma insulin low or absent in type 1<br>* whereas normal to high initially in type 2.</li>
+<li>Insulin sensitivity normal in type 1<br>* whereas reduced in type 2.</li>
+<li>Type 2 therapy includes weight loss, bariatric surgery, thiazolidinediones, metformin, sulfonylureas, SGLT2 inhibitors and insulin.</li>
+</ul>
+<div class="aid"><p>x.) not type 1, which has low or absent insulin with normal sensitivity; type 2 has normal to high insulin initially with reduced sensitivity.</p></div>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the most common cause of type 1 diabetes? <span class="src">AC80</span>
+        <div class="opts"><span>1. Destruction of pancreatic beta cell</span><span>2. Genetics</span><span>3. Viral Infection</span><span>4. Resistance to insulin signaling</span><span>5. Consumption of raw cassava</span></div></li>
+      <li>What is true regarding the insulin resistance and beta-cell dysfunction? <span class="src">AC72</span>
+        <div class="opts"><span>A. Normal fasting plasma insulin</span><span>B. Normal fasting plasma glucose</span><span>C. Elevated fasting plasma insulin</span><span>D. Is commonly found in obese and overweight subject</span><span>E. Is commonly found in children and puberty.</span></div></li>
+      <li>ผู้ป่วยเป็น dm type II กินยาแล้วน้ำตาลลดลงเพราะอะไร <span class="src">AC71</span>
+        <div class="opts"><span>A. Glycogenolysis dysfunction</span><span>B. Glycolysis dysfunction</span><span>C. Insulin resistance is lower</span><span>D. มี insulin มากขึ้น</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Type 1 diabetes is lack of insulin secretion from B-cell destruction. Insulin signalling resistance is type 2.</p>
+    <p><b>2. D</b> Visceral obesity marks type 2 diabetes, with resistance and B cell dysfunction. Fasting glucose is raised and insulin is normal to high only initially.</p>
+    <p><b>3. C</b> Insulin sensitizers such as thiazolidinediones and metformin, listed among type 2 therapies, lower insulin resistance and so blood glucose.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 21 of 22</span><span><b>Pages 58–59</b> · p. 23</span></div>
+  <h1>Diabetes complications and ketoacidosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="06-endocrine-pancreas-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="06-endocrine-pancreas-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Type 2 mechanism <small>p58</small></h2>
+<ul>
+<li>↓ insulin effect → ↓ glucose uptake and use → ↑ blood glucose → ↑ use of fat and protein.</li>
+<li>Glucose lost in urine → osmotic diuresis → cellular dehydration → <span class="k">polyuria and polydipsia</span>.</li>
+</ul>
+<h2>Complications <small>p59</small></h2>
+<ul>
+<li>Chronic hyperglycemia → micro- and macrovascular complications through accelerated atherosclerosis.</li>
+<li>↓ Na-K ATPase from intracellular <span class="k">sorbitol</span> → neuropathy.</li>
+<li>Advanced glycosylation end products (AGEs) cross-link matrix proteins and damage vessels.</li>
+<li>↑ fat use → ketone bodies → <span class="k">metabolic acidosis</span>.</li>
+<li>Type 1: lack of insulin → ↑ use of proteins and fats → weight loss.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>จากผู้ป่วย 2 เคสนี้<br>Case 1: เด็กชายอายุ 9 ปี อยู่ดี ๆ ก็สร้าง insulin ไม่ได้เนื่องจากเกิดการทำลาย B-cell<br>Case 2: ผู้หญิง apple-shape obesity อายุเยอะแล้ว สร้าง insulin มากกว่าปกติ<br>ข้อใดที่สามารถพบใน case แรกได้มากกว่า <span class="gloss">(Case 1: a 9-year-old boy suddenly cannot make insulin because his B cells are destroyed. Case 2: an older woman with apple-shape obesity makes more insulin than normal. Which is found more in the first case?)</span> <span class="src">AC75 · AC76</span>
+        <div class="opts"><span>A. Ketoacidosis</span><span>B. Insulin resistance</span><span>C. C peptide</span><span>D. Response to oral hypoglycemic drugs</span><span>E. Hyperosmolar state</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Absent insulin in type 1 means unrestrained lipolysis and ketogenesis, so ketoacidosis. Insulin resistance, C-peptide and oral drug response favour type 2. Recall note: AC75 printed two patients (an IDDM boy, a 50-year-old with FPG 200) and keyed ketoacidosis as B.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Topic 22 of 22</span><span><b>Pages 60</b> · p. 24</span></div>
+  <h1>Somatostatinoma and PPoma in MEN-1</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="06-endocrine-pancreas-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>MEN-1 syndrome <small>p60</small></h2>
+<ul>
+<li>An autosomal dominant condition with tumors of the <span class="k">parathyroid, pituitary and pancreas</span>.</li>
+</ul>
+<h2>Somatostatinoma <small>p60</small></h2>
+<ul>
+<li>DM from insulin inhibition.</li>
+<li>Gallstones from CCK inhibition → bile stasis.</li>
+<li>Steatorrhea from pancreatic exocrine inhibition.</li>
+<li>Hypochlorhydria from gastrin and gastric acid inhibition.</li>
+</ul>
+<h2>PPoma <small>p60</small></h2>
+<ul>
+<li><span class="k">Clinically silent</span>.</li>
+<li>Mass effect → abdominal pain, jaundice, weight loss.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient with a somatostatinoma and elevated prolactin levels is most likely to have which of the following associated conditions? (Generated choices by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Diabetes insipidus</span><span>B. Diabetes mellitus</span><span>C. Hypoglycemia</span><span>D. Hyperthyriod</span><span>E. Addison disease</span></div></li>
+      <li>A 60-year-old patient presents with a 2-week history of steatorrhea and is diagnosed with an isolated somatostatinoma. Pituitary and parathyroid functions are normal. Which of the following is most likely to accompany this condition? <span class="src">AC81</span>
+        <div class="opts"><span>A. Diabetes insipidus</span><span>B. Diabetes mellitus</span><span>C. SIADH</span><span>D. aldosterone-dependent hypertensive syndrome</span><span>E. Hyperparathyroidism</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Somatostatinoma inhibits insulin, causing diabetes mellitus. Prolactin points to a MEN1 pituitary tumor but does not change the answer.</p>
+    <p><b>2. B</b> Isolated somatostatinoma: steatorrhea from exocrine inhibition plus diabetes from insulin inhibition. SIADH, diabetes insipidus and hyperparathyroidism need other glands.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Summary</span><span><b>Pages 3–33</b> · p. 25</span></div>
+  <h1>Summary: insulin and its secretion</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Insulin action <small>p11–21</small></h2>
+<ul>
+<li>Fed-state hormone: ↑ glucose uptake through <span class="k">GLUT4</span>, {glycogenesis}, lipogenesis and protein synthesis.</li>
+<li>↓ gluconeogenesis, glycogenolysis and lipolysis.</li>
+<li>Insulin deficiency lets ⟨hormone-sensitive lipase⟩ release FA, giving <span class="k">ketoacidosis</span>.</li>
+</ul>
+<h2>Insulin secretion <small>p22–29</small></h2>
+<ul>
+<li>Glucose enters by GLUT2, ⟨glucokinase⟩ is rate-limiting, ATP closes the K<sup>+</sup> channel, depolarization opens the <span class="k">Ca<sup>2+</sup> channel</span> and granules undergo exocytosis.</li>
+<li>Incretins, <span class="k">GLP-1</span> from L cells and GIP from K cells, explain the larger response to oral glucose.</li>
+<li>Somatostatin, α-adrenergic activity and leptin ↓ secretion.</li>
+<li>Insulin moves K<sup>+</sup> into cells through ⟨Na-K ATPase⟩.</li>
+</ul>
+<h2>Insulin resistance <small>p30–33</small></h2>
+<ul>
+<li>Impaired response in liver, muscle and adipose tissue → <span class="k">hyperinsulinemia</span>.</li>
+<li>Thiazolidinediones raise sensitivity through PPARγ.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme is the rate-limiting step of glucose sensing in the B cell, and which channel does the resulting ATP close? <span class="src">Check</span></li>
+      <li>Think: Why does insulin with IV glucose treat hyperkalemia? <span class="src">Check</span></li>
+      <li>Think: A patient lacking insulin has high free fatty acids and a falling blood pH. Which enzyme and pathway explain it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨Glucokinase⟩; the ATP-sensitive K<sup>+</sup> channel (p22–23).</p>
+    <p><b>2.</b> Insulin stimulates ⟨Na-K ATPase⟩, driving K<sup>+</sup> into cells; the glucose prevents hypoglycemia (p28).</p>
+    <p><b>3.</b> Unopposed ⟨hormone-sensitive lipase⟩ → fatty acids → {β-oxidation} → ketone bodies → ketoacidosis (p16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Endocrine pancreas · Summary</span><span><b>Pages 35–60</b> · p. 26</span></div>
+  <h1>Summary: glucagon, somatostatin, pancreatic polypeptide and diabetes</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Glucagon <small>p35–44</small></h2>
+<ul>
+<li>G-protein-coupled receptor → ⟨adenylate cyclase⟩ → cAMP → PKA.</li>
+<li>Liver: ↑ glycogenolysis and gluconeogenesis, ↓ glycogenesis; adipose tissue: ↑ <span class="k">lipolysis</span>.</li>
+<li>↑ protein degradation and ureagenesis; ↑ ketogenesis in liver.</li>
+<li>Stimulated by hypoglycemia and amino acids; inhibited by glucose, insulin and ketones.</li>
+</ul>
+<h2>Somatostatin and PP <small>p46–52</small></h2>
+<ul>
+<li>Somatostatin from D cells is a <span class="k">“stasis” hormone</span>: ↓ GI secretion, motility and absorption.</li>
+<li>Pancreatic polypeptide from F cells restrains food intake.</li>
+</ul>
+<h2>Diabetes and MEN-1 <small>p53–60</small></h2>
+<ul>
+<li>Type 1: lack of insulin secretion; type 2: <span class="k">insulin resistance</span>.</li>
+<li>Somatostatinoma: diabetes, gallstones, steatorrhea and hypochlorhydria.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which two hormones of the islet inhibit glucagon secretion, and which amino-acid-related effect raises it? <span class="src">Check</span></li>
+      <li>Think: Why does a three-day fast raise urinary nitrogen? <span class="src">Check</span></li>
+      <li>Think: A tumor secretes excess somatostatin. Why does the patient develop diabetes, gallstones and steatorrhea? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Insulin and somatostatin inhibit it; amino acids stimulate it (p43–44).</p>
+    <p><b>2.</b> Glucagon ↑ protein degradation and urea formation, so more nitrogen is excreted (p40).</p>
+    <p><b>3.</b> Insulin, CCK and pancreatic exocrine secretion are all inhibited, giving diabetes, bile stasis and steatorrhea (p60).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

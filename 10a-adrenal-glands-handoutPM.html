@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adrenal glands · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Adrenal glands</h1>
+  <p class="meta">Source: 160369_Adrenal Hormones.pdf (14 pages, PDF page numbering used)</p>
+  <p class="meta">12 topics · 30 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/10a-adrenal-glands-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h1m3 0h5m1 0h3m1 0h1m4 0h1m1 0h7m-37 1h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h2m3 0h2m4 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m4 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h4m2 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h3m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m5 0h1m1 0h4m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m7 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m3 0h8m4 0h5m3 0h5m-35 1h2m2 0h1m3 0h2m1 0h1m3 0h1m1 0h5m1 0h1m7 0h1m1 0h1m1 0h1m-35 1h4m1 0h2m2 0h2m1 0h4m7 0h4m3 0h1m2 0h3m-37 1h1m2 0h1m3 0h3m1 0h1m1 0h1m1 0h1m3 0h3m2 0h1m1 0h4m3 0h1m2 0h1m-36 1h2m2 0h2m1 0h3m2 0h3m1 0h3m3 0h4m2 0h2m1 0h5m-35 1h1m7 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-36 1h2m2 0h1m1 0h3m3 0h4m5 0h2m1 0h1m1 0h2m1 0h5m1 0h2m-36 1h2m4 0h1m4 0h2m1 0h2m2 0h3m6 0h1m1 0h3m3 0h1m-33 1h1m1 0h1m1 0h1m5 0h2m1 0h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h3m-33 1h1m4 0h2m3 0h3m1 0h2m3 0h1m1 0h1m2 0h2m1 0h1m2 0h2m-32 1h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m4 0h2m1 0h2m2 0h3m-37 1h1m1 0h3m4 0h1m1 0h2m1 0h1m1 0h1m3 0h2m4 0h2m1 0h5m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h2m1 0h2m2 0h3m2 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h4m1 0h1m2 0h5m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m-35 1h2m3 0h1m1 0h1m5 0h2m4 0h1m1 0h1m4 0h2m1 0h4m1 0h2m-36 1h1m3 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m2 0h2m2 0h2m-36 1h2m3 0h4m2 0h2m2 0h1m1 0h1m3 0h6m1 0h2m1 0h1m1 0h3m-37 1h2m1 0h1m3 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m3 0h1m4 0h1m-34 1h1m1 0h2m2 0h1m3 0h2m1 0h1m1 0h2m4 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-37 1h1m1 0h4m1 0h2m2 0h1m3 0h1m5 0h4m3 0h2m3 0h1m1 0h1m-36 1h1m5 0h1m1 0h2m2 0h1m1 0h2m1 0h1m4 0h1m1 0h2m2 0h5m1 0h2m-28 1h2m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h7m3 0h3m2 0h2m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h3m2 0h6m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h3m1 0h1m2 0h8m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m3 0h1m3 0h1m1 0h4m1 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m3 0h2m4 0h1m1 0h1m1 0h3m4 0h4m1 0h1m3 0h1m-37 1h7m1 0h2m2 0h2m3 0h1m6 0h3m2 0h2m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Cortex zones, their hormones and pituitary control</td><td>1–2</td><td>2</td></tr>
+    <tr><td>2</td><td>Steroid synthesis in the adrenal cortex</td><td>3</td><td>3</td></tr>
+    <tr><td>3</td><td>Aldosterone: kidney action and regulation</td><td>4</td><td>4</td></tr>
+    <tr><td>4</td><td>Aldosterone: effects of excess</td><td>5</td><td>5</td></tr>
+    <tr><td>5</td><td>Glucocorticoids: metabolic, renal and gut actions</td><td>6</td><td>6</td></tr>
+    <tr><td>6</td><td>Glucocorticoids: blood, stress and ACTH regulation</td><td>7</td><td>7</td></tr>
+    <tr><td>7</td><td>Adrenal sex steroids</td><td>8</td><td>8</td></tr>
+    <tr><td>8</td><td>Adrenal medulla: catecholamine release and effects</td><td>9</td><td>9</td></tr>
+    <tr><td>9</td><td>Catecholamine synthesis and epinephrine versus norepinephrine</td><td>10–11</td><td>11</td></tr>
+    <tr><td>10</td><td>Adrenal cortex hyperfunction: three syndromes</td><td>12</td><td>12</td></tr>
+    <tr><td>11</td><td>Adrenal cortex hypofunction: primary and secondary insufficiency</td><td>13</td><td>13</td></tr>
+    <tr><td>12</td><td>Pheochromocytoma</td><td>14</td><td>16</td></tr>
+    <tr><td></td><td>Summary 1 of 2: Adrenal cortex</td><td>1–8, 12–13</td><td>17</td></tr>
+    <tr><td></td><td>Summary 2 of 2: Adrenal medulla</td><td>9–11, 14</td><td>18</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 1 of 12</span><span><b>Pages 1–2</b> · p. 2</span></div>
+  <h1>Cortex zones, their hormones and pituitary control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="1"><img src="10a-adrenal-glands-handoutPM-slides/001.jpg" alt=""><figcaption>p. 1</figcaption></figure>
+    <figure class="slide" data-page="2"><img src="10a-adrenal-glands-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Layers and origin <small>p1</small></h2>
+      <ul>
+        <li>Cortex arises from <span class="k">coelomic mesoderm</span>.</li>
+        <li>Medulla arises from <span class="k">ectodermal</span> neurogenic cells.</li>
+        <li>Layers run from the capsule inward: zona glomerulosa, zona fasciculata, zona reticularis, then the medulla.</li>
+      </ul>
+      <h2>Hormone by zone <small>p1</small></h2>
+      <ul>
+        <li>Zona glomerulosa → mineralocorticoids (<span class="k">aldosterone</span>).</li>
+        <li>Zona fasciculata → glucocorticoids (<span class="k">cortisol</span>, corticosterone).</li>
+        <li>Zona reticularis → sex hormones (androgen, estrogen, progesterone).</li>
+        <li>Medulla → <span class="k">catecholamines</span> (epinephrine, norepinephrine).</li>
+      </ul>
+      <h2>Regulation of the cortex <small>p2</small></h2>
+      <ul>
+        <li><span class="k">CRF</span> (corticotropin releasing factor) from the hypothalamus acts on the anterior pituitary.</li>
+        <li>Anterior pituitary sends <span class="k">ACTH</span> (adrenocorticotrophic hormone) to the adrenal cortex.</li>
+        <li>Renin-angiotensin (R.A.) system → zona glomerulosa → mineralocorticoids, which loop back to the R.A. system.</li>
+        <li>Return arrows run from <span class="k">glucocorticoids and sex steroids</span> to the hypothalamus and anterior pituitary (feedback).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is true about adrenal glands? <span class="src">AC72</span>
+        <div class="opts"><span>A. Adrenal cortex and adrenal medulla derived from mesoderm and endoderm, respectively.</span><span>B. ACTH from anterior pituitary gland regulate both adrenal cortex and adrenal medulla.</span><span>C. The adrenal cortex has less effects on body water and electrolytes regulation comparing with adrenal medulla</span><span>D. The adrenal cortex is responsible for synthesis of many steroid hormones such as cortisol, aldosterone and androgen</span><span>E. The adrenal medulla is responsible for synthesis of circulating cathecholamines in the form of norepinephrine around 75% and epinephrine around 25% in average.</span></div></li>
+      <li>Which of the following is correct about the adrenal glands? <span class="src">AC74</span>
+        <div class="opts"><span>A. The adrenal cortex and the adrenal medulla derive from the mesoderm and ectoderm respectively.</span><span>B. The adrenal cortex is responsible for the synthesis of many hormones such as cortisol, aldosterone, and glucagon.</span><span>C. ACTH from the anterior pituitary can regulate both the adrenal cortex and the adrenal medulla.</span><span>D. The adrenal cortex has less effects on body water and electrolytes regulation in comparing with the adrenal medulla.</span><span>E. The adrenal medulla is responsible for the synthesis of circulating catecholamines in the form of norepinephrine around 75%, and epinephrine around 25% in average.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The cortex makes cortisol, aldosterone and androgen (p1). A fails: the medulla is ectodermal. B fails: ACTH drives the cortex, not the medulla. Recall note: the Thai print of this AC72 item keys the same statement (C).</p>
+    <p><b>2. A</b> Cortex comes from mesoderm and medulla from ectoderm (p1). B fails: glucagon is not an adrenal hormone. C fails: ACTH drives the cortex.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 2 of 12</span><span><b>Pages 3</b> · p. 3</span></div>
+  <h1>Steroid synthesis in the adrenal cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="10a-adrenal-glands-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Start of the pathway <small>p3</small></h2>
+      <ul>
+        <li>Acetate → cholesterol → pregnenolone (the arrow carries ACTH, NADPH and O<sub>2</sub>).</li>
+        <li><span class="k">⟨3β-dehydrogenase⟩</span> with ⟨Δ5,Δ4 isomerase⟩ turns pregnenolone into progesterone.</li>
+        <li><span class="k">⟨17α-hydroxylase⟩</span> makes 17-hydroxypregnenolone and 17-hydroxyprogesterone.</li>
+      </ul>
+      <h2>Mineralocorticoid route <small>p3</small></h2>
+      <ul>
+        <li>Progesterone → 11-deoxycorticosterone</li>
+        <li>11-deoxycorticosterone → corticosterone</li>
+        <li>Corticosterone → 18-hydroxycorticosterone → <span class="k">aldosterone</span></li>
+      </ul>
+      <h2>Glucocorticoid route <small>p3</small></h2>
+      <ul>
+        <li>17-hydroxyprogesterone → 11-deoxycortisol → <span class="k">cortisol</span>.</li>
+        <li><span class="k">⟨11β-hydroxylase⟩</span> acts on 11-deoxycortisol and on 11-deoxycorticosterone.</li>
+      </ul>
+      <h2>Sex steroid route <small>p3</small></h2>
+      <ul>
+        <li>17-hydroxypregnenolone → <span class="k">dehydroepiandrosterone</span> → Δ4-androstene-3,17-dione.</li>
+        <li>Δ4-androstene-3,17-dione and testosterone interconvert; testosterone → estradiol.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme converts 11-deoxycortisol to cortisol? <span class="src">Check</span></li>
+      <li>Quiz: Which adrenal sex-steroid precursor is made from 17-hydroxypregnenolone? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨11β-hydroxylase⟩ (p3). It also acts on 11-deoxycorticosterone.</p>
+    <p><b>2.</b> Dehydroepiandrosterone (p3), which leads to Δ4-androstene-3,17-dione.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 3 of 12</span><span><b>Pages 4</b> · p. 4</span></div>
+  <h1>Aldosterone: kidney action and regulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="10a-adrenal-glands-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What aldosterone does <small>p4</small></h2>
+      <ul>
+        <li>Mineralocorticoids keep Na⁺, K⁺ and Cl⁻ in balance as <span class="k">salt-retaining hormones</span>; the main one is aldosterone.</li>
+        <li>Distal tubule and collecting duct:<ul><li>↑ <span class="k">Na⁺ reabsorption</span></li><li>↑ K⁺ and H⁺ lost in urine (exchanged for Na⁺)</li></ul></li>
+        <li>Sweat glands: Na⁺ in sweat falls.</li>
+        <li>Small intestine: Na⁺ is reabsorbed, so diarrhea does not arise.</li>
+      </ul>
+      <h2>Regulation <small>p4</small></h2>
+      <ul>
+        <li>Renin-angiotensin system:<ul><li><span class="k">Juxtaglomerular apparatus</span> releases ⟨renin⟩</li><li>Angiotensinogen → angiotensin I → angiotensin II</li><li>Angiotensin II acts on the adrenal cortex → aldosterone</li><li>Aldosterone changes Na⁺ and water excretion → ECF volume and renal arterial mean pressure change</li></ul></li>
+        <li>Other stimuli:<ul><li>Plasma <span class="k">K⁺ ↑</span></li><li>Plasma Na⁺ ↓</li><li>ACTH, with little effect</li><li><span class="k">Adrenoglomerulotropin</span> from the diencephalon and pineal gland</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the most important factor that controls and regulates aldosterone secretion? <span class="src">AC75 · AC78</span>
+        <div class="opts"><span>A. ACTH</span><span>B. Plasma Sodium</span><span>C. Plasma Potassium</span><span>D. Adrenoglomerulotropin</span><span>E. Renin-Angiotensin Aldosterone System</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Angiotensin II from the renin-angiotensin system drives aldosterone (p4). ACTH has little effect. Recall note: the AC78 repeat offers serum calcium as D, and the AC75 print lists plasma sodium.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 4 of 12</span><span><b>Pages 5</b> · p. 5</span></div>
+  <h1>Aldosterone: effects of excess</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="10a-adrenal-glands-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sodium retention chain <small>p5</small></h2>
+      <ul>
+        <li>↑ renal Na⁺ reabsorption gives mild hypernatremia and ↑ anion reabsorption → polydipsia.</li>
+        <li>Polydipsia → ↑ ECF volume → ↑ blood volume.</li>
+        <li>↑ ECF volume → tendency to ↑ cardiac output → ↑ systemic vascular resistance → <span class="k">hypertension</span>.</li>
+      </ul>
+      <h2>Hydrogen and potassium <small>p5</small></h2>
+      <ul>
+        <li>↑ hydrogen secretion → <span class="k">alkalosis</span> → ↓ Ca²⁺ → ↑ tetany tendency.</li>
+        <li>↑ renal K⁺ excretion → hypokalemia → <span class="k">muscle paralysis</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is most likely found in hypoaldosterone patients? <span class="src">AC77</span>
+        <div class="opts"><span>A. Metabolic alkalosis</span><span>B. Muscle weakness from hyperkalemia</span><span>C. Hypotension from hyponatremia</span><span>D. Polydipsia</span><span>E. Tetany tendency</span></div></li>
+      <li>A patient has uncontrolled hypertension with intermittent muscle cramp. Lab result Na 142 K 2.8 CI 95 CO2 29 suppressed renin and elevated aldosterone. What explains metabolic alkalosis in this patient? (Generated some choices by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Increased HCO₃⁻ reabsorption in proximal tubule</span><span>B. Secrete K+ at proximal tubule</span><span>C. Increased Na⁺ reabsorption in collecting duct</span><span>D. secrete H+ at collecting duct</span><span>E. Decreased NH₄⁺ excretion by the kidney</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Without aldosterone Na⁺ and water are lost, so extracellular fluid and blood pressure fall (p4–5). A fails: alkalosis follows excess aldosterone. Recall note: B (hyperkalemia) also fits the reverse of K⁺ excretion; the recalled key is C.</p>
+    <p><b>2. D</b> Aldosterone makes the distal tubule and collecting duct lose H⁺ while reabsorbing Na⁺, so alkalosis follows (p4–5). C explains hypertension, not alkalosis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 5 of 12</span><span><b>Pages 6</b> · p. 6</span></div>
+  <h1>Glucocorticoids: metabolic, renal and gut actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="10a-adrenal-glands-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortisol group <small>p6</small></h2>
+      <ul>
+        <li>Glucocorticoids are the <span class="k">sugar hormone</span> and control the metabolism of fat, protein and carbohydrate.</li>
+        <li>Cortisol (compound F), corticosterone (compound B) and cortisone (compound E) are the main ones.</li>
+      </ul>
+      <h2>Metabolic actions <small>p6</small></h2>
+      <ul>
+        <li>Carbohydrate: keep blood glucose up through {<span class="k">glycogenolysis</span>} and {gluconeogenesis}.</li>
+        <li>Protein: tissue protein outside the liver → amino acids → liver → glucose by {gluconeogenesis}.</li>
+        <li>Fat: fatty acids move from tissues to the liver → glucose by {gluconeogenesis}.</li>
+        <li>Minerals: act like mineralocorticoids but weaker.</li>
+        <li>Ca²⁺ is lost → ↓ bone matrix → <span class="k">osteoporosis</span>.</li>
+      </ul>
+      <h2>Kidney and gut <small>p6</small></h2>
+      <ul>
+        <li>Kidney: ↑ water diuresis and ↑ excretion of uric acid, Ca²⁺ and glucose.</li>
+        <li>Anti-inflammatory action (stabilizes lysosomes) and anti-allergic action.</li>
+        <li>Gut: ↑ acid and digestive juice secretion and ↓ resistance of the gastric lining.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the NOT effect of chronic overuse of corticosteroids? <span class="src">AC80</span>
+        <div class="opts"><span>1. Bone fracture</span><span>2. Sarcopenia</span><span>3. Increased lean mass</span><span>4. Hyperpigmentation</span><span>5. Hirsutism</span></div></li>
+      <li>An 18-year-old man with hemophilia A suffered multiple internal injuries from a motorcycle accident. He is now presenting with dizziness, abdominal pain, dark patches on his elbows and knees, and cravings for chips and French fries. He is referred to an endocrinologist who makes the diagnosis of Addison’s disease, and prescribes cortisol. Cortisol administration to a patient with adrenal insufficiency will result in which of the following? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Enhanced wound healing</span><span>B. Increased ACTH secretion</span><span>C. Increased gluconeogenesis</span><span>D. Increased insulin sensitivity in muscle</span><span>E. Increased corticotropin-releasing hormone secretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 3</b> Glucocorticoids break protein down for glucose (p6), so lean mass falls and bone is lost; increased lean mass is the opposite. Recall note: the short key says 4 (hyperpigmentation), the long key says 3; answer uncertain.</p>
+    <p><b>2. C</b> Cortisol keeps blood glucose up by gluconeogenesis (p6). Replacement would lower ACTH and CRF, not raise them (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 6 of 12</span><span><b>Pages 7</b> · p. 7</span></div>
+  <h1>Glucocorticoids: blood, stress and ACTH regulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="10a-adrenal-glands-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Blood, vessels and brain <small>p7</small></h2>
+      <ul>
+        <li>↑ RBC and ↑ WBC (neutrophil).</li>
+        <li>Blood pressure: inhibits <span class="k">⟨COMT⟩</span>, which destroys catecholamines.</li>
+        <li>Brain: reduces brain swelling; may bring irritability, insomnia, euphoria or psychosis.</li>
+      </ul>
+      <h2>Stress <small>p7</small></h2>
+      <ul>
+        <li>↑ pulling of amino acids and fatty acids for energy.</li>
+        <li>Works with <span class="k">norepinephrine</span> to keep blood pressure and blood glucose.</li>
+      </ul>
+      <h2>Regulation <small>p7</small></h2>
+      <ul>
+        <li>Controlled by ACTH from the anterior pituitary, released in small amounts all the time.</li>
+        <li>Stress (wound, extreme heat or cold, mental tension) → ACTH up to <span class="k">20-fold</span>.</li>
+        <li>Stress → higher brain center → hypothalamus → <span class="k">CRF</span> → anterior pituitary → ACTH → adrenal cortex → cortisol.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 60-year-old man has a history of prolonged glucocorticoids consumption. After that he is scheduled for heart surgery and requires a steroid loading before surgery. What is the possible complication that can arise if glucocorticoids are not given before surgery? <span class="src">AC80</span>
+        <div class="opts"><span>1. Hypernatremia Hypokalemia</span><span>2. Hypotensive shock</span><span>3. Metabolic alkalosis</span><span>4. Hyperglycemia</span><span>5. Hypercalcemia</span></div></li>
+      <li>ผู้ชายคนหนึ่งตรวจพบว่าเป็น adrenocorticol insufficiency เคยมีประวัติการผ่าตัด pituitary gland ข้อใดคือสิ่งที่น่าจะเกิดขึ้นในร่างกายของผู้ชายคนนี้? <span class="gloss">(A man found to have adrenocortical insufficiency and a history of pituitary gland surgery; which change is likely in this man's body?)</span> <span class="src">AC77</span>
+        <div class="opts"><span>A. Increase insulin resistance</span><span>B. COMT is more active</span><span>C. Hypertension</span><span>D. Increase metabolism</span><span>E. Osteoporosis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 2</b> Cortisol with norepinephrine holds blood pressure and glucose in stress (p7), so without it hypotensive shock follows (p13). Hyperglycemia is the opposite. Revise: p13.</p>
+    <p><b>2. B</b> Low cortisol removes COMT inhibition, so COMT breaks down more catecholamines (p7). Hypertension, osteoporosis and insulin resistance are excess-cortisol effects.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 7 of 12</span><span><b>Pages 8</b> · p. 8</span></div>
+  <h1>Adrenal sex steroids</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="10a-adrenal-glands-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Estrogen, progesterone and androgen <small>p8</small></h2>
+      <ul>
+        <li>Estrogen and progesterone are female hormones, made in small amounts.</li>
+        <li>Androgen is a male hormone; adrenal androgen is about 5-fold weaker than testicular testosterone.</li>
+        <li>Excess androgen in a female gives male features:<ul><li>Hirsutism and beard</li><li>Strong muscles and deep voice</li><li>Enlarged clitoris</li><li>Early closure of the long-bone <span class="k">epiphyses</span> → short stature</li></ul></li>
+      </ul>
+      <h2>Regulation <small>p8</small></h2>
+      <ul>
+        <li>Controlled by <span class="k">ACTH</span> and not by gonadotropin.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case by ChatGPT) A 52-year-old man with a known history of a non-functioning pituitary adenoma presents to the emergency department with sudden onset of severe headache, nausea, vomiting, and visual disturbances. On physical exam, he is hypotensive with a blood pressure of 90/60 mmHg. CT imaging confirms hemorrhage within the pituitary gland, consistent with pituitary apoplexy. According to this condition, which hormones are less secreted from the adrenal gland? <span class="src">AC79</span>
+        <div class="opts"><span>A. ACTH</span><span>B. Aldosterone</span><span>C. Deoxycorticosterone</span><span>D. Adrenaline</span><span>E. Dehydroepiandrosterone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Pituitary apoplexy lowers ACTH, which controls adrenal androgens such as DHEA (p8). Adrenaline is medullary and aldosterone depends mainly on the renin-angiotensin system.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 8 of 12</span><span><b>Pages 9</b> · p. 9</span></div>
+  <h1>Adrenal medulla: catecholamine release and effects</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="10a-adrenal-glands-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cells and release <small>p9</small></h2>
+      <ul>
+        <li>Medulla is made of sympathetic ganglion cells called <span class="k">chromaffin cells</span> (pheochromatocytes).</li>
+        <li>Preganglionic neurones of the <span class="k">splanchnic nerve</span> make them release catecholamines.</li>
+        <li>Release is epinephrine 75% and norepinephrine 25%.</li>
+        <li>Loss of the medulla is not fatal; the hormones help the body get ready to fight or flee.</li>
+      </ul>
+      <h2>Epinephrine and norepinephrine <small>p9</small></h2>
+      <ul>
+        <li>Epinephrine acts more on the heart than on vessels: palpitations, goose bumps, sweating.</li>
+        <li>Epinephrine ↑ metabolic rate and ↑ {glycogenolysis} → ↑ blood glucose.</li>
+        <li>Norepinephrine acts more on vessels than on the heart: vasoconstriction, high BP, HR ↓ and may ↓ cardiac output.</li>
+      </ul>
+      <h2>Metabolic effects <small>p9</small></h2>
+      <ul>
+        <li>↑ {<span class="k">lipolysis</span>} → ↑ free fatty acids.</li>
+        <li>↑ {gluconeogenesis} from amino acids and ↑ use of glucose for energy.</li>
+        <li>↑ total metabolism → heat (calorigenic action) with more O<sub>2</sub> into cells.</li>
+      </ul>
+      <h2>Regulation <small>p9</small></h2>
+      <ul>
+        <li>Stress (fear, pain, BP ↓, blood glucose ↓, O<sub>2</sub> ↓) → hypothalamus → center in <span class="k">medulla oblongata</span> → adrenal medulla → catecholamines.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is correct about the importance of adrenal glands? <span class="src">AC72 · AC73</span>
+        <div class="opts"><span>A. Adrenal cortex is vital, but adrenal medulla is not.</span><span>B. Adrenal medulla is vital, but adrenal cortex is not.</span><span>C. Both the adrenal cortex and adrenal medulla are vital.</span><span>D. Neither the adrenal cortex nor adrenal medulla is vital.</span><span>E. Both the adrenal cortex and adrenal medulla are vital, up to the relations between the two parts and ACTH.</span></div></li>
+      <li>Which of the following diseases have the highest risk of hypoglycemia? <span class="src">AC74</span>
+        <div class="opts"><span>A. Acromegaly</span><span>B. Thyrotoxicosis</span><span>C. Cushing Syndrome</span><span>D. Hypoparathyroidism</span><span>E. Adrenal medullary insufficiency</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Loss of the medulla is not fatal (p9), while cortex loss causes shock and crisis (p13). B, C and E treat the medulla as vital. Revise: p13.</p>
+    <p><b>2. E</b> Epinephrine raises blood glucose by glycogenolysis (p9), so its loss risks hypoglycemia. Cushing syndrome raises glucose (p12); the other causes are not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 8 of 12 (continued)</span><span><b>Pages 9</b> · p. 10</span></div>
+  <h1>Adrenal medulla (continued)</h1>
+  <div class="body">
+    <div class="concept">
+      <ul>
+        <li>Items on this page rest on the medulla bullets above (page 9).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดถูกต้องเกี่ยวกับต่อมหมวกไต <span class="gloss">(Which statement about the adrenal glands is correct?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. ชั้นนอกสำคัญกว่าชั้นใน</span><span>B. ชั้นในสร้าง NE 25% E 75%</span><span>C. ชั้นนอกช่วยควบคุมเกลือแร่น้อยกว่าชั้นใน</span><span>D. ชั้นนอกมาจาก ectoderm ส่วนชั้นในมาจาก endoderm</span><span>E. ไม่มีข้อถูก</span></div></li>
+      <li>Which of the following is the consequence of tumor of chromaffin cell in adrenal gland <span class="src">AC73</span>
+        <div class="opts"><span>A. Triglyceride storage</span><span>B. Muscle glucose uptake</span><span>C. Muscle protein synthesis</span><span>D. Increased osteoclast activity</span><span>E. Reduced 1-hydroxylase activity</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Cortex loss is lethal and medulla loss is not (p9). Recall note: B also matches p9 (epinephrine 75%, norepinephrine 25%); the recalled key says A. Revise: p9, p13.</p>
+    <p><b>2. B</b> Catecholamines raise the use of glucose for energy (p9), so muscle glucose uptake rises. Triglyceride storage and protein synthesis are the opposite.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 9 of 12</span><span><b>Pages 10–11</b> · p. 11</span></div>
+  <h1>Catecholamine synthesis and epinephrine versus norepinephrine</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="10a-adrenal-glands-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="10a-adrenal-glands-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Biosynthesis <small>p10</small></h2>
+      <ul>
+        <li>Phenylalanine → tyrosine by ⟨phenylalanine hydroxylase⟩.</li>
+        <li>Tyrosine → DOPA by ⟨tyrosine hydroxylase⟩, a slow step.</li>
+        <li>DOPA → dopamine by ⟨dopa decarboxylase⟩.</li>
+        <li>Dopamine → norepinephrine by <span class="k">⟨dopamine β-hydroxylase⟩</span>.</li>
+        <li>Norepinephrine → epinephrine by <span class="k">⟨PNMT⟩</span> (phenylethanolamine-N-methyltransferase).</li>
+        <li>Dopamine and norepinephrine feed back on ⟨tyrosine hydroxylase⟩.</li>
+      </ul>
+      <h2>Epinephrine versus norepinephrine <small>p11</small></h2>
+      <ul>
+        <li>Cardiac output: ↑ with epinephrine<br>* whereas ↓ with norepinephrine (heart rate falls by <span class="k">baroreceptor reflex</span>).</li>
+        <li>Peripheral resistance: ↓ with epinephrine (vasodilation in skeletal muscle and liver vessels)<br>* whereas ↑ with norepinephrine.</li>
+        <li>Blood pressure elevation: ++ with epinephrine<br>* whereas ++++ with norepinephrine.</li>
+        <li>Hyperglycemia: ++++ with epinephrine<br>* whereas + with norepinephrine.</li>
+        <li>Heat production: ++++ with epinephrine<br>* whereas +++ with norepinephrine.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme converts norepinephrine to epinephrine? <span class="src">Check</span></li>
+      <li>Think: Which catecholamine raises blood glucose more, and which raises blood pressure more? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨PNMT⟩ (phenylethanolamine-N-methyltransferase) (p10). Only ⟨tyrosine hydroxylase⟩ is starred as the slow step.</p>
+    <p><b>2.</b> Epinephrine raises glucose more (++++ against +); norepinephrine raises blood pressure more (++++ against ++) (p11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 10 of 12</span><span><b>Pages 12</b> · p. 12</span></div>
+  <h1>Adrenal cortex hyperfunction: three syndromes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="10a-adrenal-glands-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cushing's syndrome <small>p12</small></h2>
+      <ul>
+        <li>Causes:<ul><li>Tumor of the adrenal cortex</li><li>↑ ACTH and ↑ CRF from a <span class="k">brain tumor</span></li></ul></li>
+        <li>From ↑ cortisol:<ul><li>Moon face and <span class="k">buffalo hump</span></li><li>Trunk obesity (centripetal redistribution of fat)</li><li>Purple abdominal striae</li><li>Osteoporosis, ↑ blood glucose → DM, psychosis</li></ul></li>
+        <li>From ↑ aldosterone: Na⁺ ↑ and BP ↑.</li>
+        <li>From ↑ androgen: hirsutism and acne.</li>
+      </ul>
+      <h2>Conn's syndrome (hyperaldosteronism) <small>p12</small></h2>
+      <ul>
+        <li>↑ BP, polyuria, polydipsia and <span class="k">hypernatremia</span>.</li>
+        <li>Muscle weakness from K⁺ ↓, alkalosis and tetany.</li>
+      </ul>
+      <h2>Adrenogenital syndrome (congenital adrenal hyperplasia) <small>p12</small></h2>
+      <ul>
+        <li>Causes: deficiency of some enzyme, or a tumor making androgen.</li>
+        <li>Three forms:<ul><li>Boys: precocious pseudopuberty</li><li>Girls: <span class="k">female pseudohermaphroditism</span></li><li>Women: adrenal virilism</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40-year-old patient is diagnosed with hyperaldosteronism. What sign or symptom is expected? <span class="src">AC75 · AC78</span>
+        <div class="opts"><span>A. Hypotension from hypernatremia</span><span>B. Hypertension from hypokalemia</span><span>C. Hyperkalemia causes</span><span>D. Muscle paralysis from hypokalemia</span><span>E. Fatigue from metabolic alkalosis</span></div></li>
+      <li>A 36-year-old man’s CT scan results reveal a 3-cm mass in his left adrenal gland. After careful examination and analyzing laboratory investigations, his doctor said that he has a disease called primary aldosteronism or Conn’s syndrome. Which sign, symptom or laboratory result is expected in this patient? <span class="src">AC79</span>
+        <div class="opts"><span>A. Hypertension due to salt-water retention</span><span>B. Arrhythmia due to hyperkalemia</span><span>C. Low aldosterone : renin ratio (ARR)</span><span>D. Paresthesia due to relative increase of ionized calcium levels</span><span>E. Hyperventilation due to metabolic alkalosis</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S1E16 “Heavy” (Cushing's disease): House and his team investigate an overweight ten-year-old girl (Jennifer Stone) who has a heart attack, while her mother insists they look past her weight to find the diagnosis.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Excess aldosterone wastes K⁺, so hypokalemia weakens muscle to paralysis (p5, 12). Hypertension comes from Na⁺ and water retention, not from K⁺. Recall note: the AC75 print lists metabolic alkalosis as option E, which the lecture also teaches; both keys give D.</p>
+    <p><b>2. A</b> Conn's syndrome is excess aldosterone: salt and water retention raise BP (p12). B fails: K⁺ falls. D fails: alkalosis lowers ionized calcium.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 11 of 12</span><span><b>Pages 13</b> · p. 13</span></div>
+  <h1>Adrenal cortex hypofunction: primary and secondary insufficiency</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="10a-adrenal-glands-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Primary and secondary causes <small>p13</small></h2>
+      <ul>
+        <li>Primary: the gland itself; secondary: another organ that then affects it.</li>
+      </ul>
+      <h2>Addison's disease (chronic primary insufficiency) <small>p13</small></h2>
+      <ul>
+        <li>Causes: TB, atrophy, <span class="k">autoimmune</span> disease; symptoms after about 90% is lost.</li>
+        <li>No mineralocorticoid → ECF ↓, BP ↓ and shock.</li>
+        <li>No glucocorticoid → metabolism ↓ and stress cannot be tolerated.</li>
+        <li>No androgen → loss of body and axillary hair, clearer in women than in men.</li>
+        <li>Hyperpigmentation of skin folds and pressure points (elbows, knees, palm creases, lips, nipples) from <span class="k">ACTH ↑</span> and MSH ↑.</li>
+        <li>Giving ACTH does not help; give salt and steroid and watch for stress.</li>
+        <li>Severe stress → <span class="k">Addison's crisis</span>, which can be fatal.</li>
+      </ul>
+      <h2>Acute primary insufficiency <small>p13</small></h2>
+      <ul>
+        <li>Cortical hemorrhage from septicemia (meningococcemia): Waterhouse-Friderichsen syndrome.</li>
+      </ul>
+      <h2>Secondary causes <small>p13</small></h2>
+      <ul>
+        <li>Mostly the pituitary gland: Simmond's disease and Sheehan's syndrome (postpartum hemorrhage, necrosis, panhypopituitarism).</li>
+        <li>Primary and secondary look alike, but secondary keeps <span class="k">electrolytes normal</span> and shows no hyperpigmentation.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Increased ACTH would be expected in which of following conditions? <span class="src">AC75</span>
+        <div class="opts"><span>A. Pheochromocytoma</span><span>B. Glucocorticoids administration</span><span>C. Elevated angiotensin II</span><span>D. Primary adrenocortical hyperplasia</span><span>E. Chronic adrenocortical insufficiency</span></div></li>
+      <li>ผู้ป่วยชายอายุ 30 ปี มีอาการปวดศีรษะ เป็น ตะคริว คลื่นไส้ อาเจียน ผลการตรวจเลือดพบว่าเป็น hyponatremia, hypo-osmolarity สมดุลกรดด่างปกติ อยากทราบว่าผู้ป่วยรายนี้มีความผิดปกติอย่างไร <span class="gloss">(A 30-year-old man has headache, cramps, nausea and vomiting; blood shows hyponatremia and hypo-osmolarity with normal acid-base balance. What is his abnormality?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Hypoaldosteronism</span><span>B. Hypoparathyroidism</span><span>C. Defect in ADH activity</span><span>D. Primary adrenocortical insufficiency</span><span>E. Secondary adrenocortical insufficiency</span></div></li>
+      <li>Which enzyme/hormone decreases in Primary and Secondary adrenocorticotropic insufficiency? <span class="src">AC70 · AC71</span>
+        <div class="opts"><span>A. Renin</span><span>B. Vasopressin</span><span>C. Angiotensin II</span><span>D. DHEA</span><span>E. Corticotropin releasing factor</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S3E1 “Meaning” (Addison's disease): House, back at work after his gunshot wounds, takes on Richard McNeil, paralyzed after brain cancer surgery eight years ago, who drove his motorized wheelchair headfirst into a swimming pool.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Chronic adrenocortical insufficiency removes cortisol, so ACTH rises and pigment follows (p13). Options A and B do not raise ACTH.</p>
+    <p><b>2. D</b> Primary insufficiency lacks mineralocorticoid and glucocorticoid, upsetting electrolytes (p13). Secondary insufficiency keeps electrolytes normal.</p>
+    <p><b>3. D</b> DHEA is an adrenal androgen, controlled by ACTH (p8) and lost when the cortex fails (p13). Recall note: the AC70 print asked about primary insufficiency only.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 11 of 12 (continued)</span><span><b>Pages 13</b> · p. 14</span></div>
+  <h1>Adrenal cortex hypofunction (continued)</h1>
+  <div class="body">
+    <div class="concept">
+      <ul>
+        <li>Items on this page rest on the hypofunction bullets above (page 13).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case and some choices by ChatGPT) A 35-year-old woman presents with chronic fatigue, weight loss, dizziness, and generalized hyperpigmentation, especially on her gums and skin creases. She also reports salt cravings and occasional nausea. Her blood pressure is 90/60 mmHg. Laboratory investigation results are as follows: Fasting plasma glucose 55 mg/dL (normal: 70 – 100 mg/dL) Serum sodium 128 mmol/L (normal: 135 – 145 mmol/L) Serum potassium 5.9 mmol/L (normal: 3.5 – 5.0 mmol/L) The hyperpigmentation seen in this patient is a consequence of the decrease of which hormone in this patient? <span class="src">AC79</span>
+        <div class="opts"><span>A. ACTH</span><span>B. Aldosterone</span><span>C. Adrenaline</span><span>D. Cortisol</span><span>E. Renin</span></div></li>
+      <li>ผู้ชาย 45 ปี อ่อนเพลีย BP 80/60 มี pale conjunctiva ตรวจเลือดพบ aldosterone, cortisol ต่ำ ข้อใดไม่ถูกต้อง <span class="gloss">(A 45-year-old man has fatigue, BP 80/60 and pale conjunctiva; blood shows low aldosterone and cortisol. Which statement is incorrect?)</span> <span class="src">AC69 · AC70</span>
+        <div class="opts"><span>A. Decreased EPO</span><span>B. Decreased BMR</span><span>C. Increased COMT</span><span>D. Increased Na reabsorption</span><span>E. Decreased hepatic gluconeogenesis</span></div></li>
+      <li>40 years old female patient lightheadedness, fatigue, pale conjunctiva .... ควรตรวจฮอร์โมนใด <span class="gloss">(...which hormone should be tested?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. TSH</span><span>B. IGF-1</span><span>C. Cortisol</span><span>D. FSH/LH</span><span>E. Prolactin</span></div></li>
+      <li>The patient has secondary adrenocortical insufficiency. What are the symptoms? <span class="src">AC76 · AC78</span>
+        <div class="opts"><span>A. Normal Na and K</span><span>B. Hyperpigmentation</span><span>C. Increased blood glucose</span><span>D. Moon face</span><span>E. Exophthalmos</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Low cortisol lets ACTH and MSH rise, which darken skin (p13). Aldosterone loss explains the low sodium and BP, not pigment.</p>
+    <p><b>2. D</b> Low aldosterone means less Na⁺ reabsorption, so D is wrong (p4). Low cortisol lowers gluconeogenesis and metabolism and frees COMT (p6–7, p13). Recall note: the AC69 print has no key; its odd one out is also D (hepatic gluconeogenesis increased).</p>
+    <p><b>3. C</b> Fatigue and low blood pressure point to adrenal insufficiency, so cortisol is tested (p13).</p>
+    <p><b>4. A</b> Secondary insufficiency keeps electrolytes normal and shows no hyperpigmentation (p13). Moon face is excess cortisol. Recall note: the AC76 print asks the same (B, normal blood K and Na).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 11 of 12 (continued)</span><span><b>Pages 13</b> · p. 15</span></div>
+  <h1>Adrenal cortex hypofunction (continued)</h1>
+  <div class="body">
+    <div class="concept">
+      <ul>
+        <li>Items on this page rest on the hypofunction bullets above (page 13).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What should be found in patient with secondary adrenocortical insufficiency? <span class="src">AC72 · AC75</span>
+        <div class="opts"><span>A. Hypotension</span><span>B. Low ACTH level</span><span>C. Sodium retention</span><span>D. Hyperpigmentation</span><span>E. Normal adrenocortical sex hormones</span></div></li>
+      <li>50-year-old woman presents lightheadache nausea weight loss. Physical examination show osthostatic hypertension, pale conjunctiva, and pale skin. Which of the following is the etiology of these symptoms? <span class="src">AC73</span>
+        <div class="opts"><span>A. decreased TSH</span><span>B. decreased ACTH</span><span>C. decreased vasopressin</span><span>D. decreased angiotensin II</span><span>E. decreased mineralocorticoid</span></div></li>
+      <li>A 45-year old man presented with secondary adrecocortical insufficiency. What is most likely to be found in this patient? <span class="src">AC73</span>
+        <div class="opts"><span>A. Increased gluconeogenesis</span><span>B. Increased Na reabsorption</span><span>C. Increased H+ excretion</span><span>D. Decreased catechol o-methyl transferase activity</span><span>E. Increased serum cortisol when given exogenous ACTH</span></div></li>
+      <li>Which disease/syndrome is an example of secondary adrenocortical insufficiency? <span class="src">AC77</span>
+        <div class="opts"><span>A. Sheehan’s syndrome</span><span>B. Addison’s disease</span><span>C. Conn’s syndrome</span><span>D. Cushing’s syndrome</span><span>E. Adrenogenital syndrome</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> In secondary insufficiency the pituitary fails, so ACTH is low (p13). Hyperpigmentation and sodium loss belong to primary disease. Recall note: the AC75 print of this stem has other options and both its keys say C (hypo-Na, hyper-K), which p13 contradicts; answer uncertain for that print.</p>
+    <p><b>2. B</b> Pale skin without pigment points to secondary insufficiency, so ACTH is low (p13); primary disease would darken skin. Recall note: the stem prints orthostatic hypertension; hypotension is meant.</p>
+    <p><b>3. E</b> Secondary insufficiency has a failing pituitary but a responsive cortex, so exogenous ACTH raises cortisol (not in the handout).</p>
+    <p><b>4. A</b> Sheehan's syndrome is a pituitary cause, so it gives secondary insufficiency (p13). Addison's disease, Conn's and Cushing's are adrenal or excess states.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Topic 12 of 12</span><span><b>Pages 14</b> · p. 16</span></div>
+  <h1>Pheochromocytoma</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="10a-adrenal-glands-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Medullary disease <small>p14</small></h2>
+      <ul>
+        <li>Hypofunction is rarely seen.</li>
+        <li>Hyperfunction is pheochromocytoma (chromaffinoma, pheochromatoma).</li>
+      </ul>
+      <h2>Tumor <small>p14</small></h2>
+      <ul>
+        <li>A tumor of <span class="k">chromaffin cells</span>: about 90% in the gland and about 10% in extra-adrenal medullary tissue.</li>
+        <li>Inside the gland: epinephrine over norepinephrine.</li>
+        <li>Outside the gland: <span class="k">norepinephrine over epinephrine</span>.</li>
+      </ul>
+      <h2>Symptoms <small>p14</small></h2>
+      <ul>
+        <li>Severe headache, palpitations and forceful heartbeat.</li>
+        <li>High blood pressure (a <span class="k">curable hypertension</span>).</li>
+        <li>Heavy sweating, fatigue and high blood glucose.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Episodic headache, palpitations and sweating with hypertension in a young adult is the classic pheochromocytoma picture; the tumor releases catecholamines.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 29-year-old woman presents with paroxysmal episodes of headaches, anxiety, and palpitations. The physician suspects an anxiety disorder, but orders laboratory studies to rule out underlying disease. The lab findings of hypercalcemia and elevated urinary catecholamines suggest the possibility of Type II multiple endocrine neoplasia (MEN II). Which of the following is the hallmark of pheochromocytoma? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Dry skin</span><span>B. Lethargy</span><span>C. Weight gain</span><span>D. Hypertension</span><span>E. Hypoglycemia</span></div></li>
+      <li>(Case and choices by ChatGPT) A 38-year-old man presents to the emergency department with recurrent episodes of pounding headaches, palpitations, and profuse sweating. These episodes occur suddenly and are accompanied by high blood pressure readings, which return to normal between episodes. He has no significant past medical history. On physical exam, his blood pressure is 180/110 mmHg and heart rate is 115 bpm. A CT scan of the abdomen reveals a mass on the right adrenal gland. Which of the following is the most likely diagnosis? <span class="src">AC79</span>
+        <div class="opts"><span>A. Cushing syndrome</span><span>B. Hyperaldosteronism</span><span>C. Pheochromocytoma</span><span>D. Addison disease</span><span>E. Renal artery stenosis</span></div></li>
+      <li>29-year-old man presents with headache, sweating, Fluctuation of blood pressure, HR = 114/min CT show abdominal mass. What is the cause of these symptoms? <span class="src">AC71</span>
+        <div class="opts"><span>A. Catecholamine-secreting chromaffin cell</span><span>B. Cortisol-secreting chromaffin cell</span><span>C. Cortisol and Catecholamine-secreting chromaffin cell</span><span>D. Adrenal granulosa cell</span><span>E. Zona Glomerulosa and fasciculate</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S2E1 “Acceptance” (pheochromocytoma): House consults on a Death Row inmate (LL Cool J) with mysterious symptoms, while Cameron argues the hospital's resources would be better spent on a young cancer patient.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Hypertension is the hallmark (p14), with headache, palpitations and sweating. Hypoglycemia fails: blood glucose rises.</p>
+    <p><b>2. C</b> Episodic headache, palpitations, sweating and hypertension with an adrenal mass is pheochromocytoma (p14). Cushing and Addison do not fit.</p>
+    <p><b>3. A</b> Headache, sweating and fluctuating BP from an abdominal mass fit a catecholamine-secreting chromaffin cell tumor (p14), which can sit outside the adrenal.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Summary 1 of 2</span><span><b>Pages 1–8, 12–13</b> · p. 17</span></div>
+  <h1>Adrenal cortex</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Zones and control <small>p1–2</small></h2>
+      <ul>
+        <li>Glomerulosa → <span class="k">aldosterone</span>; fasciculata → <span class="k">cortisol</span>; reticularis → sex hormones.</li>
+        <li>CRF → ACTH → cortex.</li>
+      </ul>
+      <h2>Hormone actions <small>p4–8</small></h2>
+      <ul>
+        <li>Mineralocorticoid excess: ↑ Na⁺ reabsorption and ↑ K⁺ and H⁺ loss → hypertension, hypokalemia, alkalosis.</li>
+        <li>Glucocorticoid action: ↑ blood glucose by {gluconeogenesis}; inhibits <span class="k">⟨COMT⟩</span>.</li>
+        <li>Stress: ACTH up to <span class="k">20-fold</span>.</li>
+        <li>Adrenal androgen is controlled by ACTH, not gonadotropin.</li>
+      </ul>
+      <h2>Disorders <small>p12–13</small></h2>
+      <ul>
+        <li>Cushing's syndrome: moon face, buffalo hump, purple striae, DM.</li>
+        <li>Addison's disease: shock and hyperpigmentation from <span class="k">ACTH ↑</span>.</li>
+        <li>Secondary insufficiency: <span class="k">normal electrolytes</span> and no pigment.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which stimulus of aldosterone release starts at the juxtaglomerular apparatus? <span class="src">Check</span></li>
+      <li>Think: Why does Addison's disease darken the skin while secondary insufficiency does not? <span class="src">Check</span></li>
+      <li>Think: A woman has hirsutism and acne, with a brain tumor raising ACTH. Which syndrome is this, and why do all three cortex hormone groups rise? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The renin-angiotensin system: ⟨renin⟩ leads to angiotensin II, which acts on the cortex (p4).</p>
+    <p><b>2.</b> Primary failure raises ACTH and MSH, which darken skin; in secondary insufficiency the pituitary fails, so ACTH does not rise (p13).</p>
+    <p><b>3.</b> Cushing's syndrome: ACTH drives the cortex, so cortisol, aldosterone and androgen all rise (p12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adrenal glands · Summary 2 of 2</span><span><b>Pages 9–11, 14</b> · p. 18</span></div>
+  <h1>Adrenal medulla</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Medulla <small>p9–11</small></h2>
+      <ul>
+        <li>Chromaffin cells release epinephrine 75% and norepinephrine 25% on <span class="k">splanchnic nerve</span> stimulation.</li>
+        <li>Synthesis: tyrosine → DOPA → dopamine → norepinephrine → epinephrine.</li>
+        <li>Epinephrine raises glucose and cardiac output; norepinephrine raises peripheral resistance.</li>
+      </ul>
+      <h2>Disorder <small>p14</small></h2>
+      <ul>
+        <li><span class="k">Pheochromocytoma</span> is a chromaffin cell tumor with hypertension, headache, palpitations and sweating.</li>
+        <li>Outside the gland norepinephrine exceeds epinephrine.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme makes epinephrine from norepinephrine? <span class="src">Check</span></li>
+      <li>Think: Why does norepinephrine slow the heart although it raises blood pressure? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨PNMT⟩ (p10).</p>
+    <p><b>2.</b> It raises peripheral resistance and blood pressure, and a baroreceptor reflex then slows the heart (p11).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

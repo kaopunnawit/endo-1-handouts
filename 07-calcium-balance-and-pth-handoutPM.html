@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calcium balance and regulation · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Biochemistry</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Calcium balance and regulation</h1>
+  <p class="meta">Sutima Luangdilok PhD, MD · Department of Biochemistry, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Assoc. Prof. Kasiphak Kaikaew, MD, PhD · Department of Physiology, MDCU</p>
+  <p class="meta">Source: 120369 PTH Calcium SL,KK.pdf (68 pages, PDF page numbering used)</p>
+  <p class="meta">21 topics · 41 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/07-calcium-balance-and-pth-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h2m1 0h3m2 0h7m-41 1h1m5 0h1m2 0h3m3 0h3m5 0h1m3 0h2m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m2 0h3m2 0h1m2 0h5m1 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h2m1 0h1m1 0h2m2 0h1m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m2 0h1m3 0h1m5 0h2m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m4 0h2m3 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h4m1 0h4m1 0h1m1 0h2m6 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h1m4 0h3m5 0h3m1 0h4m2 0h1m1 0h1m1 0h1m-34 1h1m2 0h1m3 0h4m2 0h1m1 0h2m1 0h1m3 0h2m2 0h2m2 0h3m2 0h3m-38 1h1m1 0h3m3 0h5m1 0h1m1 0h5m2 0h1m2 0h1m1 0h2m1 0h1m3 0h3m-39 1h2m1 0h2m1 0h2m2 0h3m1 0h1m2 0h2m1 0h2m2 0h4m1 0h1m2 0h1m4 0h2m-38 1h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m2 0h4m1 0h1m2 0h7m2 0h1m2 0h1m-38 1h1m3 0h2m1 0h1m9 0h1m2 0h1m3 0h1m1 0h1m3 0h1m4 0h1m-39 1h5m1 0h1m1 0h1m10 0h1m3 0h1m2 0h3m1 0h1m3 0h1m1 0h2m1 0h2m-41 1h1m2 0h1m4 0h5m1 0h2m1 0h2m1 0h4m1 0h1m2 0h4m2 0h1m-33 1h2m1 0h2m2 0h1m3 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m-40 1h2m1 0h1m5 0h9m2 0h1m1 0h2m1 0h1m1 0h1m5 0h2m2 0h3m-41 1h1m1 0h2m2 0h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m4 0h1m2 0h1m2 0h5m-41 1h1m7 0h1m1 0h2m2 0h1m4 0h3m1 0h3m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m1 0h2m1 0h4m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m2 0h2m3 0h2m-40 1h2m1 0h1m4 0h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h3m2 0h2m3 0h3m-41 1h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h2m3 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m1 0h2m-38 1h3m3 0h2m1 0h2m1 0h3m1 0h2m1 0h1m2 0h4m2 0h1m5 0h3m1 0h1m-40 1h2m2 0h2m2 0h1m1 0h1m5 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h4m4 0h2m-39 1h4m2 0h1m1 0h3m1 0h3m2 0h4m1 0h2m5 0h1m1 0h1m3 0h1m2 0h1m-37 1h3m1 0h2m2 0h2m2 0h2m2 0h1m1 0h2m1 0h2m1 0h2m2 0h2m2 0h1m2 0h2m-39 1h1m1 0h1m3 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m1 0h1m3 0h1m2 0h1m-40 1h2m2 0h1m1 0h7m2 0h1m1 0h1m3 0h1m2 0h1m3 0h2m2 0h2m5 0h1m-37 1h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m3 0h5m3 0h2m-41 1h1m1 0h1m2 0h2m1 0h6m2 0h1m5 0h3m7 0h1m2 0h1m1 0h1m1 0h2m-34 1h1m3 0h2m2 0h1m1 0h2m2 0h2m1 0h1m1 0h5m1 0h2m2 0h1m-37 1h1m3 0h3m2 0h2m1 0h3m1 0h1m4 0h1m3 0h2m1 0h1m1 0h7m1 0h1m1 0h1m-33 1h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m3 0h3m1 0h1m2 0h2m3 0h1m1 0h3m-41 1h7m3 0h1m1 0h2m1 0h2m1 0h2m1 0h2m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m5 0h1m1 0h1m4 0h3m2 0h3m4 0h1m1 0h3m2 0h1m3 0h5m-41 1h1m1 0h3m1 0h1m2 0h1m2 0h3m3 0h1m1 0h1m5 0h3m3 0h5m3 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m1 0h1m6 0h2m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m2 0h1m3 0h1m2 0h2m1 0h1m4 0h1m2 0h2m3 0h1m1 0h3m-41 1h1m5 0h1m3 0h1m1 0h3m2 0h2m1 0h8m1 0h4m2 0h1m3 0h1m-40 1h7m1 0h1m5 0h4m1 0h4m4 0h3m2 0h1m2 0h3m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Where calcium sits and how plasma calcium circulates</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Albumin and pH change measured and ionized calcium</td><td>7–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Calcium and excitability: signs of hypocalcemia</td><td>11–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Calcium flows between ECF, gut, kidney and bone</td><td>15–18</td><td>5</td></tr>
+    <tr><td>5</td><td>Intestinal calcium absorption</td><td>19–20</td><td>6</td></tr>
+    <tr><td>6</td><td>Renal calcium reabsorption and the balance equation</td><td>21–22</td><td>7</td></tr>
+    <tr><td>7</td><td>Bone remodelling: osteoblasts and osteoclasts</td><td>23–26</td><td>8</td></tr>
+    <tr><td>8</td><td>Factors controlling bone remodelling and osteoporosis</td><td>27–28</td><td>9</td></tr>
+    <tr><td>9</td><td>Hormonal control of ionized calcium and the calcium-sensing receptor</td><td>30–34</td><td>10</td></tr>
+    <tr><td>10</td><td>PTH synthesis and bone resorption</td><td>35–37</td><td>11</td></tr>
+    <tr><td>11</td><td>PTH in the kidney, regulation of release, intermittent and chronic PTH</td><td>38–41</td><td>12</td></tr>
+    <tr><td>12</td><td>Vitamin D forms and the actions of calcitriol</td><td>43–44</td><td>13</td></tr>
+    <tr><td>13</td><td>Regulation of calcitriol and PTH compared with vitamin D</td><td>45–46</td><td>14</td></tr>
+    <tr><td>14</td><td>Calcium and phosphate balance are linked</td><td>47–48</td><td>15</td></tr>
+    <tr><td>15</td><td>Calcitonin</td><td>50–52</td><td>16</td></tr>
+    <tr><td>16</td><td>Hormone summary table and FGF23</td><td>55–58</td><td>18</td></tr>
+    <tr><td>17</td><td>Case 1: hypocalcemia after thyroidectomy</td><td>59</td><td>20</td></tr>
+    <tr><td>18</td><td>Causes of hypocalcemia</td><td>60</td><td>21</td></tr>
+    <tr><td>19</td><td>Chronic kidney disease and its bone disorder</td><td>61–62</td><td>22</td></tr>
+    <tr><td>20</td><td>Hypercalcemia: causes and PTH patterns</td><td>63–66</td><td>24</td></tr>
+    <tr><td>21</td><td>Case 5: acute hyperventilation</td><td>67</td><td>25</td></tr>
+    <tr><td></td><td>Summary 1 of 2: Calcium distribution, balance and bone</td><td>3–28</td><td>26</td></tr>
+    <tr><td></td><td>Summary 2 of 2: Hormones and calcium disorders</td><td>30–67</td><td>27</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 1 of 21</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Where calcium sits and how plasma calcium circulates</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="07-calcium-balance-and-pth-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="07-calcium-balance-and-pth-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="07-calcium-balance-and-pth-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="07-calcium-balance-and-pth-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Distribution in the body <small>p3–5</small></h2>
+      <ul>
+        <li>Calcium is the most abundant mineral in the body, about 1.1 to 1.3 kg in an adult man.</li>
+        <li>99% sits in bones and teeth as <span class="k">hydroxyapatite</span> Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>, a stable pool that is not really exchangeable.</li>
+        <li>The 1% found outside skeletal tissue (13 g) is the really exchangeable part:<ul><li><span class="k">0.9%</span> intracellular: muscle contraction, second messenger signals</li><li><span class="k">0.1%</span> extracellular fluid (10 mg/dL): neuron excitability, coagulation, neurotransmitter release at the synapse, “cement” for tight junctions</li></ul></li>
+        <li>Extracellular calcium also supports myocardial and smooth muscle contraction.</li>
+      </ul>
+      <h2>Plasma calcium <small>p6</small></h2>
+      <ul>
+        <li>Plasma calcium is held within a narrow range of <span class="k">9–10</span> mg/dL.</li>
+        <li><span class="k">Free ionised</span> calcium (45–50%) is the biologically active form.</li>
+        <li>Bound calcium (about 50%) is <span class="k">40%</span> on albumin and 10% on anions (phosphate, sulfate, citrate).</li>
+        <li>A routine plasma calcium measures free plus bound calcium.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What share of body calcium lies in bone, and in what form? <span class="src">Check</span></li>
+      <li>Which plasma calcium fraction is biologically active, and does a routine lab value measure only it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 99%, as hydroxyapatite; the rest is intracellular (0.9%) and extracellular (0.1%).</p>
+    <p><b>2.</b> Free ionised calcium (45–50%); no, the routine value includes the bound fraction too.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 2 of 21</span><span><b>Pages 7–9</b> · p. 3</span></div>
+  <h1>Albumin and pH change measured and ionized calcium</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="07-calcium-balance-and-pth-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="07-calcium-balance-and-pth-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="07-calcium-balance-and-pth-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Albumin <small>p7</small></h2>
+      <ul>
+        <li>Total calcium of 9–10 mg/dL is free plus bound.</li>
+        <li>Albumin shifts <span class="k">total but not ionized</span> calcium.</li>
+        <li>Corrected Ca<sup>2+</sup> = measured Ca + (<span class="k">0.8 × (4 − albumin)</span>).</li>
+        <li>Example: measured 7.5 mg/dL with albumin 2 g/dL corrects to <span class="k">9.1</span> mg/dL.</li>
+        <li>Measured 7.5 mg/dL with albumin 4 g/dL is a <span class="k">real low ionized</span> calcium, as in carpopedal spasm.</li>
+      </ul>
+      <h2>pH <small>p8–9</small></h2>
+      <ul>
+        <li>pH shifts <span class="k">ionized but not total</span> calcium.</li>
+        <li>Acidosis: <span class="k">↑ ionized</span> calcium.</li>
+        <li>Alkalosis: ↓ ionized calcium, so <span class="k">tetany</span> (e.g. hyperventilation with respiratory alkalosis).</li>
+        <li>Low ionized calcium shows as carpopedal spasm of the hand.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not a true hypocalcemia: low total calcium with low albumin leaves ionized calcium normal.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 22-year-old woman presents with acute onset of anxiety, rapid breathing, perioral numbness, and carpopedal spasm. Laboratory studies show that her total serum calcium level is normal (Generated choices by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Increased calcium binding to albumin</span><span>B. Increased total serum calcium</span><span>C. Decreased parathyroid hormone secretion</span><span>D. Decreased vitamin D activation</span><span>E. Increased calcitonin secretion</span></div></li>
+      <li>Measured Ca is 6.0 mg/dL with albumin 2 g/dL. What is the corrected calcium? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Hyperventilation alkalosis lowers ionized, not total, calcium as more binds albumin (binding not in the handout). B fails: total calcium is unchanged. Recall note: the recalled stem has no question sentence.</p>
+    <p><b>2.</b> 6.0 + 0.8 × (4 − 2) = 7.6 mg/dL.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 3 of 21</span><span><b>Pages 11–13</b> · p. 4</span></div>
+  <h1>Calcium and excitability: signs of hypocalcemia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="07-calcium-balance-and-pth-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="07-calcium-balance-and-pth-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="07-calcium-balance-and-pth-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Excitability <small>p11</small></h2>
+      <ul>
+        <li>Hypercalcemia: cellular <span class="k">hypoexcitability</span> (weakness, constipation, coma).</li>
+        <li>Hypocalcemia: cellular <span class="k">hyperexcitability</span> (muscle spasm, abnormal sensation, seizure).</li>
+        <li>Na<sup>+</sup> channels open at more negative voltage when extracellular Ca is 0.5 mM than when it is 5 mM.</li>
+      </ul>
+      <h2>Hyperexcitability theories <small>p12</small></h2>
+      <ul>
+        <li>Low calcium may:<ul><li>induce Na<sup>+</sup> influx through the leaky channel</li><li>reduce K<sup>+</sup> outflow</li><li>enhance Na<sup>+</sup> influx by a “surface charge” mechanism</li><li>enhance cation influx via cyclic nucleotide-gated channels</li><li>enhance ion influx through AMPA receptors</li><li>enhance release of glutamate, the excitatory transmitter</li></ul></li>
+      </ul>
+      <h2>Clinical signs <small>p13</small></h2>
+      <ul>
+        <li><span class="k">Trousseau’s sign</span>: carpopedal spasm, elicited with a blood-pressure cuff on the arm.</li>
+        <li><span class="k">Chvostek’s sign</span>: a facial sign of hypocalcemia.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40-year-old man coming with a 2-day history of muscle cramp and muscle weakness. During cuffing for blood pressure evaluation, the patient shows MCP joint flexion and IP joint extension and finger adduction. What is the underlying mechanism of the symptoms? <span class="src">AC80</span>
+        <div class="opts"><span>1. Low calcium and phosphate cause tetany</span><span>2. Low calcium causes muscle hyperexcitability</span><span>3. High calcium causes muscle hyperexcitability</span><span>4. High calcium and phosphate cause tetany</span><span>5. High calcium and low phosphate result in tetany</span></div></li>
+      <li>Which direction does excitability move in hypercalcemia, and what are its signs? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 2</b> Low calcium raises cellular excitability (hyperexcitability), producing spasm with Trousseau's sign. High calcium causes hypoexcitability instead, so 3 and 5 fail.</p>
+    <p><b>2.</b> Hypoexcitability: weakness, constipation and coma.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 4 of 21</span><span><b>Pages 15–18</b> · p. 5</span></div>
+  <h1>Calcium flows between ECF, gut, kidney and bone</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="07-calcium-balance-and-pth-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="07-calcium-balance-and-pth-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="07-calcium-balance-and-pth-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="07-calcium-balance-and-pth-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Routes and hormones <small>p15–17</small></h2>
+      <ul>
+        <li>Balance rule: dietary intake equals Ca<sup>2+</sup> loss in urine plus feces.</li>
+        <li>Three hormones (PTH, calcitriol, calcitonin) mainly act on three organs: bone (<span class="k">formation and resorption</span>), intestine (absorption), kidney (urinary excretion).</li>
+        <li>Bone to ECF:<ul><li>PTH, calcitriol and cortisol</li><li>calcitonin moves calcium the other way</li></ul></li>
+        <li>In kidney tubules, PTH (+) and calcitonin (−) act on reabsorption.</li>
+        <li>Four calcium flows:<ul><li>absorption of ingested calcium (intake)</li><li>secretion into the intestine (output)</li><li>renal excretion in urine (<span class="k">main output</span>)</li><li>exchange between ECF and bone</li></ul></li>
+      </ul>
+      <h2>Daily budget <small>p18</small></h2>
+      <ul>
+        <li>1000 mg ingested: <span class="k">400 mg</span> absorbed, 300 mg secreted back, feces 900 mg (600 + 300).</li>
+        <li>Kidney: 99% reabsorption, 1% lost as urine (100 mg/day).</li>
+        <li>Bone remodelling: deposition 500 mg and resorption 500 mg.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Of 1000 mg ingested, how much is absorbed and how much leaves in feces? <span class="src">Check</span></li>
+      <li>Which route is the main calcium output, and how much appears in urine daily? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 400 mg is absorbed and 300 mg is secreted back; feces carry 900 mg (600 + 300).</p>
+    <p><b>2.</b> The kidney; 100 mg/day, about 1% of the calcium handled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 5 of 21</span><span><b>Pages 19–20</b> · p. 6</span></div>
+  <h1>Intestinal calcium absorption</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="07-calcium-balance-and-pth-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="07-calcium-balance-and-pth-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Incomplete absorption <small>p19</small></h2>
+      <ul>
+        <li>Active vitamin D (<span class="k">calcitriol</span>) is required for calcium absorption.</li>
+        <li>Calcium combines with anions in the lumen into insoluble salts (calcium phosphate, calcium oxalate) that cannot be absorbed.</li>
+        <li>Of 1000 mg ingested, 400 mg may be absorbed and 300 mg is lost back through digestive secretions.</li>
+        <li>Net absorption is <span class="k">100–200</span> mg.</li>
+      </ul>
+      <h2>Two mechanisms <small>p20</small></h2>
+      <ul>
+        <li>{paracellular transport}: passive, <span class="k">predominant</span>, not regulated.</li>
+        <li>{active transcellular transport} enters by <span class="k">TRPV6</span> on the apical membrane of duodenum and proximal jejunum, influenced by active vitamin D.</li>
+        <li>Inside the cell, calcium binds <span class="k">calbindin</span> to keep free [Ca<sup>2+</sup>] low.</li>
+        <li>Basolateral exit is by <span class="k">⟨Ca<sup>2+</sup>-ATPase⟩</span> or Na<sup>+</sup>-Ca<sup>2+</sup> exchangers (NCX).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which apical channel carries active calcium absorption, and which hormone influences it? <span class="src">Check</span></li>
+      <li>Why is net absorption only 100–200 mg of 1000 mg ingested? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> TRPV6 in duodenum and proximal jejunum; active vitamin D (calcitriol).</p>
+    <p><b>2.</b> Only 400 mg is absorbed, 300 mg is secreted back, and calcium forms insoluble salts with anions.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 6 of 21</span><span><b>Pages 21–22</b> · p. 7</span></div>
+  <h1>Renal calcium reabsorption and the balance equation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="07-calcium-balance-and-pth-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="07-calcium-balance-and-pth-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Filtration and reabsorption <small>p21</small></h2>
+      <ul>
+        <li>Ionized calcium is freely filtered at the glomerulus; 90% of the filtered calcium is reabsorbed.</li>
+        <li>Reabsorption by segment:<ul><li><span class="k">70%</span> proximal tubule, passive with Na<sup>+</sup> reabsorption</li><li>20% thick ascending loop of Henle (TALH), passive paracellular</li><li>10% distal tubule, active transcellular via <span class="k">TRPV5</span>, influenced by PTH and active vitamin D</li></ul></li>
+        <li>Only 1% of calcium is excreted via urine (100 mg/day).</li>
+      </ul>
+      <h2>Balance equation <small>p22</small></h2>
+      <ul>
+        <li>Calcium intake equals output: 1000 mg ingested = feces 900 mg (600 + 300) + urine 100 mg.</li>
+        <li>Vitamin D acts on gut absorption; PTH and vitamin D act on the kidney step.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nephron segment reabsorbs 70% of filtered calcium, and by what mechanism? <span class="src">Check</span></li>
+      <li>Which distal channel is regulated by PTH and active vitamin D? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The proximal tubule, passively with Na+ reabsorption.</p>
+    <p><b>2.</b> TRPV5 (active transcellular reabsorption in the distal tubule).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 7 of 21</span><span><b>Pages 23–26</b> · p. 8</span></div>
+  <h1>Bone remodelling: osteoblasts and osteoclasts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="07-calcium-balance-and-pth-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="07-calcium-balance-and-pth-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="07-calcium-balance-and-pth-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="07-calcium-balance-and-pth-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Remodelling <small>p23–24</small></h2>
+      <ul>
+        <li>Remodelling keeps normal adult bone mass.</li>
+        <li>Resorption is followed by formation in a cycle of about <span class="k">100 days</span>, throughout life.</li>
+        <li>About 5% of bone mass is being remodelled at any time (about 2 million remodelling units).</li>
+      </ul>
+      <h2>Deposition <small>p25</small></h2>
+      <ul>
+        <li>Under PTH and vitamin D<sub>3</sub>, osteoblasts secrete collagen, <span class="k">osteocalcin</span>, osteonectin and proteoglycans.</li>
+        <li>Collagen plus other proteins is called <span class="k">osteoid</span>.</li>
+        <li>Hydroxyapatite crystals from osteoblasts plus that protein mix form the mineralized matrix.</li>
+      </ul>
+      <h2>Resorption <small>p25–26</small></h2>
+      <ul>
+        <li>Osteoclasts are large, multinucleate cells from macrophage stem cells.</li>
+        <li><span class="k">RANK receptors</span> activate osteoclasts; <span class="k">OPG</span> modulates RANK-L activity.</li>
+        <li>Osteoclasts secrete HCl and proteases that dissolve hydroxyapatite and collagen, releasing Ca<sup>2+</sup> into blood.</li>
+        <li>Increased resorption takes about 12 hours to become measurable.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell makes the calcified matrix, and which cell dissolves it? <span class="src">Check</span></li>
+      <li>Which receptor activates osteoclasts, and which protein modulates RANK-L? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Osteoblasts make it; osteoclasts dissolve it with acid and proteases.</p>
+    <p><b>2.</b> RANK activates osteoclasts; osteoprotegerin (OPG) modulates RANK-L.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 8 of 21</span><span><b>Pages 27–28</b> · p. 9</span></div>
+  <h1>Factors controlling bone remodelling and osteoporosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="07-calcium-balance-and-pth-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="07-calcium-balance-and-pth-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Bone mass <small>p27</small></h2>
+      <ul>
+        <li>Adult bone mass depends on the balance of osteoblast and osteoclast activity, controlled by hormones, cytokines and receptors.</li>
+        <li>Resorption above deposition loses bone: osteopenia, then osteoporosis.</li>
+        <li>T-score bands:<ul><li>normal: −1 SD or more</li><li>osteopenia: −1 to −2.5 SD</li><li>osteoporosis: <span class="k">−2.5 SD or less</span></li></ul></li>
+      </ul>
+      <h2>Controlling factors <small>p28</small></h2>
+      <ul>
+        <li>Resorption is stimulated by <span class="k">PTH</span> and inhibited by calcitonin, phosphate and sex hormones.</li>
+        <li>Deposition is promoted by <span class="k">physical stress</span> (walking), sex hormones and growth hormone.</li>
+        <li>Osteoporosis follows:<ul><li>long immobilization in bed</li><li>postmenopausal fall in sex hormones</li><li>Cushing’s syndrome</li><li>growth hormone deficiency</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient is bed-bound for months and loses bone. Which stimulus for deposition is missing? <span class="src">Check</span></li>
+      <li>Name three factors that inhibit bone resorption. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Physical stress such as walking.</p>
+    <p><b>2.</b> Calcitonin, phosphate and sex hormones.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 9 of 21</span><span><b>Pages 30–34</b> · p. 10</span></div>
+  <h1>Hormonal control of ionized calcium and the calcium-sensing receptor</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="07-calcium-balance-and-pth-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="07-calcium-balance-and-pth-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="07-calcium-balance-and-pth-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="07-calcium-balance-and-pth-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two kinds of regulation <small>p30</small></h2>
+      <ul>
+        <li>Non-hormonal:<ul><li>rapid, limited capacity</li><li>uses protein-bound calcium and the exchangeable bone pool (1% of bone calcium)</li></ul></li>
+        <li>Hormonal:<ul><li><span class="k">slower</span>, greater capacity</li><li>the principal mechanisms regulating plasma calcium and phosphate</li></ul></li>
+      </ul>
+      <h2>Three hormones <small>p31</small></h2>
+      <ul>
+        <li>PTH and calcitriol <span class="k">↑ calcium</span>; calcitonin ↓ calcium.</li>
+      </ul>
+      <h2>PTH and its sensor <small>p33–34</small></h2>
+      <ul>
+        <li>PTH is a polypeptide made by <span class="k">chief cells</span> of the parathyroid glands, on the posterior thyroid.</li>
+        <li>Main function: ↑ plasma ionized calcium; stimulus: ↓ plasma Ca<sup>2+</sup>.</li>
+        <li>The sensor is the <span class="k">calcium sensing receptor</span>, a G protein-coupled receptor, the first membrane receptor whose ligand is an ion.</li>
+        <li>↑ ionized Ca<sup>2+</sup> suppresses PTH release; ↓ Ca<sup>2+</sup> lifts the suppression (tonic release).</li>
+        <li>Active vitamin D (1,25(OH)<sub>2</sub>D) and <span class="k">FGF23</span> also suppress PTH expression.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pair of hormones have antagonistic effects on each other? <span class="src">AC74 · AC77</span>
+        <div class="opts"><span>A. Epinephrine - Norepinephrine</span><span>B. Calcitonin - PTH</span><span>C. Thyroxine - PTH</span><span>D. Glucocorticoid - Mineralocorticoid</span></div></li>
+      <li>A 20-year-old woman is diagnosed with familial hypocalciuric hypercalcemia due to mutation of CaSR. How does this affect PTH production? <span class="src">AC80</span>
+        <div class="opts"><span>1. Increase due to decrease Ca2+ sensitivity</span><span>2. Increase due to defective receptor on osteoblast</span><span>3. Decrease due to increase Ca2+ sensitivity</span><span>4. Decrease due to overactivity of osteoblast</span><span>5. No change</span></div></li>
+      <li>Which of the following does not involve in regulation of calcium? <span class="src">AC72</span>
+        <div class="opts"><span>A. bone</span><span>B. Pancreas</span><span>C. kidney</span><span>D. parathyroid gland</span><span>E. thyroid gland</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Calcitonin lowers plasma calcium while PTH raises it. AC74 asked the same pair from PTH's side.</p>
+    <p><b>2. 1</b> A less sensitive CaSR reads calcium as low, weakening suppression, so PTH rises (FHH itself not in the handout).</p>
+    <p><b>3. B</b> Bone, kidney, parathyroid gland and thyroid gland (calcitonin) all take part in calcium control; the pancreas does not.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 10 of 21</span><span><b>Pages 35–37</b> · p. 11</span></div>
+  <h1>PTH synthesis and bone resorption</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="07-calcium-balance-and-pth-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="07-calcium-balance-and-pth-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="07-calcium-balance-and-pth-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Synthesis <small>p35</small></h2>
+      <ul>
+        <li>Prepro-PTH (115 aa) → pro-PTH (90 aa) → intact PTH (<span class="k">84 amino acids</span>), the active form.</li>
+        <li>All biological activity lies in the first 34 N-terminal amino acids.</li>
+        <li>Intact PTH has a plasma half-life of 2–4 min.</li>
+      </ul>
+      <h2>Three ways PTH raises calcium <small>p36</small></h2>
+      <ul>
+        <li>↑ bone resorption (direct).</li>
+        <li>↑ renal calcium reabsorption (direct) but ↓ <span class="k">phosphate</span> reabsorption.</li>
+        <li>↑ vitamin D activation by renal <span class="k">⟨1α-hydroxylase⟩</span>, so calcitriol ↑ gut calcium absorption (indirect).</li>
+        <li>The PTH receptor (PTH1R) couples to G<sub>s</sub>α (adenylyl cyclase, cAMP) and G<sub>q/11</sub>α (PLC).</li>
+      </ul>
+      <h2>Bone resorption <small>p37</small></h2>
+      <ul>
+        <li>PTH on osteoblasts ↑ <span class="k">RANKL</span> synthesis and ↓ OPG synthesis.</li>
+        <li>The ligand binds RANK on pre-osteoclasts → ↑ differentiation into mature osteoclasts.</li>
+        <li>Mature osteoclasts release acid and enzymes (cathepsin K), freeing Ca, PO<sub>4</sub> and ALP.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Patients with primary hyperparathyroidism also experience reduced mineral bone density, which cellular mechanism supports these symptoms? <span class="src">AC81</span>
+        <div class="opts"><span>A. Increased RANKL on osteoblast</span><span>B. Increased activation of vitamin D by 25-hydroxylase</span><span>C. Decreased activation of vitamin D by 1-hydroxylase</span><span>D. Direct activation of osteoclast by PTH</span><span>E. Inhibit osteoblast proliferation and differentiation</span></div></li>
+      <li>A 45-year-old woman undergoes neck surgery for a thyroid mass. Two days later, she develops perioral numbness, muscle cramps, and a positive Chvostek sign. Laboratory results show low serum calcium levels. Which of the following physiological changes is most likely present in this patient? (Generated choices by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Decreased intestinal calcium absorption due to low calcitriol levels</span><span>B. Increased renal calcium excretion due to reduced PTH effect</span><span>C. Increased calcitonin secretion from thyroid C cells</span><span>D. Decreased bone resorption due to low parathyroid hormone secretion</span><span>E. Increased phosphate excretion by the proximal tubule</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> PTH acts on osteoblasts to raise RANKL and lower OPG, driving osteoclast differentiation. PTH does not activate osteoclasts directly, so D is wrong.</p>
+    <p><b>2. D</b> With little PTH, osteoblasts make less RANKL, so osteoclast bone resorption falls. Recall note: A (mildly ↓ calcitriol in Case 1) and B (less renal calcium reabsorption) also follow from low PTH, but the recalled key is D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 11 of 21</span><span><b>Pages 38–41</b> · p. 12</span></div>
+  <h1>PTH in the kidney, regulation of release, intermittent and chronic PTH</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="07-calcium-balance-and-pth-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="07-calcium-balance-and-pth-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="07-calcium-balance-and-pth-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="07-calcium-balance-and-pth-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Kidney actions <small>p38</small></h2>
+      <ul>
+        <li>Distal nephron: PTH ↑ TRPV6, calbindin-D28K, NCX1 and PMCA1b → ↑ calcium reabsorption → ↑ plasma calcium.</li>
+        <li>Proximal tubule: PTH internalizes and destroys Na-phosphate transporters → ↓ <span class="k">phosphate reabsorption</span> → ↓ plasma phosphate.</li>
+      </ul>
+      <h2>Release of PTH <small>p39</small></h2>
+      <ul>
+        <li>Stimulated by ↓ Ca<sup>2+</sup> and <span class="k">↑ phosphate</span> (also ↓ magnesium).</li>
+        <li>Inhibited by ↑ Ca<sup>2+</sup>, calcitriol and FGF-23.</li>
+      </ul>
+      <h2>Pulsed versus continuous exposure <small>p40–41</small></h2>
+      <ul>
+        <li>Intermittent PTH → osteoblast proliferation → ↑ bone mass (<span class="k">net bone formation</span>).</li>
+        <li>Chronic continuous PTH → ↑ RANKL, ↓ OPG → osteoclast proliferation, ↑ turnover (net bone resorption).</li>
+        <li><span class="k">Teriparatide</span> is recombinant 34 amino-terminal residues of human PTH, used for osteoporosis.</li>
+        <li>PTH ↑ bone metabolism, ↑ renal calcium reabsorption and ↑ 1,25-dihydroxyvitamin D synthesis (↑ gut calcium absorption).</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not chronic PTH excess, which resorbs bone; only intermittent PTH builds bone.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is correct regarding parathyroid hormone (PTH)? <span class="src">AC74 · AC75 · AC76 · AC78 · AC80 · AC81</span>
+        <div class="opts"><span>A. PTH receptor is a nuclear receptor.</span><span>B. PTH is an amino acid-derived hormone.</span><span>C. PTH directly stimulates intestinal reabsorption of calcium.</span><span>D. Chronic PTH exposure in osteoblast leads to an increase in bone mass.</span><span>E. PTH synthesis is stimulated by high serum phosphate level.</span></div></li>
+      <li>ข้อใดเป็นผลของการใช้ PTH ปริมาณน้อยเพิ่อ รักษาผู้ป่วยกระดูกพรุน <span class="gloss">(Which is an effect of low-dose PTH used to treat osteoporosis?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Increase bone formation</span><span>B. Increase bone resorption</span><span>C. Increase renal Ca2+ excretion</span><span>D. Increase renal Ca2+ absorption</span><span>E. Increase renal phosphate absorption</span></div></li>
+      <li>Which of the following is not the action of TSH <span class="gloss">(Thai words: การสร้าง = formation, การ reabsorb = reabsorption, ที่ = at; option E is blank in the recall)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. stimulate osteoclasts</span><span>B. stimulateการสร้าง1,25 vit D</span><span>C. inhibit การ reabsorb phosphate ที่ renal</span><span>D. inhibit การ reabsorb calcium ที่ renal</span><span>E.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Rising phosphate stimulates PTH release. PTH reaches the gut only through calcitriol, and chronic exposure resorbs bone rather than building it. Recall note: AC74 orders the options differently (key D); AC80 numbers them 1 to 5 (key 5); AC76 asked which statement is wrong (keyed A, B, D and E).</p>
+    <p><b>2. A</b> Intermittent low-dose PTH drives osteoblast proliferation and net bone formation (teriparatide). Sustained PTH instead resorbs bone.</p>
+    <p><b>3. D</b> PTH raises renal calcium reabsorption, so inhibiting it is not a PTH action. PTH does stimulate osteoclasts (via RANKL), calcitriol formation and phosphate loss. Recall note: the key corrects ‘TSH’ to ‘PTH’.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 12 of 21</span><span><b>Pages 43–44</b> · p. 13</span></div>
+  <h1>Vitamin D forms and the actions of calcitriol</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="07-calcium-balance-and-pth-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="07-calcium-balance-and-pth-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Forms and activation <small>p43</small></h2>
+      <ul>
+        <li>Skin synthesis supplies <span class="k">80%</span> and diet 20%; vitamin D is inactive until converted in liver and kidney.</li>
+        <li>Vitamin D<sub>3</sub> (<span class="k">cholecalciferol</span>): skin or animal food, higher bioavailability than D<sub>2</sub>.</li>
+        <li>Vitamin D<sub>2</sub> (ergocalciferol): fungi and yeasts (mushroom).</li>
+        <li>Liver ⟨25-hydroxylase⟩ → 25-OH D<sub>3</sub>; kidney <span class="k">⟨1α-hydroxylase⟩</span> (CYP27B1) → 1,25-dihydroxycholecalciferol (calcitriol).</li>
+        <li>PTH and ↓ plasma phosphate stimulate the kidney step; FGF-23 inhibits it.</li>
+      </ul>
+      <h2>Actions of calcitriol <small>p44</small></h2>
+      <ul>
+        <li>Intestine: ↑ calcium absorption (↑ TRPV6) and ↑ <span class="k">phosphate absorption</span> (↑ NaPi-2b).</li>
+        <li>Bone: ↑ resorption, promoting PTH action.</li>
+        <li>Kidney (weak): ↑ calcium reabsorption (↑ calbindin-D28k, TRPV5), so ↓ urinary calcium and phosphate.</li>
+        <li>Net: ↑ plasma calcium and ↑ plasma phosphate; ↓ PTH (feedback).</li>
+        <li>Activated <span class="k">macrophages</span> make calcitriol outside the kidney: hypercalcemia in granulomatous disease (tuberculosis, sarcoidosis).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is the main physiological effect of calciferol to increase blood calcium levels? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increases bone resorption</span><span>B. Increases reabsorption of calcium in renal tubules</span><span>C. Increases calbindin synthesis in small intestine</span><span>D. Decreases secretion of parathyroid hormone</span><span>E. Alkalization of blood leading to increased free calcium</span></div></li>
+      <li>(Case &amp; some choices by ChatGPT) A 38-year-old woman underwent a total thyroidectomy for a large multinodular goiter. Two days postoperatively, she presents with tingling around her mouth and muscle cramps. On exam, she has a positive Chvostek's sign. Laboratory results show: Serum calcium 7.1 mg/dL (8.5–10.5 mg/dL) Serum phosphate: 8.1 mg/dL (2.5-4.5 mg/dL) The medical team considers vitamin D supplementation. However, it's noted that ergocalciferol is not sufficient to treat her condition. What is the reason? <span class="src">AC79</span>
+        <div class="opts"><span>A. It has no effect on calcium absorption in the gut</span><span>B. It suppresses phosphate excretion in the kidneys</span><span>C. It requires activation by parathyroid hormone in the kidneys</span><span>D. It is poorly absorbed after thyroid surgery</span><span>E. It lowers PTH secretion, worsening hypocalcemia</span></div></li>
+      <li>Which of the following does not involve in the synthesis of any calcium-regulating hormones? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Skin</span><span>B. Bone</span><span>C. Kidney</span><span>D. Small intestine</span><span>E. Parathyroid gland</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S5E22 “House Divided” (sarcoidosis): House treats Seth Miller, a deaf 14-year-old boy who collapses mid-wrestling match after hearing explosions, while sleepless House hallucinates Amber helping him solve the case.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Calcitriol's main action is intestinal calcium absorption via TRPV6 and calbindin. Its bone and kidney effects are secondary or weak.</p>
+    <p><b>2. C</b> Ergocalciferol is inactive until renal 1α-hydroxylase converts it, and PTH stimulates that step; low PTH after surgery limits it.</p>
+    <p><b>3. D</b> The small intestine absorbs calcium but makes none of these hormones. Skin makes 80% of vitamin D, kidney calcitriol, bone FGF23, parathyroid PTH. Recall note: the key says A, but the lecture teaches skin synthesis of vitamin D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 13 of 21</span><span><b>Pages 45–46</b> · p. 14</span></div>
+  <h1>Regulation of calcitriol and PTH compared with vitamin D</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="07-calcium-balance-and-pth-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="07-calcium-balance-and-pth-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Regulation <small>p45</small></h2>
+      <ul>
+        <li>Renal ⟨1α-hydroxylase⟩ is tightly regulated:<ul><li>PTH (+)</li><li>FGF-23 (−)</li><li>low phosphate (<span class="k">+</span>)</li></ul></li>
+        <li><span class="k">⟨24-hydroxylase⟩</span> in the kidney inactivates it (calcitrioic acid), and the kidney excretes it.</li>
+        <li>Endocrine effects matter for calcium and phosphate; autocrine and paracrine effects reach the cardiovascular and immune systems.</li>
+      </ul>
+      <h2>PTH compared with vitamin D <small>p46</small></h2>
+      <ul>
+        <li>PTH:<ul><li>84-amino-acid peptide from the parathyroid glands, half-life under 20 min</li><li><span class="k">membrane receptor</span> acting via cAMP</li><li>onset: minutes for renal transport, 1–2 h for osteoclast activity, 1–2 days for the gut</li><li>osteoclasts have no PTH receptors; absence causes hypocalcemic tetany</li></ul></li>
+        <li>Vitamin D<sub>3</sub> (calcitriol):<ul><li>a steroid bound to plasma protein</li><li><span class="k">nuclear receptor</span></li><li>stimulates calbindin and CaSR in the parathyroid gland</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell does not respond to PTH level and activity in hypocalcemia? <span class="src">AC69</span>
+        <div class="opts"><span>A. Osteoblast</span><span>B. Osteoclast</span><span>C. Enterocyte</span><span>D. Distal renal tubular cell</span><span>E. Proximal renal tubular cell</span></div></li>
+      <li>Which of PTH and calcitriol acts through a membrane receptor via cAMP, and which through a nuclear receptor? <span class="src">Check</span></li>
+      <li>Which enzyme inactivates calcitriol, and where? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Answer uncertain. PTH reaches enterocytes only indirectly, via calcitriol. Osteoclasts also lack PTH receptors (B) but respond through osteoblasts. Recall note: the key says C.</p>
+    <p><b>2.</b> PTH: membrane receptor via cAMP; calcitriol: nuclear receptor.</p>
+    <p><b>3.</b> 24-hydroxylase, in the kidney.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 14 of 21</span><span><b>Pages 47–48</b> · p. 15</span></div>
+  <h1>Calcium and phosphate balance are linked</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="07-calcium-balance-and-pth-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="07-calcium-balance-and-pth-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ca-P loop <small>p47</small></h2>
+      <ul>
+        <li>PTH: ↑ Ca, ↓ PO<sub>4</sub>; calcitriol: ↑ Ca, ↑ PO<sub>4</sub>; the bone hormone FGF23: ↓ PO<sub>4</sub>.</li>
+        <li>↑ phosphate and ↓ calcium stimulate PTH; ↓ phosphate stimulates calcitriol; ↑ phosphate stimulates FGF23.</li>
+        <li>PTH strongly stimulates calcitriol; calcitriol inhibits PTH; FGF23 <span class="k">inhibits both PTH and calcitriol</span>.</li>
+      </ul>
+      <h2>Phosphate <small>p48</small></h2>
+      <ul>
+        <li>Mostly in bone, the second key ingredient of hydroxyapatite.</li>
+        <li>Other roles: energy transfer (ATP), DNA and RNA backbone, phosphorylation of enzymes, transporters and ion channels.</li>
+        <li>Absorbed in the intestine, filtered and reabsorbed in the kidney, divided between bone, ECF and cells.</li>
+        <li>Vitamin D<sub>3</sub> ↑ intestinal phosphate absorption and <span class="k">promotes phosphate reabsorption</span>; PTH promotes phosphate excretion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hormone can increase blood calcium and decrease phosphate? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Calcitonin</span><span>B. PTH</span><span>C. Thyroxine</span><span>D. ACTH</span><span>E. PRH</span></div></li>
+      <li>Which hormone inhibits both PTH and calcitriol, and what stimulates its release? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> PTH raises calcium and lowers phosphate. Calcitriol raises both; calcitonin lowers calcium; FGF23 lowers phosphate only. Recall note: AC78 listed A. PTH, B. calcitonin, C. calciferol, D. FGF23, E. ergocalciferol (key A).</p>
+    <p><b>2.</b> FGF23; a rise in phosphate.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 15 of 21</span><span><b>Pages 50–52</b> · p. 16</span></div>
+  <h1>Calcitonin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="07-calcium-balance-and-pth-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="07-calcium-balance-and-pth-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="07-calcium-balance-and-pth-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Source and actions <small>p50</small></h2>
+      <ul>
+        <li>Made by parafollicular <span class="k">C cells</span> of the thyroid.</li>
+        <li><span class="k">Inhibits bone resorption</span> (main); ↑ urinary calcium excretion (minor), from animal experiments.</li>
+        <li>Net effect: ↓ plasma calcium, weak in adults (no disturbance after thyroidectomy or with calcitonin-secreting tumors).</li>
+        <li>Clinical use: hypercalcemia and accelerated bone turnover (osteoporosis, Paget’s disease), now declining.</li>
+      </ul>
+      <h2>Properties and clinical use <small>p51</small></h2>
+      <ul>
+        <li>32-amino-acid peptide, half-life under 10 min, released by ↑ plasma Ca<sup>2+</sup>; targets bone and kidney.</li>
+        <li>Activity needs the <span class="k">full polypeptide</span>, unlike PTH.</li>
+        <li><span class="k">Salmon calcitonin</span>: adjunct for symptomatic hypercalcemia (over 14 mg/dL), 50% sequence identity but 50× potency of human calcitonin.</li>
+        <li>Efficacy lasts only the first 48 hours (tachyphylaxis, perhaps receptor downregulation).</li>
+        <li>Overview: PTH and calcitriol ↑ calcium, calcitonin ↓ calcium.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not PTH: calcitonin needs the whole polypeptide, whereas PTH needs only its N-terminal 34 residues.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient is given an analogue of a hormone that lowers plasma calcium level. Which of the following is the endogenous version of this drug? <span class="src">AC78 · AC80</span>
+        <div class="opts"><span>A. Parathyroid hormone</span><span>B. Parathyroid-related peptide</span><span>C. Vitamin D</span><span>D. Thyroxine</span><span>E. Calcitonin</span></div></li>
+      <li>(Case by ChatGPT) A 62-year-old man presents to the clinic with complaints of fatigue, nausea, constipation, and muscle weakness for the past few weeks. He has a 50-pack-year smoking history and admits to a chronic cough but had never sought medical attention for it. On examination, he appears dehydrated and slightly confused. Initial lab results show: Serum calcium 13.5 mg/dL (Normal: 8.5–10.5 mg/dL) Parathyroid hormone (PTH) 5 pg/mL (Normal: 10-65 pg/mL) A chest CT scan reveals a 4 cm mass in the right upper lobe of the lung. A hormone analogue is prescribed to treat his hypercalcemic status. What is the analogue? <span class="src">AC79</span>
+        <div class="opts"><span>A. Parathyroid hormone</span><span>B. Calcitonin</span><span>C. Vitamin D</span><span>D. 1,25-dihydroxyvitamin D</span><span>E. Thyroxine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Calcitonin lowers plasma calcium, and salmon calcitonin is the analogue used for hypercalcemia. PTH, PTHrP and vitamin D raise calcium. Recall note: AC80 numbers the options 1 to 5 (key 5).</p>
+    <p><b>2. B</b> Salmon calcitonin is the adjunct for symptomatic hypercalcemia (over 14 mg/dL), cutting bone resorption. PTH and vitamin D would worsen it.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 15 of 21 (continued)</span><span><b>Pages 50–52</b> · p. 17</span></div>
+  <h1>Calcitonin (continued)</h1>
+  <div class="body">
+    <div class="concept">
+      <ul>
+        <li>Items on this page rest on the calcitonin bullets above (pages 50–52).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which disease is treated by calcitonin admistration? <span class="src">AC70</span>
+        <div class="opts"><span>A. Renal stone in 40-year-old-year man</span><span>B. Osteoporosis in 50-year-old woman</span><span>C. Hypophosphatemic ricket in 5-year-old boy</span><span>D. Metastatic induced-tumor hypercalcemia in 50- year-old man</span><span>E. .....hyperphosphatemia in 60 year-old woman</span></div></li>
+      <li>Which of the following is correct regarding calcitonin? <span class="src">AC74</span>
+        <div class="opts"><span>A. Calcitonin is an amino acid-derived hormone</span><span>B. Calcitonin action is to increase serum phosphate level</span><span>C. Salmon calcitonin is less potent than human calcitonin</span><span>D. Calcitonin is secreted by follicular cells in the thyroid gland</span><span>E. Calcitonin is synthesised in response to high serum calcium level</span></div></li>
+      <li>What is the target cell of calcitonin? <span class="src">AC71</span>
+        <div class="opts"><span>A. osteoblast</span><span>B. osteoclast</span><span>C. osteoblast and renal tubule</span><span>D. osteoclast and renal tubule</span></div></li>
+      <li>What is not the effect of calcitonin <span class="src">AC72</span>
+        <div class="opts"><span>A. decrease plasma calcium level</span><span>B. inhibit parathyroid hormone</span><span>C. increase bone mass</span><span>D. increase renal calcium excretion</span><span>E. increase renal phosphate excretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Calcitonin treats hypercalcemia and accelerated bone turnover, including osteoporosis and Paget's disease. Recall note: the key says B, but D (tumor hypercalcemia) also fits the lecture.</p>
+    <p><b>2. E</b> Calcitonin is released when plasma calcium rises. It comes from C cells, is a 32-amino-acid peptide, and salmon calcitonin is more potent.</p>
+    <p><b>3. D</b> Calcitonin acts on bone (osteoclasts, cutting resorption) and kidney (more calcium excretion): its target tissues are bone and kidney.</p>
+    <p><b>4. B</b> The lecture gives calcitonin no action on PTH. It lowers plasma calcium by inhibiting bone resorption and raising renal calcium excretion. Recall note: AC72 asked this three ways (including a Thai version with options B to E reworded); each keys the PTH option, and renal phosphate excretion is not taught.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 16 of 21</span><span><b>Pages 55–58</b> · p. 18</span></div>
+  <h1>Hormone summary table and FGF23</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="07-calcium-balance-and-pth-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="07-calcium-balance-and-pth-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="07-calcium-balance-and-pth-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="07-calcium-balance-and-pth-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stimuli and feedback <small>p55, 57</small></h2>
+      <ul>
+        <li>PTH: ↓ serum Ca<sup>2+</sup>. Calcitriol: ↓ Ca<sup>2+</sup>, ↑ PTH, ↓ PO<sub>4</sub>. Calcitonin: ↑ Ca<sup>2+</sup>.</li>
+        <li>Negative feedback on PTH and calcitriol: <span class="k">active vitamin D</span> and FGF23.</li>
+      </ul>
+      <h2>Actions <small>p55, 57</small></h2>
+      <ul>
+        <li>Bone:<ul><li>PTH ↑ resorption and ↑ <span class="k">FGF23 secretion</span></li><li>calcitriol ↑ resorption</li><li>calcitonin ↓ resorption</li></ul></li>
+        <li>Kidney:<ul><li>PTH ↑ Ca and ↓ PO<sub>4</sub> reabsorption</li><li>calcitriol ↑ both</li><li>calcitonin ↓ Ca (faint)</li></ul></li>
+        <li>Intestine:<ul><li>PTH ↑ Ca absorption (indirect via vitamin D)</li><li>calcitriol ↑ Ca and PO<sub>4</sub></li></ul></li>
+      </ul>
+      <h2>FGF23 <small>p56, 58</small></h2>
+      <ul>
+        <li>Secreted by bone (osteoblasts and osteocytes), stimulated by <span class="k">hyperphosphatemia</span>.</li>
+        <li>↓ serum phosphate: inhibits renal phosphate reabsorption (FGFR1/Klotho, unlike PTH) and inhibits calcitriol synthesis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which statement is correct? <span class="src">AC79</span>
+        <div class="opts"><span>A. Calciferol increases both calcium and phosphate reabsorption</span><span>B. FGF23 is a bone hormone that increases phosphate reabsorption</span><span>C. Carpopedal spasm is an important sign in hypercalcemia</span><span>D. Signs of hypocalcemia in hyperventilating patients should be corrected by calcium infusion</span><span>E. PTH increases free calcium level by stimulating osteoblastic functions</span></div></li>
+      <li>What is correct regarding the parathyroid hormones? <span class="src">AC80</span>
+        <div class="opts"><span>1. PTH increases plasma Ca and Phosphate level</span><span>2. Calcitriol increases plasma Ca and Phosphate level</span><span>3. PTH directly increases calcium intestinal absorption</span><span>4. PTH decreases the conversion of vitamin D into an active form</span><span>5. Increase calcium level decreases PTH secretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Calcitriol raises both calcium and phosphate reabsorption. FGF23 lowers phosphate reabsorption, and carpopedal spasm marks hypocalcemia, not hypercalcemia.</p>
+    <p><b>2. 2</b> Calcitriol raises plasma calcium and phosphate. PTH lowers phosphate (1), reaches the gut only via vitamin D (3) and stimulates vitamin D activation (4). Recall note: 5 is also true, since high calcium suppresses PTH release; the long key marks 2 and 5.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 16 of 21 (continued)</span><span><b>Pages 55–58</b> · p. 19</span></div>
+  <h1>Hormone summary table and FGF23 (continued)</h1>
+  <div class="body">
+    <div class="concept">
+      <ul>
+        <li>Items on this page rest on the summary bullets above (pages 55 to 58).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man presents with a tumor that secretes FGF23. Which of the following is most likely to occur? <span class="src">AC81</span>
+        <div class="opts"><span>A. Hyperphosphatemia</span><span>B. Hypophosphatemia</span><span>C. Hypercalcemia</span><span>D. Hypocalcemia</span><span>E. Normal phosphate level</span></div></li>
+      <li>What is the similar effect of vitamin D and Calcitonin at renal tubules? <span class="src">AC70</span>
+        <div class="opts"><span>A. Inhibit calcium reabsorption</span><span>B. Their effects are all different</span><span>C. Increase calcium reabsorption</span><span>D. Inhibit phosphate reabsorption</span><span>E. Increase phosphate reabsorption</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> FGF23 inhibits renal phosphate reabsorption, so serum phosphate falls.</p>
+    <p><b>2. B</b> Calcitriol raises renal calcium and phosphate reabsorption, whereas calcitonin lowers calcium reabsorption, so their renal effects differ.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 17 of 21</span><span><b>Pages 59</b> · p. 20</span></div>
+  <h1>Case 1: hypocalcemia after thyroidectomy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="07-calcium-balance-and-pth-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case 1 <small>p59</small></h2>
+      <ul>
+        <li>A 40-year-old woman has perioral numbness 2 days after thyroidectomy.</li>
+        <li>Exam: <span class="k">Chvostek’s and Trousseau’s signs</span> positive.</li>
+        <li>Labs: ↓ serum Ca<sup>2+</sup>, ↑ serum PO<sub>4</sub>, normal albumin, ↓ serum PTH, mildly ↓ serum calcitriol.</li>
+        <li>Impression: <span class="k">iatrogenic hypoparathyroidism</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Perioral numbness with Chvostek and Trousseau signs shortly after neck surgery points to hypocalcemia from hypoparathyroidism.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>หญิงอายุ 30 ปี หลังผ่าตัดต่อมไทรอยด์ ตรวจ ร่างกายพบว่าเป็นตะคริวบ่อย มีอาการชาที่ผิวหนัง และ ริมฝีปาก ตรวจเลือดน่าจะพบภาวะใด <span class="gloss">(A 30-year-old woman after thyroid surgery has frequent cramps and numb skin and lips; which blood finding is expected?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Increased ALP</span><span>B. Hypokalemia</span><span>C. Hypocalcemia</span><span>D. Hypomagnesemia</span><span>E. Hypophosphatemia</span></div></li>
+      <li>ผู้ป่วยหญิงอายุ 40 ปี 2 วันก่อน เป็นตะคริวและชา โดยเฉพาะบริเวณแขน ตรวจร่างกาย เมื่อนำ cuff พันแขน มี Trousseau sign น่าจะเป็นอะไร <span class="gloss">(A 40-year-old woman with cramps and numb arms 2 days ago; a cuff on the arm brings out Trousseau's sign; what is it likely to be?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Hypothyroid</span><span>B. Hyperthyroid</span><span>C. Hypoparathyroid</span><span>D. Hyperparathyroid</span></div></li>
+      <li>Which one is most likely effect after a patient suffers from parathyroid gland removal after thyroid surgery ? <span class="src">AC72</span>
+        <div class="opts"><span>A. Low phosphate and Ca level with tetany</span><span>B. Low phosphate and Ca level with seizure</span><span>C. High Ca and phosphate level with bone demineralization</span><span>D. Low calcium level , increase muscular excitability and trousseau sign</span><span>E. High calcium level ....... bone demineralization</span></div></li>
+      <li>What condition can be found after parathyroidectomy? <span class="src">AC73</span>
+        <div class="opts"><span>A. fatigue and sleepiness</span><span>B. trousseau's sign negative</span><span>C. low calcium ion in serum</span><span>D. high phosphate secretion</span><span>E. normal serum calcium but low body calcium level</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Cramps and perioral numbness after thyroid surgery signal hypocalcemia from lost parathyroid function, as in Case 1.</p>
+    <p><b>2. C</b> A positive Trousseau sign marks hypocalcemia, here from hypoparathyroidism after surgery. Thyroid excess or deficiency does not give it. Recall note: the pool text of this stem is garbled by OCR, so the Thai is restored from the printed paper.</p>
+    <p><b>3. D</b> After parathyroid removal, calcium falls, phosphate rises and excitability increases with Trousseau's sign. A and B wrongly give low phosphate.</p>
+    <p><b>4. C</b> Parathyroidectomy leaves too little PTH, so serum calcium falls. Trousseau's sign turns positive, not negative.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 18 of 21</span><span><b>Pages 60</b> · p. 21</span></div>
+  <h1>Causes of hypocalcemia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="07-calcium-balance-and-pth-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Etiology <small>p60</small></h2>
+      <ul>
+        <li><span class="k">Hypoparathyroidism</span>:<ul><li>post-thyroid surgery</li><li>severe hypomagnesemia</li><li>infiltrative diseases: hemochromatosis, Wilson’s disease</li></ul></li>
+        <li><span class="k">Pseudohypoparathyroidism</span> (resistance to PTH).</li>
+        <li>Vitamin D deficiency.</li>
+        <li><span class="k">Calcium sequestration</span>:<ul><li>citrate (after blood transfusion)</li><li>acute pancreatitis: calcium soaps precipitate in the abdomen</li><li>acute increase in serum PO<sub>4</sub></li></ul></li>
+        <li>Chronic kidney disease.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 10-year-old child presented with short stature and generalized muscle weakness. His laboratory results show plasma calcium = 7 (low), phosphate = 6 (high), intact PTH = 100 (high), 25(OH)D3 = 45 (normal). Which of the following best explains pathophysiology in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>1. Primary hyperparathyroidism</span><span>2. Chronic kidney disease</span><span>3. PTH resistance</span><span>4. Vitamin D Deficiency</span><span>5. Increased renal calcium reabsorption</span></div></li>
+      <li>(Case &amp; some choices by ChatGPT) A 60-year-old man with a 10-year history of type 2 diabetes mellitus and hypertension presents to the nephrology clinic for routine follow-up. He has been under hemodialysis for the past year due to end-stage renal disease (ESRD). Lately, he complains of numbness and tingling in his fingers and around his mouth, along with occasional muscle cramps. Laboratory results are as follows: Glomerular filtration rate 12 mL/min (hemodialysis suggested) Serum calcium: 7.4 mg/dL (Normal: 8.5–10.5 mg/dL) What is the most probable explanation behind hypocalcemia in this patient? <span class="src">AC79</span>
+        <div class="opts"><span>A. Formation of calcium-anion complex</span><span>B. Excessive calcium excretion to urine</span><span>C. Primary hypoparathyroidism</span><span>D. Hypoalbuminemia due to nephrotic syndrome</span><span>E. Extensive actions of FGF23</span></div></li>
+      <li>ผู้หญิงอายุ 40 ปี หลังจากผ่าตัด thyroidectomy มีอาการแขนสั่น มีตะคริว ควรให้การ รักษาด้วยสารใด <span class="src">AC61–70 · AC71</span>
+        <div class="opts"><span>A. Calcium</span><span>B. Calcitonin</span><span>C. Cinacalcet</span><span>D. Carbimazole</span><span>E. Corticosteroid</span></div></li>
+      <li>หญิงอายุ 30 ปี คอโตมาก หลังผ่าตัด พบ Chovstek sign และ Trousseur sign ต้องได้รับการรักษาอย่างไร? <span class="src">AC70</span>
+        <div class="opts"><span>A. Vit D</span><span>B. Cinacalcet</span><span>C. Levothyroxine</span><span>D. Bisphosphanate</span><span>E. Parathyroid hormone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 3</b> High PTH with low calcium and high phosphate despite normal 25(OH)D means target tissues resist PTH: pseudohypoparathyroidism.</p>
+    <p><b>2. A</b> Raised phosphate in ESRD complexes calcium, a listed form of calcium sequestration, so ionized calcium falls.</p>
+    <p><b>3. A</b> Hypocalcemic tetany after thyroidectomy is treated by replacing calcium (not in the handout). Calcitonin would lower calcium further. Recall note: AC71 asked the same with options Calcium, Cinacalcet, PTH, thyroxine, carbimazole (key A).</p>
+    <p><b>4. A</b> Vitamin D (calcitriol) restores calcium absorption when PTH is lacking; it is the keyed choice (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 19 of 21</span><span><b>Pages 61–62</b> · p. 22</span></div>
+  <h1>Chronic kidney disease and its bone disorder</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="07-calcium-balance-and-pth-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="07-calcium-balance-and-pth-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case 2 <small>p61</small></h2>
+      <ul>
+        <li>A 30-year-old man with end-stage renal disease fractures his left proximal femur; X-ray shows diffuse osteopenia.</li>
+        <li>Labs: ↓ serum Ca<sup>2+</sup>, ↑ serum PO<sub>4</sub>, ↓ urinary PO<sub>4</sub>, ↑ serum PTH, ↓ serum calcitriol.</li>
+        <li>Impression: ESRD with <span class="k">renal osteodystrophy</span> (CKD-MBD, chronic kidney disease-mineral bone disorder).</li>
+      </ul>
+      <h2>Mechanism <small>p62</small></h2>
+      <ul>
+        <li>CKD/ESRD → <span class="k">hyperphosphatemia</span> → ↓ serum ionized Ca → ↑ PTH secretion → bone disease.</li>
+        <li>CKD/ESRD → ↓ <span class="k">calcitriol synthesis</span> → ↓ serum ionized Ca, and directly → bone disease.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In a patient with chronic kidney disease, which pathophysiologic mechanism does NOT involve in renal osteodystrophy? <span class="src">AC75</span>
+        <div class="opts"><span>A. Hyperphosphatemia</span><span>B. Decreased serum calcitriol</span><span>C. Increased serum parathyroid hormone</span><span>D. Decreased urinary phosphate excretion</span><span>E. Decreased serum 25-hydroxycholecalciferol</span></div></li>
+      <li>A 65-year-old patient has end-stage renal disease. Serum calcium level is low, serum phosphate is high, intact PTH is high, 25-hydroxycholecalciferol is low. Which of the following is the primary cause in this case? <span class="src">AC80</span>
+        <div class="opts"><span>1. Primary hyperparathyroidism</span><span>2. Secondary hyperparathyroidism</span><span>3. PTH resistance</span><span>4. Vitamin D deficiency</span><span>5. Near total thyroidectomy</span></div></li>
+      <li>chronic kidney disease which function will be impaired <span class="src">AC81</span>
+        <div class="opts"><span>A. cannot convert 25 calcidiol to 1,25 caltriol</span><span>B. Hepatic conversion of vitamin D to 25-hydroxyvitamin D</span><span>C. Intestinal absorption of vitamin D</span><span>D. Skin synthesis of vitamin D from sunlight</span><span>E. Binding of vitamin D to albumin in plasma</span></div></li>
+      <li>ผู้ป่วยไตวายเรื้อรังเกิด osteoporosis เนื่องจาก อะไร <span class="gloss">(Why does a patient with chronic renal failure develop osteoporosis?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Hypoglycemia</span><span>B. Hypophosphatemia</span><span>C. Vitamin D resistance</span><span>D. Hyperparathyroidism</span><span>E. Calcitonin insufficiency</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> CKD causes high phosphate, low calcitriol, low ionized calcium and high PTH. Falling 25-hydroxycholecalciferol is not part of this mechanism.</p>
+    <p><b>2. 2</b> Low calcium, high phosphate and low calcitriol drive PTH up appropriately: secondary hyperparathyroidism (this label is not in the handout).</p>
+    <p><b>3. A</b> The failing kidney cannot make calcitriol: renal ⟨1α-hydroxylase⟩ no longer converts 25-hydroxyvitamin D to 1,25.</p>
+    <p><b>4. D</b> CKD raises PTH secretion, driving bone loss as renal osteodystrophy. The lecture shows low calcitriol, not vitamin D resistance.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 19 of 21 (continued)</span><span><b>Pages 61–62</b> · p. 23</span></div>
+  <h1>Chronic kidney disease and its bone disorder (continued)</h1>
+  <div class="body">
+    <div class="concept">
+      <ul>
+        <li>Items on this page rest on the chronic kidney disease bullets above (pages 61–62).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In patient who has final stage of renal disease, Which following production can be interrupt? <span class="src">AC73</span>
+        <div class="opts"><span>A. calciferol</span><span>B. aldosterone</span><span>C. vasopressin</span><span>D. FGF23</span><span>E. Parathyroid hormone</span></div></li>
+      <li>Secondary hyperparathyroid ใช้ยาอะไร <span class="gloss">(Which drug is used for secondary hyperparathyroidism?)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Calcium</span><span>B. vit D</span><span>C. calcitonin</span><span>D. procalcitonin</span><span>E. parathyroid hormone analogue</span></div></li>
+      <li>What is the most common cause of hyperparathyroidism? <span class="src">AC70</span>
+        <div class="opts"><span>A. Parathyroid cancer</span><span>B. Parathyroid adenoma</span><span>C. Tertiary hyperparathyroidism</span><span>D. Primary hyperparathyroidism</span><span>E. Secondary hyperparathyroidism</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The failing kidney makes less calcitriol, the active calciferol, while PTH secretion rises. Recall note: the key says E, but the lecture shows ↑ PTH secretion in ESRD.</p>
+    <p><b>2. B</b> CKD lowers calcitriol, and calcitriol inhibits PTH synthesis, so vitamin D replacement lowers PTH (treatment not in the handout). Recall note: the key marks B but asks whether the stem meant a drug not to use.</p>
+    <p><b>3. B</b> Answer uncertain. Parathyroid adenoma is the usual cause of primary hyperparathyroidism (not in the handout). Recall note: no key is marked; its notes give B for primary and E (chronic kidney failure) overall.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 20 of 21</span><span><b>Pages 63–66</b> · p. 24</span></div>
+  <h1>Hypercalcemia: causes and PTH patterns</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="07-calcium-balance-and-pth-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="07-calcium-balance-and-pth-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="07-calcium-balance-and-pth-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="07-calcium-balance-and-pth-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cases 3 and 4 <small>p63, 65</small></h2>
+      <ul>
+        <li>A 65-year-old man has 7 days of progressive alteration of consciousness, generalized osteopenia, ↑↑ serum Ca and ↓ serum PO<sub>4</sub>.</li>
+        <li>Case 4 adds ↓↓ serum PTH and a 4-cm right lung mass: lung cancer with <span class="k">hypercalcemia of malignancy</span>.</li>
+      </ul>
+      <h2>Etiology <small>p64</small></h2>
+      <ul>
+        <li>Primary hyperparathyroidism.</li>
+        <li>HHM, the humoral type:<ul><li>tumor secreting <span class="k">PTH-related peptide</span> (PTHrP): breast, lung, head and neck, bladder, ovary</li><li>serum PTH ↓ because serum Ca ↑</li></ul></li>
+        <li>Hypervitaminosis D.</li>
+        <li>Drugs: lithium, thiazide diuretics.</li>
+      </ul>
+      <h2>PTH pattern table <small>p66</small></h2>
+      <ul>
+        <li>Primary hyperparathyroidism: serum PTH ↑.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not primary hyperparathyroidism, where serum PTH is ↑; in HHM it is ↓.</p>
+        <p>[USMLE] Hypercalcemia with suppressed PTH in a patient with a lung mass suggests PTHrP-mediated HHM.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 70-year-old man presented with progressive alteration of consciousness for 7 days. Laboratory tests found high serum Ca2+, low serum PO4, and low serum PTH. What is the best disorder underlying these patient symptoms? <span class="src">AC77</span>
+        <div class="opts"><span>A. Primary hyperparathyroidism</span><span>B. Malignancy</span><span>C. Pseudohypoparathyroidism</span><span>D. Chronic kidney disease</span><span>E. Vitamin D deficiency</span></div></li>
+      <li>Why is serum PTH low in humoral hypercalcemia of malignancy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> High calcium, low phosphate and low PTH point to PTHrP-secreting malignancy; high calcium suppresses PTH. Primary hyperparathyroidism would raise PTH.</p>
+    <p><b>2.</b> The tumor's PTHrP raises calcium, and the high calcium suppresses the parathyroid glands.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Topic 21 of 21</span><span><b>Pages 67</b> · p. 25</span></div>
+  <h1>Case 5: acute hyperventilation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="67"><img src="07-calcium-balance-and-pth-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case 5 <small>p67</small></h2>
+      <ul>
+        <li>An 18-year-old woman has bilateral carpopedal spasm after breathing in and out very quickly for 15 minutes following a quarrel.</li>
+        <li>Exam: <span class="k">Chvostek’s sign</span> positive.</li>
+        <li>The case asks what happened to her and what a medical student should do.</li>
+        <li>Bags are pictured: a paper bag is marked correct, a plastic bag wrong.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which bedside sign is positive in this patient, and what hand posture is described? <span class="src">Check</span></li>
+      <li>Which bag does the case mark as correct? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Chvostek's sign; bilateral carpopedal spasm.</p>
+    <p><b>2.</b> The paper bag; the plastic bag is marked wrong.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Summary 1 of 2</span><span><b>Pages 3–28</b> · p. 26</span></div>
+  <h1>Calcium distribution, balance and bone</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Distribution and plasma calcium <small>p3–9</small></h2>
+      <ul>
+        <li><span class="k">99%</span> of body calcium is in bone; plasma calcium is 9–10 mg/dL, and free ionised calcium (45–50%) is active.</li>
+        <li>Albumin shifts total calcium only; pH shifts ionized calcium only (alkalosis ↓ it, causing <span class="k">tetany</span>).</li>
+      </ul>
+      <h2>Balance <small>p15–22</small></h2>
+      <ul>
+        <li>1000 mg in: 900 mg out in feces, 100 mg in urine; gut absorption is passive plus <span class="k">TRPV6</span> with calcitriol.</li>
+      </ul>
+      <h2>Bone <small>p23–28</small></h2>
+      <ul>
+        <li>Osteoblasts lay down matrix; <span class="k">RANK</span> activates the osteoclasts that dissolve it.</li>
+        <li>Resorption ↑ with PTH, ↓ with calcitonin, phosphate and sex hormones; deposition ↑ with physical stress, sex hormones and growth hormone.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Measured calcium is 6.0 mg/dL with albumin 2 g/dL. What is the corrected value? <span class="src">Check</span></li>
+      <li>Quiz: Of 1000 mg ingested, how much leaves in feces and how much in urine? <span class="src">Check</span></li>
+      <li>Think: Why does long bed rest cause osteoporosis? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 6.0 + 0.8 × (4 − 2) = 7.6 mg/dL.</p>
+    <p><b>2.</b> 900 mg in feces and 100 mg in urine.</p>
+    <p><b>3.</b> Physical stress promotes bone deposition, so immobility lowers deposition while resorption continues.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calcium balance and regulation · Summary 2 of 2</span><span><b>Pages 30–67</b> · p. 27</span></div>
+  <h1>Hormones and calcium disorders</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>PTH <small>p30–41</small></h2>
+      <ul>
+        <li>Chief cells release PTH when Ca<sup>2+</sup> falls (sensed by CaSR); it ↑ bone resorption via RANKL, ↑ renal Ca reabsorption, ↓ PO<sub>4</sub> reabsorption and ↑ calcitriol.</li>
+        <li><span class="k">Intermittent</span> PTH builds bone; chronic PTH resorbs it.</li>
+      </ul>
+      <h2>Calcitriol, calcitonin and bone hormone <small>p43–58</small></h2>
+      <ul>
+        <li>Calcitriol ↑ gut Ca and PO<sub>4</sub> absorption; net ↑ Ca and ↑ PO<sub>4</sub>.</li>
+        <li>Calcitonin (C cells) inhibits bone resorption, weak in adults.</li>
+        <li><span class="k">FGF23</span> (bone) ↓ phosphate and calcitriol synthesis.</li>
+      </ul>
+      <h2>Disorders <small>p59–67</small></h2>
+      <ul>
+        <li>Post-thyroidectomy: ↓ Ca, ↑ PO<sub>4</sub>, ↓ PTH. CKD: ↑ PTH, ↓ calcitriol.</li>
+        <li><span class="k">PTHrP</span> tumors: ↑↑ Ca with ↓↓ PTH.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which hormone raises plasma calcium and lowers plasma phosphate? <span class="src">Check</span></li>
+      <li>Think: Why is PTH high in chronic kidney disease? <span class="src">Check</span></li>
+      <li>Think: Why is PTH low in hypercalcemia of malignancy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> PTH (calcitriol raises both).</p>
+    <p><b>2.</b> Hyperphosphatemia and low calcitriol lower ionized calcium, which stimulates PTH.</p>
+    <p><b>3.</b> PTHrP from the tumor raises calcium, and high calcium suppresses PTH.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

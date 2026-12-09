@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thyroid hormone · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Biochemistry and Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Thyroid hormone</h1>
+  <p class="meta">Sutima Luangdilok PhD, MD (Department of Biochemistry, Faculty of Medicine, Chulalongkorn University) and Assoc. Prof. Kasiphak Kaikaew, MD, PhD (Department of Physiology, MDCU)</p>
+  <p class="meta">Source: 130369 Thyroid SL,KK.pdf (54 pages, slide numbers carry a part prefix: 1: biochemistry, 2: physiology)</p>
+  <p class="meta">19 topics · 62 past-paper items from AC61–81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/08-thyroid-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m4 0h1m1 0h1m2 0h2m3 0h1m1 0h1m4 0h1m1 0h7m-37 1h1m5 0h1m2 0h4m1 0h2m1 0h1m2 0h3m1 0h1m2 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m4 0h3m2 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h2m3 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h4m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m2 0h1m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h1m3 0h2m1 0h2m2 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m9 0h1m5 0h5m3 0h5m-35 1h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h5m3 0h2m1 0h1m1 0h1m1 0h1m-36 1h4m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m5 0h4m5 0h3m-34 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h3m4 0h4m2 0h2m2 0h1m-37 1h2m3 0h4m1 0h4m1 0h1m1 0h3m3 0h4m2 0h2m1 0h5m-34 1h1m7 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-34 1h3m1 0h1m2 0h2m1 0h4m2 0h1m2 0h2m1 0h4m3 0h3m1 0h2m-29 1h1m2 0h1m1 0h4m2 0h3m6 0h5m3 0h1m-35 1h2m1 0h3m2 0h1m1 0h1m1 0h2m2 0h3m1 0h1m1 0h3m2 0h2m1 0h1m1 0h3m-37 1h1m1 0h1m1 0h2m1 0h2m4 0h1m1 0h2m8 0h1m3 0h1m1 0h1m2 0h2m-35 1h1m3 0h4m4 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3m-37 1h2m2 0h2m1 0h2m2 0h2m3 0h1m4 0h1m2 0h1m1 0h6m1 0h1m2 0h1m-31 1h2m3 0h1m1 0h2m2 0h2m3 0h1m2 0h3m1 0h2m1 0h1m1 0h1m-34 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h5m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m-36 1h1m3 0h1m1 0h3m3 0h4m1 0h1m2 0h3m3 0h3m1 0h4m1 0h2m-33 1h1m2 0h2m1 0h2m1 0h2m1 0h3m1 0h3m1 0h1m2 0h2m2 0h2m2 0h2m-37 1h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1m5 0h2m1 0h3m1 0h4m1 0h3m-37 1h1m2 0h3m3 0h3m2 0h2m1 0h2m1 0h1m7 0h1m2 0h1m1 0h1m-34 1h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m-37 1h1m2 0h1m4 0h1m3 0h1m2 0h1m3 0h4m4 0h1m1 0h1m1 0h3m1 0h1m-36 1h1m1 0h1m3 0h2m3 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h5m1 0h3m-29 1h5m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h7m3 0h1m2 0h4m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h1m3 0h2m3 0h3m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h3m3 0h2m2 0h2m1 0h1m3 0h8m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h3m5 0h1m1 0h3m1 0h2m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h6m4 0h1m3 0h1m2 0h3m1 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m4 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h3m2 0h2m2 0h1m-37 1h7m1 0h2m2 0h2m3 0h1m6 0h3m2 0h1m2 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Thyroid gland, its cells and the two hormones</td><td>1:3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Tyrosine, iodine-containing amino acids and iodide</td><td>1:7–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Iodine deficiency and goitrogens</td><td>1:10–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Thyroid scan and radioactive iodine</td><td>1:12–13</td><td>5</td></tr>
+    <tr><td>5</td><td>Hormone synthesis in the colloid</td><td>1:15–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Secretion and storage of thyroglobulin</td><td>1:20</td><td>7</td></tr>
+    <tr><td>7</td><td>Antithyroid drugs and high-dose iodine</td><td>1:21</td><td>8</td></tr>
+    <tr><td>8</td><td>T4 and T3 in the blood: output and transport</td><td>1:22, 1:24</td><td>9</td></tr>
+    <tr><td>9</td><td>Deiodinases and thyroid hormone receptors</td><td>1:26, 1:28–29</td><td>10</td></tr>
+    <tr><td>10</td><td>The HPT axis and negative feedback</td><td>2:3</td><td>12</td></tr>
+    <tr><td>11</td><td>Cellular entry and nuclear action</td><td>2:4–5</td><td>13</td></tr>
+    <tr><td>12</td><td>Metabolic effects</td><td>2:6–7</td><td>14</td></tr>
+    <tr><td>13</td><td>Cardiopulmonary effects</td><td>2:8</td><td>15</td></tr>
+    <tr><td>14</td><td>CNS development and growth</td><td>2:9–10</td><td>16</td></tr>
+    <tr><td>15</td><td>Hyperthyroidism and Graves' disease</td><td>2:12–14</td><td>17</td></tr>
+    <tr><td>16</td><td>Hypothyroidism: features and causes</td><td>2:15–16</td><td>19</td></tr>
+    <tr><td>17</td><td>Hashimoto's thyroiditis and the symptom comparison</td><td>2:17–18</td><td>20</td></tr>
+    <tr><td>18</td><td>Thyroid function test interpretation</td><td>unnumbered, PDF 49–50</td><td>21</td></tr>
+    <tr><td>19</td><td>Goiter patterns and iodine-related disease</td><td>2:21–22</td><td>23</td></tr>
+    <tr><td></td><td>Summary</td><td>1:3–29, 2:3–22</td><td>24</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 1 of 19</span><span><b>Slides 1:3–6</b> · p. 2</span></div>
+  <h1>Thyroid gland, its cells and the two hormones</h1>
+  <div class="slides"><figure class="slide" data-page="3"><img src="08-thyroid-handoutPM-slides/003.jpg" alt=""><figcaption>1:s3</figcaption></figure><figure class="slide" data-page="4"><img src="08-thyroid-handoutPM-slides/004.jpg" alt=""><figcaption>1:s4</figcaption></figure><figure class="slide" data-page="5"><img src="08-thyroid-handoutPM-slides/005.jpg" alt=""><figcaption>1:s5</figcaption></figure><figure class="slide" data-page="6"><img src="08-thyroid-handoutPM-slides/006.jpg" alt=""><figcaption>1:s6</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Gland and control <small>1:3</small></h2><ul><li>Butterfly-shaped gland with two lobes, weighing 15–25 g, the <span class="k">largest</span> endocrine organ.</li><li>Under hypothalamic–pituitary control: <span class="k">TRH</span> from the hypothalamus → TSH from the pituitary → thyroid.</li></ul>
+<h2>Cell types <small>1:4</small></h2><ul><li>Two endocrine cell types: <span class="k">follicular cells</span> and <span class="k">parafollicular (C) cells</span>.</li><li><span class="k">Follicular cells</span> make thyroid hormone and store it in colloid, a glycoprotein.</li><li>C cells secrete <span class="k">calcitonin</span>.</li><li>Virtually every tissue has a receptor for the active hormone T3.</li></ul>
+<h2>T4 and T3 <small>1:4–6</small></h2><ul><li>T4 (thyroxine, tetraiodothyronine) is the <span class="k">prohormone</span>; its active derivative is T3 (triiodothyronine).</li><li>Made from iodine and <span class="k">tyrosine</span>; it is the substrate.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Hormone ใดจากต่อม Thyroid ที่มีฤทธิ์แรง ที่สุด <span class="gloss">(Which thyroid hormone is the most potent?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. Methotrexate</span><span>B. Diiodotyrosine</span><span>C. Triiodothyroxine</span><span>D. Tetraiodotyrosine</span><span>E. Monoiodotyrosine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> T3 is the active derivative, T4 the prohormone. DIT and MIT are precursors; methotrexate is not a thyroid hormone.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 2 of 19</span><span><b>Slides 1:7–9</b> · p. 3</span></div>
+  <h1>Tyrosine, iodine-containing amino acids and iodide</h1>
+  <div class="slides"><figure class="slide" data-page="7"><img src="08-thyroid-handoutPM-slides/007.jpg" alt=""><figcaption>1:s7</figcaption></figure><figure class="slide" data-page="8"><img src="08-thyroid-handoutPM-slides/008.jpg" alt=""><figcaption>1:s8</figcaption></figure><figure class="slide" data-page="9"><img src="08-thyroid-handoutPM-slides/009.jpg" alt=""><figcaption>1:s9</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Tyrosine <small>1:7</small></h2><ul><li>Tyrosine is a <span class="k">non-essential</span> amino acid with a polar side chain (–OH).</li><li>⟨Phenylalanine hydroxylase⟩ converts phenylalanine (essential) to tyrosine.</li><li>Tyrosine is a substrate for thyroid hormone, catecholamines and melanin.</li></ul>
+<h2>Iodine in the hormones <small>1:8</small></h2><ul><li>MIT has 1 iodine on tyrosine; DIT has 2 iodine on tyrosine.</li><li>T3 (MIT + DIT) holds <span class="k">3 iodine</span>; T4 (DIT + DIT) holds <span class="k">4 iodine</span>.</li><li>Production ratio T4:T3 is <span class="k">10:1</span>.</li></ul>
+<h2>Iodide supply <small>1:9</small></h2><ul><li>RDA of iodine is 150 mcg/day for an adult.</li><li>Iodide <span class="k">deficiency</span> and iodide <span class="k">excess</span> both inhibit thyroid function.</li><li>Thyroid takes up iodide through the <span class="k">Na/I symporter (NIS)</span>, concentrating it 20–40 times.</li><li>Iodide is scarce in most environments and unevenly spread in soils.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which choice is correct? <span class="src">AC72</span>
+<div class="opts"><span>A. T3 converted to T4 in peripheral tissue</span><span>B. Free thyroid hormone is high when 35 years old up</span><span>C. T3 is coupled with monoiodotyrosine.</span></div></li>
+<li>Check: Which two iodinated tyrosines couple to make T4, and how many iodine atoms does T4 hold? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> T3 is made from MIT + DIT coupling (3 iodine). In peripheral tissue T4 becomes T3, not the reverse. Recall note: the key corrects A to 'T4 converted to T3'.</p>
+<p><b>2.</b> DIT + DIT; four iodine atoms.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 3 of 19</span><span><b>Slides 1:10–11</b> · p. 4</span></div>
+  <h1>Iodine deficiency and goitrogens</h1>
+  <div class="slides"><figure class="slide" data-page="10"><img src="08-thyroid-handoutPM-slides/010.jpg" alt=""><figcaption>1:s10</figcaption></figure><figure class="slide" data-page="11"><img src="08-thyroid-handoutPM-slides/011.jpg" alt=""><figcaption>1:s11</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Low iodine <small>1:11</small></h2><ul><li>Endemic goiter: thyroid enlargement, <span class="k">euthyroid</span> with normal or raised TSH.</li><li>Chain: low iodine → ↓ T4 and T3 → compensatory ↑ TSH → goiter, first diffuse, later <span class="k">nodular</span>.</li><li>A large goiter may compress the trachea.</li><li>Best managed by <span class="k">prophylactic iodide</span>; optimal intake is 150–200 mcg/day.</li></ul>
+<h2>Dietary compounds <small>1:11</small></h2><ul><li>Goitrogens are dietary compounds that cause hyperplastic goiter; they inhibit iodine uptake.</li><li>Pictured sources: broccoli, cauliflower, kale, cabbage, brussels sprouts, cassava, millet, soybeans.</li><li>Managed by <span class="k">eliminating</span> the source.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>The immigrant boy came to the doctor with a diffused goiter. Test results show normal TSH, low T4. Normal antibody test. What is the cause of hypothyroism? (modified question) <span class="src">AC78 · AC79</span>
+<div class="opts"><span>A. Dietary Insufficiency</span><span>B. Hashimoto’s Thyroiditis</span><span>C. Graves’ Disease</span><span>D. Thyroid Follicular Adenoma</span><span>E. Pituitary Gland Hypoplasia</span></div></li>
+<li>A 15-year-old boy has increased TSH and thyroglobulin, but T3 and T4 are within normal levels. What might be the cause? <span class="src">AC78 · AC80</span>
+<div class="opts"><span>A. Dietary deficiency</span><span>B. Thyroid cancer</span><span>C. Mycobacterial Infection</span><span>D. Graves’ disease</span><span>E. Pituitary Adenoma</span></div></li>
+<li>หญิงอายุ 30 ปี พบ ต่อมไทรอยด์โต แต่ไม่มีอการ ผิดปกติ แพทย์วินิจฉัยว่าเป็น simple goiter เกิดจากการ รับประทานอาหารชนิดใด <span class="gloss">(A 30-year-old woman has an enlarged thyroid with no symptoms, diagnosed as simple goiter; which food caused it?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. ถั่วลิสง</span><span>B. สัตว์ปีก</span><span>C. กะหล่ำปลี</span><span>D. ซุปหน่อไม้</span><span>E. อาหารทะเล</span></div></li>
+<li>หญิงอายุ 30 ปี มีอาการคอหอยพอก มีนิสัยชอบ ทานกะหล่ำปลีดิบ ถามว่า goitrogen ทำงานอย่างไร <span class="gloss">(A woman with goiter who eats raw cabbage: how does the goitrogen work?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. Iodine binding</span><span>B. Inhibit lysozyme</span><span>C. Inhibit peroxidase</span><span>D. Inhibit pinocytosis</span><span>E. 5-deiodinase enzyme binding</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> Goiter with low T4 and negative antibodies fits dietary iodine insufficiency. AC79 asked it with a goiter photo; same answer.</p>
+<p><b>2. A</b> Low iodine → ↓ T4 and T3 → ↑ TSH → goiter, euthyroid. Recall note: AC78 key says C; AC80 key says dietary deficiency; the lecture supports A.</p>
+<p><b>3. C</b> Cabbage is a goitrogen. The other foods are not listed as goitrogens.</p>
+<p><b>4. A</b> Goitrogens are foods that inhibit iodine uptake. Recall note: option A wording 'iodine binding' is loose; the lecture says uptake.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 4 of 19</span><span><b>Slides 1:12–13</b> · p. 5</span></div>
+  <h1>Thyroid scan and radioactive iodine</h1>
+  <div class="slides"><figure class="slide" data-page="12"><img src="08-thyroid-handoutPM-slides/012.jpg" alt=""><figcaption>1:s12</figcaption></figure><figure class="slide" data-page="13"><img src="08-thyroid-handoutPM-slides/013.jpg" alt=""><figcaption>1:s13</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Technetium-99m scan <small>1:12</small></h2><ul><li>A functional nuclear study of thyroid activity (iodine uptake).</li><li>Tc-99m anion resembles iodide, so uptake is mediated by <span class="k">NIS</span>.</li><li>Scan patterns:<ul><li>No uptake: low-uptake thyrotoxicosis (transient thyroiditis, extrathyroidal T4 source)</li><li>One hot focus: <span class="k">toxic adenoma</span></li><li>Several hot patches: toxic multinodular goiter</li><li>Diffuse uptake in both lobes: Graves' disease</li></ul></li></ul>
+<h2>Radioactive iodine <small>1:13</small></h2><ul><li>The thyroid usually absorbs all iodine, so I-131 <span class="k">concentrates in the gland</span>.</li><li>I-131 emits β rays, effective half-life 5 days, penetration range 400–2000 μm.</li><li>Within weeks it destroys thyroid parenchyma or thyroid cancer.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>During Fukushima Nuclear in 2011, citizens who lived near nuclear plant received KI to prevent thyroid cancer. What is the preventive mechanism of this medication? <span class="src">AC71 · AC72 · AC78</span>
+<div class="opts"><span>A. Inhibit thyroid peroxidase enzyme</span><span>B. Saturated thyroid gland with iodine</span><span>C. Prevent radiation from penetrating through the skin</span><span>D. Activate radiation-induced mutant cell apoptosis</span><span>E. Suppress TSH-induced follicular cell hyperplasia</span></div></li>
+<li>What is the most common effect of the treatment of iodide radioactive? <span class="src">AC70</span>
+<div class="opts"><span>A. Rash</span><span>B. Hepatitis</span><span>C. Hypothyroidism</span><span>D. Agranulocytosis</span><span>E. Severe headache</span></div></li>
+<li>ชายอายุ 45 ปีได้รับการรักษาด้วย radioactive iodine แล้วเกิดซึม ขี้หนาว อ้วนขึ้น ควรได้รับการรักษา ด้วยอะไร <span class="gloss">(After radioactive iodine a man is sluggish, cold-intolerant and gaining weight; what treatment?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. Vitamin D</span><span>B. Hydrocortisone</span><span>C. High dose iodide</span><span>D. Thyroid hormone</span><span>E. Thyroid gland surgery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> Stable iodide saturates the gland so it takes up less radioactive iodine (not in the handout). Thyroid absorbs all iodine given.</p>
+<p><b>2. C</b> Radioactive iodine destroys thyroid parenchyma, so hypothyroidism is the common result.</p>
+<p><b>3. D</b> These are hypothyroid features after gland destruction; replace the missing thyroid hormone (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 5 of 19</span><span><b>Slides 1:15–18</b> · p. 6</span></div>
+  <h1>Hormone synthesis in the colloid</h1>
+  <div class="slides"><figure class="slide" data-page="15"><img src="08-thyroid-handoutPM-slides/015.jpg" alt=""><figcaption>1:s15</figcaption></figure><figure class="slide" data-page="16"><img src="08-thyroid-handoutPM-slides/016.jpg" alt=""><figcaption>1:s16</figcaption></figure><figure class="slide" data-page="17"><img src="08-thyroid-handoutPM-slides/017.jpg" alt=""><figcaption>1:s17</figcaption></figure><figure class="slide" data-page="18"><img src="08-thyroid-handoutPM-slides/018.jpg" alt=""><figcaption>1:s18</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Site <small>1:15</small></h2><ul><li>Follicles (20–30 million) are the functional unit.</li><li>Oxidative chemistry harms cells, so it runs <span class="k">extracellularly</span> within colloid.</li></ul>
+<h2>Raw materials and uptake <small>1:16–17</small></h2><ul><li>Iodide enters follicular cells via <span class="k">NIS</span> and moves into colloid via <span class="k">pendrin</span> (Cl⁻/I⁻ exchanger).</li><li>Follicular cells (thyrocytes) make thyroglobulin (Tg) and ⟨thyroid peroxidase (TPO)⟩.</li><li>Substrates: iodide + H₂O₂, and tyrosine residues on thyroglobulin.</li><li>Thyroglobulin: most abundant thyroid protein; of 123 tyrosines only 4–8 become hormone.</li></ul>
+<h2>Three functions <small>1:18</small></h2><ul><li>⟨TPO⟩ is a membrane-bound enzyme with three functions:</li><li>The steps:<ul><li><span class="k">{iodide oxidation}</span> to reactive iodide that can attack thyroglobulin</li><li><span class="k">{iodination}</span> of tyrosine residues on thyroglobulin</li><li><span class="k">{coupling}</span>: DIT + DIT → T4; MIT + DIT → T3; DIT + MIT → reverse T3, each + alanine</li></ul></li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which is not essential for thyroid hormone synthesis? <span class="src">AC74 · AC77</span>
+<div class="opts"><span>A. Thyroglobulin</span><span>B. Iodine</span><span>C. Thyroid peroxidase</span><span>D. Tyrosine</span><span>E. tyrothricin</span></div></li>
+<li>Which of the following tissues of thyroid/parathyroid glands contains the highest activity of oxidative enzyme. <span class="src">AC73</span>
+<div class="opts"><span>A. Follicle</span><span>B. Follicular cell</span><span>C. Thyroid vessel</span><span>D. Parafollicular cell</span><span>E. Parathyroid cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Synthesis needs thyroglobulin, iodine, ⟨TPO⟩ and tyrosine; tyrothricin is none of these. AC74 rotated 'tyrosine binding protein' as the odd one.</p>
+<p><b>2. A</b> Oxidation by ⟨TPO⟩ occurs in the colloid, outside the cells, so the follicle holds the highest oxidative activity.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 6 of 19</span><span><b>Slides 1:20</b> · p. 7</span></div>
+  <h1>Secretion and storage of thyroglobulin</h1>
+  <div class="slides"><figure class="slide" data-page="20"><img src="08-thyroid-handoutPM-slides/020.jpg" alt=""><figcaption>1:s20</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Release <small>1:20</small></h2><ul><li>Iodinated thyroglobulin is <span class="k">stored in colloid</span> until the gland is stimulated.</li><li>TSH stimulates <span class="k">pinocytosis</span> of thyroglobulin.</li><li>⟨Lysosomal proteases⟩ cleave peptide bonds, releasing free T3 and T4 into the circulation.</li></ul>
+<h2>Recycling <small>1:20</small></h2><ul><li>MIT and DIT are not secreted; microsomal ⟨iodotyrosine dehalogenase 1 (DEHAL1)⟩ deiodinates them for <span class="k">iodine recycling</span>.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which mechanism does thyroid stimulating hormone (TSH) use to stimulate release of thyroid hormones to the circulation? <span class="src">AC79</span>
+<div class="opts"><span>A. Increases thyroglobulin production</span><span>B. Increases activity of thyroid peroxidase</span><span>C. Increases uptake of iodine via sodium-iodide cotransporter</span><span>D. Increases thyroglobulin pinocytosis</span><span>E. Increases activity of 5’-deiodinase enzyme</span></div></li>
+<li>ข้อไหนถูก <span class="gloss">(Which is correct?)</span> <span class="src">AC74</span>
+<div class="opts"><span>A. TSH receptor เป็นแบบ nuclear receptor</span><span>B. TSH stimulates pinocytosis of thyroglobulin</span><span>C. Thyroid hormone receptor เป็นแบบ GPCR</span></div></li>
+<li>การหลั่งของฮอร์โมนใดต้องอาศัยการทำงานของ lysozyme <span class="gloss">(Secretion of which hormone needs lysozyme?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. Estradiol</span><span>B. Epinephrine</span><span>C. Norepinephrine</span><span>D. Thyroid hormone</span><span>E. Peptide hormone</span></div></li>
+<li>A 24-year-old pregnant woman and her 3-year-old child are seen in a medical mission clinic in Sudan. The child is short in stature, has a pot belly and enlarged protruding tongue, and is developmentally delayed. Iodine is prescribed for mother and child, with the hope of preventing mental retardation in the developing fetus. Iodides are stored in the thyroid follicles mainly in form of which of the following? <span class="src">AC61–70</span>
+<div class="opts"><span>A. Thyroxine</span><span>B. Thyroglobulin</span><span>C. Triiodothyronine</span><span>D. Monoiodotyrosine</span><span>E. Thyroid peroxidase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> TSH drives pinocytosis of thyroglobulin; lysosomal proteases then free T3 and T4. The other options raise synthesis or uptake, not release.</p>
+<p><b>2. B</b> TSH stimulates pinocytosis of thyroglobulin. C is wrong: thyroid hormone receptors are nuclear. A is wrong: TSH acts at cell surface (not in handout).</p>
+<p><b>3. D</b> Thyroid hormone release needs lysosomal proteases to cleave thyroglobulin. Recall note: 'lysozyme' is the recalled spelling of lysosome.</p>
+<p><b>4. B</b> Iodinated thyroglobulin is stored in colloid, with T4 sitting on it. Recall note: the recalled key says A, marked '?'; the lecture supports B.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 7 of 19</span><span><b>Slides 1:21</b> · p. 8</span></div>
+  <h1>Antithyroid drugs and high-dose iodine</h1>
+  <div class="slides"><figure class="slide" data-page="21"><img src="08-thyroid-handoutPM-slides/021.jpg" alt=""><figcaption>1:s21</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Inhibiting synthesis <small>1:21</small></h2><ul><li>Thionamides <span class="k">propylthiouracil (PTU)</span> and <span class="k">methimazole (MMI)</span> inhibit ⟨TPO⟩; slow onset, 3–4 weeks.</li><li>PTU also blocks ⟨D1⟩ and ⟨D2⟩, the T4 → T3 conversion.</li></ul>
+<h2>Inhibiting release <small>1:21</small></h2><ul><li>High-dose iodine (over 6 mg/day) transiently blocks release, the {Wolff-Chaikoff effect}.</li><li>Rapid onset 2–7 days, but <span class="k">transient</span> for 2–8 weeks.</li><li>Used in treating <span class="k">thyroid storm</span>.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A 25 years old woman complains of palpitation, muscle tremor, enlarged neck mass. Her blood examination reveals high thyroid hormone. Physicians prescribes methimazole. What enzyme is inhibited by this drug? <span class="src">AC61–70 · AC72 · AC74</span>
+<div class="opts"><span>A. Aldolase</span><span>B. 3'deiodinase</span><span>C. 5'deiodinase</span><span>D. Transaminase</span><span>E. Thyroid peroxidase</span></div></li>
+<li>ยาในข้อใดสามารถยับยั้งกระบวนการ Deiodination ในการเปลี่ยนฮอร์โมน T4 เป็น T3 ภายนอกเซลล์ได้ <span class="gloss">(Which drug inhibits peripheral deiodination of T4 to T3?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. Propanolol</span><span>B. Iodized salt</span><span>C. Methimazole</span><span>D. Propylthiouracil</span><span>E. Lugol’s solution</span></div></li>
+<li>A multisystem trauma patient develops hyperpyrexia, severe tachycardia, and high- output congestive heart failure with volume depletion, consistent with thyroid storm. Which of the following is the most appropriate treatment for the exaggerated hyperthyroidism? <span class="src">AC61–70</span>
+<div class="opts"><span>A. Aspirin to treat the fever</span><span>B. Propylthiouracil to block synthesis of new thyroid hormone</span><span>C. T3 administration to induce negative feedback inhibition of T4</span><span>D. β2-adrenergic agents to mediate vasodilatation and bronchodilation</span><span>E. Iodine followed by propylthiouracil to block release and synthesis of thyroid hormone</span></div></li>
+<li>A 45-year-old woman presents to her doctor with feelings of fatigue, increased appetite, increased sweating, and palpitations. Her doctor also notes that her eyes appear unusual (see image). She receives pharmacologic treatment for her condition, but soon develops a fever and multiple infections in her throat and gastrointestinal tract. Her doctor quickly discontinues the medication. Which medication was she most likely prescribed? <span class="src">AC69</span>
+<div class="opts"><span>A. Folic acid</span><span>B. Propranolol</span><span>C. Levothyroxine</span><span>D. Propylthiouracil</span><span>E. Radioactive iodine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Methimazole and other thionamides inhibit ⟨TPO⟩. AC72 and AC61–70 asked the same point as 'thioamide' and 'inhibit peroxidase'.</p>
+<p><b>2. D</b> PTU, unlike methimazole, also blocks T4 → T3 deiodination. Lugol's iodine acts on release.</p>
+<p><b>3. E</b> High-dose iodine blocks release rapidly and PTU blocks synthesis, as used in thyroid storm. PTU alone starts slowly.</p>
+<p><b>4. D</b> PTU is the thionamide listed; fever and infections after it suggest agranulocytosis, its adverse effect (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 8 of 19</span><span><b>Slides 1:22, 1:24</b> · p. 9</span></div>
+  <h1>T4 and T3 in the blood: output and transport</h1>
+  <div class="slides"><figure class="slide" data-page="22"><img src="08-thyroid-handoutPM-slides/022.jpg" alt=""><figcaption>1:s22</figcaption></figure><figure class="slide" data-page="24"><img src="08-thyroid-handoutPM-slides/024.jpg" alt=""><figcaption>1:s24</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Output <small>1:22</small></h2><ul><li>Thyroid iodinated compounds: 3% MIT, 33% DIT, 35% T4, 7% T3.</li><li>Secretes more T4 (80 mcg/day) than T3 (4 mcg/day).</li><li>Serum half-life: T4 <span class="k">7 days</span><br>* whereas T3 1 day.</li><li>Over 99% of T4 and T3 circulate protein-bound, under 1% free.</li></ul>
+<h2>Transport <small>1:24</small></h2><ul><li>Carriers: <span class="k">thyroxine-binding globulin (TBG)</span>, transthyretin, albumin.</li><li>About 75% of T3 and T4 is bound to TBG.</li><li>In pregnancy TBG ↑ → total hormone ↑, free hormone <span class="k">normal</span> (euthyroid).</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which is correct about T4 and T3? <span class="src">AC75</span>
+<div class="opts"><span>A. T4 has longer half-life than T3</span><span>B. มี T4,T3 อยู่ในรูป free form มากกว่า bound form</span><span>C. T3 is converted into T4</span><span>D. T3 มีมากกว่า T4</span><span>E. T4 is more biological active than T3</span></div></li>
+<li>In pregnant people, total T4 is elevated while free T4 and TSH are within normal limits. What is the reason? (Generated choices by ChatGPT) <span class="src">AC78 · AC81</span>
+<div class="opts"><span>A. Increased production of thyroid binding globulin</span><span>B. Increased thyroid hormone production</span><span>C. Increased thyroid gland sensitivity to TSH</span><span>D. Decreased hepatic metabolism of thyroxine</span><span>E. Increased pituitary secretion of TSH</span></div></li>
+<li>A 15-year-old girl presents with loss of the outer one-third of her eyebrows. Physical examination demonstrates slight enlargement of the thyroid gland and delayed relaxation phase of deep tendon reflexes. Blood work shows an elevation in creatine phosphokinase (CPK) and thyroid stimulating hormone (TSH). Thyroid hormone therapy is ordered. Physiologically active thyroxine exists in which of the following forms? <span class="src">AC61–70</span>
+<div class="opts"><span>A. Unbound</span><span>B. As a glucuronide</span><span>C. Bound to globulin</span><span>D. Bound to albumin</span><span>E. Bound to prealbumin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> T4 half-life is 7 days versus 1 day for T3. Free forms are under 1%, T4 is secreted more, and T3 is the more active.</p>
+<p><b>2. A</b> Pregnancy raises TBG, so total T4 rises while free T4 and TSH stay normal. AC78 version: estrogen raises TBG (not in the handout).</p>
+<p><b>3. A</b> Only free, unbound hormone acts (not in the handout); over 99% is protein-bound. Recall note: the key marks A with '?'.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 9 of 19</span><span><b>Slides 1:26, 1:28–29</b> · p. 10</span></div>
+  <h1>Deiodinases and thyroid hormone receptors</h1>
+  <div class="slides"><figure class="slide" data-page="26"><img src="08-thyroid-handoutPM-slides/026.jpg" alt=""><figcaption>1:s26</figcaption></figure><figure class="slide" data-page="28"><img src="08-thyroid-handoutPM-slides/028.jpg" alt=""><figcaption>1:s28</figcaption></figure><figure class="slide" data-page="29"><img src="08-thyroid-handoutPM-slides/029.jpg" alt=""><figcaption>1:s29</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Peripheral conversion <small>1:26</small></h2><ul><li>In peripheral tissue T4 is converted to active T3 by deiodinases (3 types).</li><li>⟨D1⟩ and ⟨D2⟩: <span class="k">extrathyroidal T3 production</span>.</li><li>⟨D3⟩: <span class="k">inactivation</span> of T3 and T4, e.g. reverse T3.</li><li>Most T3 comes from extrathyroidal deiodination of T4.</li></ul>
+<h2>Receptor <small>1:28</small></h2><ul><li>Thyroid hormone receptors (THR) are <span class="k">nuclear receptors</span> (type 2).</li><li>THR affinity for T3 is <span class="k">10–15×</span> greater than for T4.</li><li>In the nucleus T3 binds THR-containing dimers, which bind TREs to regulate transcription.</li></ul>
+<h2>Actions by tissue <small>1:29</small></h2><ul><li>Isoforms THR-A, THR-B; effects:<ul><li>Brain: ↑ development; heart: ↑ rate, ↑ output</li><li>Liver: ↑ fatty acid oxidation, ↑ reverse cholesterol transport</li><li>Muscle: ↑ contraction, ↑ myogenesis</li><li>Brown fat: ↑ <span class="k">adaptive thermogenesis</span>; white fat (mouse): ↑ lipogenesis, ↑ browning</li></ul></li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A critical ill patient has normal T4 but low T3 due to peripheral conversion. Which enzyme activity is decreased <span class="src">AC81</span>
+<div class="opts"><span>A. thyroglobulin synthase</span><span>B. Thyroid peroxidase</span><span>C. Na-I symporter</span><span>D. Iodinetyrosine deiodinase</span><span>E. 5’-deiododinase</span></div></li>
+<li>เปลี่ยน T4 เป็น T3 แบบ inactive <span class="gloss">(Which converts T4 to inactive T3?)</span> <span class="src">AC72</span>
+<div class="opts"><span>A. Tyrosine peroxidase</span><span>B. Tyrosine protease</span><span>C. Monodeiodenase type1</span><span>D. Monodeiodinase type2</span><span>E. Monodeiodinase type3</span></div></li>
+<li>ถ้า monodeiodinase type 1 ลดลง จะเกิดอะไรขึ้น <span class="gloss">(What happens if monodeiodinase type 1 decreases?)</span> <span class="src">AC73</span>
+<div class="opts"><span>A. Hypothyroidism</span><span>B. Hyperthyroidism</span><span>C. Normal thyroid function</span><span>D. Hypothyroidism and then Hyperthyroidism after few years</span><span>E. Hyperthyroidism and then Hypothyroidism after few years</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> 5′-deiodinase (⟨D1⟩/⟨D2⟩) makes T3 from T4; low T3 with normal T4 means reduced activity of that peripheral enzyme.</p>
+<p><b>2. E</b> ⟨D3⟩ makes inactive reverse T3. D1 and D2 make active T3.</p>
+<p><b>3. A</b> Less ⟨D1⟩ means less T3 from T4, so hypothyroid effects follow. Recall note: options were numbered 1–5 in the recall.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 9 of 19 (continued)</span><span><b>Slides 1:26, 1:28–29</b> · p. 11</span></div>
+  <h1>Deiodinases and thyroid hormone receptors (continued)</h1>
+  <div class="body">
+<div class="concept"></div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>ข้อใดถูกต้องเกี่ยวกับ thyroid hormone <span class="gloss">(Which is correct about thyroid hormone?)</span> <span class="src">AC70</span>
+<div class="opts"><span>A. T3 ผลิตจาก MIT 3โมเลกุล</span><span>B. T3และT4 มีประสิทธิภาพเท่ากันในปริมาณที่เท่ากัน</span><span>C. T4 เปลี่ยนเป็น T3 ที่ peripheral tissue</span><span>D. Coupling เกิดที่ follicular cell</span></div></li>
+<li>Which of the following is correct about T3, T4 (Generated choices by ChatGPT) <span class="src">AC81</span>
+<div class="opts"><span>A. T4 is more biologically active than T3</span><span>B. T3 is produced in larger amounts than T4 from the thyroid gland</span><span>C. T3 has a lower affinity for thyroid hormone receptors than T4</span><span>D. T3 is more potent than T4</span><span>E. T4 has a shorter half-life than T3</span></div></li>
+<li>Which of the following is incorrect? <span class="gloss">(Which is incorrect?)</span> <span class="src">AC74</span>
+<div class="opts"><span>A. Chronic diarrhea is a symptoms of hyperthyroid.</span><span>B. T4 เกิดจาก 2 ตัวของ diiodotyronine</span><span>C. TSH is inhibited by the rising of free thyroid hormone</span><span>D. T3 and T4 have the same strength in the same amount.</span><span>E. เมื่อ thyroid มี hyperfunction จะเรียงตัวเป็น columnar</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> T4 is converted to T3 in peripheral tissue. T3 comes from MIT + DIT, coupling occurs in colloid, and potency differs.</p>
+<p><b>2. D</b> T3 binds the receptor with 10–15× the affinity of T4, so T3 is more potent. T4 is secreted more and lasts longer.</p>
+<p><b>3. D</b> T3 binds THR 10–15× better, so strengths differ. Others are true: T4 = DIT + DIT, TSH falls as hormone rises, bowel movements ↑.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 10 of 19</span><span><b>Slides 2:3</b> · p. 12</span></div>
+  <h1>The HPT axis and negative feedback</h1>
+  <div class="slides"><figure class="slide" data-page="33"><img src="08-thyroid-handoutPM-slides/033.jpg" alt=""><figcaption>2:s3</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>TSH regulation <small>2:3</small></h2><ul><li>TSH is stimulated by <span class="k">TRH</span> and cold.</li><li>TSH is inhibited by T3 and T4 (negative feedback), somatostatin, dopamine and severe stress (glucocorticoids).</li></ul>
+<h2>Major feedback <small>2:3</small></h2><ul><li>T3 (also T4) downregulates expression and activity of <span class="k">TRH receptors</span> at the anterior pituitary.</li><li>T3 and T4 also feed back negatively on the hypothalamus.</li><li>Raised TSH drives thyroid hypertrophy and <span class="k">increased secretion</span>.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A patient has constipation, cold intolerance Lab shows low T4, high TSH, a little elevated PRL, what hypothalamus hormone is elevated? <span class="src">AC81</span>
+<div class="opts"><span>A. Dopamine</span><span>B. TRH</span><span>C. Somatostatin</span><span>D. GnRH</span><span>E. Parathyroid hormone</span></div></li>
+<li>A 49-year-old male patient with AIDS and declining CD4 counts has an increased frequency of systemic infections and develops euthyroid sick syndrome (ESS) with a decline in T4 and T3 levels. With normal thyroid function, which of the following is correct? <span class="src">AC61–70</span>
+<div class="opts"><span>A. T4 is the physiologically active hormone</span><span>B. TSH is secreted from the posterior pituitary</span><span>C. T4 is formed from T3 by the process of monodeidodination</span><span>D. Secretion of TSH is regulated primarily by the pituitary level of T3</span><span>E. TSH initiates thyroid hormone secretion via activation of nuclear receptors in thyroid gland cells</span></div></li>
+<li>A 25-year-old woman has a goiter, tachycardia and high plasma levels of TRH and TSH. Which of the following is the most likely diagnosis? <span class="src">AC72 · AC74</span>
+<div class="opts"><span>A. Endemic goiter</span><span>B. Graves’ disease</span><span>C. Thyroid adenoma</span><span>D. Pituitary tumor secreting large amounts of TSH</span><span>E. Hypothalamic tumor secreting large amounts of TRH</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> Low thyroid hormone removes feedback, so TRH rises with TSH; prolactin may rise too (not in the handout).</p>
+<p><b>2. D</b> Pituitary T3 feedback sets TSH output. T3 is the active hormone, made from T4; TSH is anterior pituitary. Recall note: key marks D with '?'.</p>
+<p><b>3. E</b> High TRH and TSH with ↑ hormone points above the pituitary: a TRH-secreting tumor (not in the handout). A TSH tumor would suppress TRH.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 11 of 19</span><span><b>Slides 2:4–5</b> · p. 13</span></div>
+  <h1>Cellular entry and nuclear action</h1>
+  <div class="slides"><figure class="slide" data-page="34"><img src="08-thyroid-handoutPM-slides/034.jpg" alt=""><figcaption>2:s4</figcaption></figure><figure class="slide" data-page="35"><img src="08-thyroid-handoutPM-slides/035.jpg" alt=""><figcaption>2:s5</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Entry and conversion <small>2:4–5</small></h2><ul><li>T4 and T3 enter cells by diffusion or <span class="k">carrier-mediated transport</span> (MCT8, SLC16A2).</li><li>In plasma 99.5% of T3 and 99.98% of T4 are bound to TBG.</li><li>⟨5′/3′ monodeiodinase⟩ removes the 5′ iodine, converting T4 to T3.</li><li>⟨D3⟩ turns T4 into reverse T3 and T3 into T2.</li></ul>
+<h2>Nuclear action <small>2:4–5</small></h2><ul><li>T3 binds thyroid hormone receptor (TR) paired with retinoid X receptor (RXR) on the <span class="k">thyroid response element</span> (TRE).</li><li>→ transcription → mRNA → protein.</li><li>Genes raised: Na–K pump, gluconeogenic enzymes, respiratory enzymes, myosin heavy chain, <span class="k">β-adrenergic receptors</span>.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Check: Which deiodinase converts T4 to reverse T3 and T3 to T2? <span class="src">Check</span></li>
+<li>Check: Name two proteins whose expression T3 raises through the TRE. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> ⟨D3⟩, the inactivating deiodinase.</p>
+<p><b>2.</b> For example the Na–K pump and β-adrenergic receptors.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 12 of 19</span><span><b>Slides 2:6–7</b> · p. 14</span></div>
+  <h1>Metabolic effects</h1>
+  <div class="slides"><figure class="slide" data-page="36"><img src="08-thyroid-handoutPM-slides/036.jpg" alt=""><figcaption>2:s6</figcaption></figure><figure class="slide" data-page="37"><img src="08-thyroid-handoutPM-slides/037.jpg" alt=""><figcaption>2:s7</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Overview <small>2:6</small></h2><ul><li>Actions fall in four groups: metabolic, cardiopulmonary and ANS, CNS development, growth and others.</li></ul>
+<h2>Energy <small>2:7</small></h2><ul><li>↑ <span class="k">BMR</span>, ↑ oxygen consumption, ↑ heat production (byproduct).</li><li>↑ expression and activity of the <span class="k">Na/K pump</span>.</li><li>BMR falls in hypothyroid and rises in hyperthyroid states.</li></ul>
+<h2>Fuels <small>2:7</small></h2><ul><li>Carbohydrate: ↑ glucose absorption (GI tract), ↑ {gluconeogenesis}, ↑ {glycogenolysis}, ↑ glucose uptake, ↑ {glycolysis}, ↑ insulin secretion.</li><li>Lipid: ↑ <span class="k">lipolysis</span> in adipose tissue, ↑ cholesterol secretion in bile.</li><li>Protein synthesis and degradation both ↑; overall <span class="k">catabolic</span>.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>hyperthyroid, which is main mechanism of increased energy expenditure (Generated choices by ChatGPT) <span class="src">AC81</span>
+<div class="opts"><span>A. Increased Na⁺/K⁺-ATPase activity</span><span>B. Increased glycogen storage in liver</span><span>C. Decreased lipolysis in adipose tissue</span><span>D. Decreased oxygen consumption in mitochondria</span><span>E. Decreased sympathetic receptor sensitivity</span></div></li>
+<li>Which of the choices correctly match the symptoms of hyperthyroidism and the pathophysiologic mechanisms behind them? <span class="src">AC79</span>
+<div class="opts"><span>A. Tachycardia due to stimulation of adrenal release of catecholamines</span><span>B. Constipation due to decreased bowel movements</span><span>C. Muscle hypertrophy due to anabolic functions of thyroid hormones</span><span>D. Cold intolerance due to increased heat production</span><span>E. Weight loss due to increased metabolic rate</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> ↑ Na/K pump activity uses ATP and raises oxygen use and heat. The other options reverse stated effects: lipolysis ↑ and oxygen use ↑.</p>
+<p><b>2. E</b> ↑ BMR explains weight loss. Tachycardia is β1 upregulation, bowel movement ↑, protein balance catabolic, and hyperthyroid patients are heat-intolerant.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 13 of 19</span><span><b>Slides 2:8</b> · p. 15</span></div>
+  <h1>Cardiopulmonary effects</h1>
+  <div class="slides"><figure class="slide" data-page="38"><img src="08-thyroid-handoutPM-slides/038.jpg" alt=""><figcaption>2:s8</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Heart <small>2:8</small></h2><ul><li>Upregulates <span class="k">β1-adrenergic receptors</span> in the heart.</li><li>↑ heart rate and ↑ myocardial contractility → ↑ cardiac output.</li><li>Also ↑ cardiac α-myosin heavy chain and ⟨SERCA⟩ (sarcoplasmic reticulum Ca²⁺-ATPase).</li></ul>
+<h2>Vessels and lungs <small>2:8</small></h2><ul><li>Slight ↓ systemic vascular resistance → widened <span class="k">pulse pressure</span>.</li><li>Peripheral vasodilation, especially skin and muscle (nitric oxide, heat, local metabolites?).</li><li>↑ ventilation rate, due to metabolic demand.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Patient had tachycardia from hyperthyroidism. Which is the least likely to be related to this scenario? <span class="src">AC77</span>
+<div class="opts"><span>A. increase expression of β-1 receptor</span><span>B. increase sensitivity for sympathetic response</span><span>C. Inhibition of parasympathetic response</span><span>D. Increase contractility of cardiac muscle</span><span>E. Stimulation of SA node</span></div></li>
+<li>A 35-year-old woman came to the hospital with palpitations and apical heaving. Blood pressure is 140/90 mmHg. Her heart rate is 110 bpm as well as high FT3 and FT4 level. What mechanism of thyroid hormones contributes to increased blood pressure and heart rate? <span class="src">AC80</span>
+<div class="opts"><span>1. Increased sensitivity of beta-adrenergic receptor</span><span>2. Increased catecholamines secretion</span><span>3. Inhibition of COMT enzyme</span><span>4. Promote vasoconstriction</span><span>5. Increased Purkinje cell conductivity</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> β1 upregulation raises sensitivity, rate and contractility (A, B, D). 'Stimulation of SA node' is not a listed mechanism; parasympathetic inhibition is not taught.</p>
+<p><b>2. 1</b> Upregulated β1 receptors raise sensitivity to catecholamines, so rate and contractility ↑. The lecture names β1 upregulation, not ↑ catecholamines.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 14 of 19</span><span><b>Slides 2:9–10</b> · p. 16</span></div>
+  <h1>CNS development and growth</h1>
+  <div class="slides"><figure class="slide" data-page="39"><img src="08-thyroid-handoutPM-slides/039.jpg" alt=""><figcaption>2:s9</figcaption></figure><figure class="slide" data-page="40"><img src="08-thyroid-handoutPM-slides/040.jpg" alt=""><figcaption>2:s10</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>CNS <small>2:9</small></h2><ul><li>Thyroid hormone deficiency in the perinatal period causes <span class="k">irreversible mental retardation</span>.</li><li>Neonatal screening for hypothyroidism is <span class="k">mandatory</span>; treat promptly, within weeks.</li><li>Adult: hyperthyroidism causes irritability; hypothyroidism causes ↓ mental capacity.</li></ul>
+<h2>Growth and others <small>2:10</small></h2><ul><li>Needed for adult stature; synergistic with <span class="k">GH</span> for bone formation and maturation.</li><li>↓ body weight but ↑ appetite; ↑ GI motility.</li><li>Normal reproductive function needs it.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Regarding neonatal screening test, which test result requires further screening to confirm congenital thyroid disease, causing irreversible mental retardation? <span class="src">AC77 · AC80</span>
+<div class="opts"><span>A. High thyroglobulin</span><span>B. Low thyroglobulin</span><span>C. High thyrotropin</span><span>D. Low thyrotropin</span><span>E. High triiodothyronine</span></div></li>
+<li>Check: Why is neonatal screening for hypothyroidism mandatory, and how soon must treatment start? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> Primary thyroid failure gives ↑ TSH, so a high TSH on screening needs confirmation. AC80 asked which hormone is screened: TSH.</p>
+<p><b>2.</b> Deficiency causes irreversible mental retardation; treat within weeks.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 15 of 19</span><span><b>Slides 2:12–14</b> · p. 17</span></div>
+  <h1>Hyperthyroidism and Graves' disease</h1>
+  <div class="slides"><figure class="slide" data-page="42"><img src="08-thyroid-handoutPM-slides/042.jpg" alt=""><figcaption>2:s12</figcaption></figure><figure class="slide" data-page="43"><img src="08-thyroid-handoutPM-slides/043.jpg" alt=""><figcaption>2:s13</figcaption></figure><figure class="slide" data-page="44"><img src="08-thyroid-handoutPM-slides/044.jpg" alt=""><figcaption>2:s14</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Clinical picture <small>2:12</small></h2><ul><li><span class="k">Weight loss</span> with good appetite; heat intolerance; sweating, moist warm skin.</li><li>Restlessness, hyperreflexia, fine tremor of outstretched fingers, thyrotoxic myopathy.</li><li><span class="k">Tachycardia</span>, ↑ bowel movement, lid lag and lid retraction, menstrual irregularities.</li><li><span class="k">Thyroid storm</span> is a severe medical emergency.</li></ul>
+<h2>Etiologies <small>2:13</small></h2><ul><li>Primary (↑ FT3, ↑ FT4, ↓ TSH):<ul><li>Graves' disease</li><li>Subacute painful thyroiditis</li><li>Toxic multinodular goiter</li><li>Toxic adenoma</li></ul></li><li>Secondary (↑ FT3, ↑ FT4, ↑ TSH): <span class="k">TSH-secreting pituitary tumor</span>.</li></ul>
+<h2>Graves' disease <small>2:14</small></h2><ul><li>Autoantibody to the thyrotropin receptor (<span class="k">TRAb</span>).</li><li>Diffuse goiter and proptosis (exophthalmos), ophthalmopathy (orbitopathy), dermopathy (pretibial myxedema).</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>ข้อใดเป็นอาการของ hyperthyroidism <span class="gloss">(Which is a symptom of hyperthyroidism?)</span> <span class="src">AC69 · AC70</span>
+<div class="opts"><span>A. ท้องผูก</span><span>B. น้ำหนักเพิ่ม</span><span>C. หายใจช้าลง</span><span>D. หัวใจเต้นเร็วขึ้น</span><span>E. ผิวหนังหยาบ หนา</span></div></li>
+<li>A 23 year-old woman with weight loss agititis insomnia and slightly enlargement of thyroid gland ถ้าสงสัยว่าเป็น hyperthyroidism. What is Unlikely clinical criteria for this condition <span class="src">AC74</span>
+<div class="opts"><span>A. muscle tremor</span><span>B. tachycardia</span><span>C. hypertension (มนจ)</span><span>D. slow deep tendon reflex</span><span>E. palpation of enlargement thyroid gland</span></div></li>
+<li>ให้อาการthyrotoxicosisมา... แล้วบอกว่าผู้ป่วยเป็น Grave's disease อาการใดต่อไปนี้เป็น clues ที่ชัดเจนที่สุด <span class="gloss">(Thyrotoxicosis symptoms are given and the patient has Graves' disease; which finding is the clearest clue?)</span> <span class="src">AC75</span>
+<div class="opts"><span>A. Delayed deep tendon reflex</span><span>B. Menstrual irregularities</span><span>C. Diffuse goiter</span><span>D. Bradycardia</span><span>E. Constipation</span></div></li>
+<li>ข้อใดคือ diagnosis ของ Graves’ disease <span class="gloss">(Which finding is the diagnosis of Graves' disease?)</span> <span class="src">AC76</span>
+<div class="opts"><span>A. Negative TSH antibody test</span><span>B. Higher TSH</span><span>C. Positive TPO antibody test</span><span>D. Negative Thyroglobulin antibody test</span><span>E. Lower TSH</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> Tachycardia is a hyperthyroid sign. Constipation and weight gain are hypothyroid. AC69 asked the same point with other distractors.</p>
+<p><b>2. D</b> Hyperthyroidism gives hyperreflexia; delayed tendon reflex relaxation is hypothyroid. Tremor, tachycardia and goiter fit.</p>
+<p><b>3. C</b> Diffuse goiter marks Graves'; menstrual irregularities occur in both states. Recall note: MDCU75 key highlights B; MDCU76 key argues C; the lecture supports C.</p>
+<p><b>4. E</b> Graves' disease is primary hyperthyroidism with TRAb: ↑ FT3 and FT4 suppress TSH. High TSH or TPO antibodies point elsewhere.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 15 of 19 (continued)</span><span><b>Slides 2:12–14</b> · p. 18</span></div>
+  <h1>Hyperthyroidism and Graves' disease (continued)</h1>
+  <div class="body">
+<div class="concept"></div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A 40-year old woman develops thyroid stimulating immunoglobulin that binds TSH receptor. What is her early presentation? <span class="src">AC70</span>
+<div class="opts"><span>A. Non-toxic goiter</span><span>B. Primary hypothyroidism</span><span>C. Primary hyperthyroidism</span><span>D. Secondary hypothyroidism</span><span>E. Secondary hyperthyroidism</span></div></li>
+<li>A 30-year-old man presents to the clinic with diarrhea, lid lag and retraction, and hyperreflexia. Physical examination shows generalized palpable mass with tenderness in the neck region. Laboratory examinations reveal: high FT3, low TSH, leukocytosis, negative TPO and TSH antibody. What is the MOST likely diagnosis? <span class="src">AC80</span>
+<div class="opts"><span>1. Hashimoto's Thyroiditis</span><span>2. Secondary hyperthyroidism</span><span>3. Subacute thyroiditis</span><span>4. Graves’ diseases</span><span>5. Toxic multinodular goiter</span></div></li>
+<li>A 35-year-old man comes to his primary care physician with a chief complaint of palpitations and occasional chest pain. Further questioning reveals a recent history of weight loss, diarrhea, and heat intolerance. Laboratory evaluation shows anti-thyroid-stimulating hormone (TSH) receptor antibodies in the patient’s serum. Which of the following best describes this patient’s TSH and thyroid hormone levels relative to normal baseline values? choice TSH Total thyroxine Free thyroxine A Increase Increase Increase B Increase Decrease Increase C Increase Decrease Decrease D Decrease Increase Increase E Decrease Decrease Decrease <span class="src">AC61–70</span>
+<div class="opts"><span>A. TSH Increase / Total thyroxine Increase / Free thyroxine Increase</span><span>B. TSH Increase / Total thyroxine Decrease / Free thyroxine Increase</span><span>C. TSH Increase / Total thyroxine Decrease / Free thyroxine Decrease</span><span>D. TSH Decrease / Total thyroxine Increase / Free thyroxine Increase</span><span>E. TSH Decrease / Total thyroxine Decrease / Free thyroxine Decrease</span></div></li>
+<li>A 43-year-old man comes to the emergency room due to seizures, profuse diarrhea and extremely high body temperature of 40.2oC. From examination, he seems to be lacking weight, has exophthalmos and has dermopathy on the pretibial area. What should be found in laboratory investigations? <span class="src">AC80</span>
+<div class="opts"><span>1. High FT3 and TSH</span><span>2. High FT3 but low TSH</span><span>3. Low FT3 and TSH</span><span>4. Low FT3 but normal TSH</span><span>5. Normal FT3 and TSH</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> Stimulating antibody on the TSH receptor gives primary hyperthyroidism. Recall note: MDCU70 key picks primary hypothyroidism; the lecture supports C.</p>
+<p><b>2. 3</b> Painful, tender neck with hyperthyroid labs: subacute painful thyroiditis, a primary cause. Hashimoto (anti-TPO) and Graves (TRAb) are antibody-positive.</p>
+<p><b>3. D</b> Graves' is primary hyperthyroidism: ↑ total and free thyroxine, ↓ TSH by negative feedback.</p>
+<p><b>4. 2</b> Untreated Graves' gives ↑ FT3 with ↓ TSH. Recall note: short key highlights 1 and 2; the long key gives 2.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 16 of 19</span><span><b>Slides 2:15–16</b> · p. 19</span></div>
+  <h1>Hypothyroidism: features and causes</h1>
+  <div class="slides"><figure class="slide" data-page="45"><img src="08-thyroid-handoutPM-slides/045.jpg" alt=""><figcaption>2:s15</figcaption></figure><figure class="slide" data-page="46"><img src="08-thyroid-handoutPM-slides/046.jpg" alt=""><figcaption>2:s16</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Clinical picture <small>2:15</small></h2><ul><li>Vague, subtle: fatigue, lethargy, slow speech; <span class="k">cold intolerance</span>; weight gain with poor appetite.</li><li>Dry, cold skin, brittle hair; abnormal lipid profile; constipation; <span class="k">bradycardia</span>.</li><li>Myxedema (↑ glycosaminoglycans): non-pitting periorbital and pretibial edema, hoarse voice.</li><li><span class="k">Delayed relaxation</span> of deep tendon reflex; menstrual irregularities.</li><li>Myxedema coma is a severe medical emergency.</li></ul>
+<h2>Etiologies <small>2:16</small></h2><ul><li>Primary (↓ FT4, ↑ TSH):<ul><li>Goitrous: Hashimoto's thyroiditis, recovery phase of subacute thyroiditis, iodine deficiency</li><li>Non-goitrous: surgery, radioactive iodine, drugs</li></ul></li><li>Secondary (↓ FT4, ↓ TSH): <span class="k">hypothalamic or pituitary failure</span>.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>เจอdry skin, puffy skin consider ว่าเป็นอะไร <span class="gloss">(Dry, puffy skin: consider what?)</span> <span class="src">AC70</span>
+<div class="opts"><span>A. myxedema</span></div></li>
+<li>ขาดประจำเดือน 6 cycle ถามว่าอะไรคือ pathogenesis <span class="gloss">(Six missed cycles: what is the pathogenesis?)</span> <span class="src">AC73</span>
+<div class="opts"><span>A. GH deficiency</span><span>B. Hypothyroidism</span><span>C. PRL def</span></div></li>
+<li>A 30 year-old woman exhibit hypothyroidism. Laboratory results TSH 40 (0.3-4.0), FT4 0.4 (0.8-1.8). Which of the following conditions are LEAST likely the etiologic cause of her hypothyroidism. <span class="src">AC73</span>
+<div class="opts"><span>A. Post-neck radiation</span><span>B. Post-traumatic brain injury</span><span>C. Congenital hypothyroidism</span><span>D. Post-surgical thyroidectomy</span><span>E. Autoimmune thyroid disorder</span></div></li>
+<li>ผู้ป่วยมี Thyroid gland โต มีอาการเฉื่อยชา กิน อาหารน้อยลง น้ำหนักตัวเพิ่มขึ้น ผิวแห้ง ตรวจร่างกาย พบ hyporeflexia หากส่งตรวจ lab จะพบสารใดต่อไปนี้ มีระดับสูงขึ้น <span class="gloss">(Enlarged thyroid, lethargy, weight gain, dry skin, hyporeflexia: which substance is raised?)</span> <span class="src">AC61–70</span>
+<div class="opts"><span>A. TSH</span><span>B. Thyroxine</span><span>C. Thyroglobulin</span><span>D. Triiodothyronine</span><span>E. Reverse triiodothyronine</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S8E20 “Post Mortem” (hypothyroidism secondary to repeated triclosan and caffeine exposure): the hospital coroner Penza slices his own scalp and accepts only care House chooses, while House is away with Wilson (the show's version).</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> Dry, puffy skin with non-pitting edema is myxedema of hypothyroidism.</p>
+<p><b>2. B</b> Menstrual irregularities occur in hypothyroidism. GH or PRL deficiency are not listed.</p>
+<p><b>3. B</b> TSH 40 with low FT4 is primary. A brain-injury cause is central (TSH low or normal), so least likely.</p>
+<p><b>4. A</b> Primary hypothyroidism: ↓ FT4 removes feedback, so TSH is ↑.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 17 of 19</span><span><b>Slides 2:17–18</b> · p. 20</span></div>
+  <h1>Hashimoto's thyroiditis and the symptom comparison</h1>
+  <div class="slides"><figure class="slide" data-page="47"><img src="08-thyroid-handoutPM-slides/047.jpg" alt=""><figcaption>2:s17</figcaption></figure><figure class="slide" data-page="48"><img src="08-thyroid-handoutPM-slides/048.jpg" alt=""><figcaption>2:s18</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Autoimmune thyroiditis <small>2:17</small></h2><ul><li>Chronic lymphocytic thyroiditis with autoimmune destruction.</li><li>Antibodies: <span class="k">anti-TPO</span> and <span class="k">anti-Tg</span> (antithyroglobulin).</li><li>Early: <span class="k">thyrotoxicosis</span><br>* whereas late: hypothyroidism, the most common cause.</li><li>Associated with several autoimmune diseases.</li></ul>
+<h2>Hypo versus hyper <small>2:18</small></h2><ul><li>Metabolic: cold intolerance, weight gain, ↓ appetite<br>* whereas heat intolerance, weight loss, ↑ appetite.</li><li>Heart: bradycardia, ↓ cardiac output<br>* whereas tachycardia, palpitations, hypertension.</li><li>Skin: <span class="k">cold, dry</span><br>* whereas warm, moist.</li><li>Gut: constipation<br>* whereas hyperdefecation.</li><li>Edema: generalized myxedema, initially pretibial<br>* whereas pretibial myxedema in Graves' disease.</li><li>Both: proximal myopathy, menstrual disorders, ↓ libido and infertility in men, hair loss.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>อะไรเป็นสาเหตุหลักของ primary hypothyroidism ใน adult <span class="gloss">(What is the main cause of primary hypothyroidism in adults?)</span> <span class="src">AC72</span>
+<div class="opts"><span>A. thyroidectomy</span><span>B. ลดประสิทธิภาพ receptor</span><span>C. treated hyperthyroidism with radioactive Iodine</span><span>D. degeneration ของ ต่อม</span><span>E. autoimmune-induced degeneration</span></div></li>
+<li>ข้อใดถูกต้องที่สุดเกี่ยวกับ increased serum thyroid stimulating hormone <span class="gloss">(Which is most correct about increased serum TSH?)</span> <span class="src">AC70</span>
+<div class="opts"><span>A. พบได้ปกติในวัยเด็ก</span><span>B. ทำให้ต่อมไทรอยด์มีขนาดเล็กลง</span><span>C. เป็นสาเหตุให้เกิดGrave's disease</span><span>D. พบในผู้ป่วย Hashimoto's thyroiditis</span><span>E. พบได้ในคนที่กินอาหารที่มี Goitrogen เยอะ</span></div></li>
+<li>A 65-year-old woman comes to her primary care physician complaining of progressive weakness and fatigue. On further questioning she notes recent weight gain and constipation, and states that she often feels cold. Physical examination shows a moderate-sized, non-tender goiter. Histologic examination of the goiter shows a lymphocyte infiltrate. Which of the following best describes this patient’s thyroid stimulating hormone and thyroid hormone levels relative to normal baseline values? [First Aid Q&amp;A USMLE step 1 3rd edition] Choice TSH Total thyroxine Free thyroxine <span class="src">AC69</span>
+<div class="opts"><span>A. ↑ ↑ ↑</span><span>B. ↑ ↓ ↑</span><span>C. ↑ ↓ ↓</span><span>D. ↓ ↓ ↑</span><span>E. ↓ ↓ ↓</span></div></li>
+<li>A 30-year-old female presents with symptoms of cold intolerance. Upon further investigation of her thyroid hormone: low FT3 and high TSH value was discovered. Antibody to thyroid follicular cell is not found. What are the reasons for these symptoms? <span class="src">AC80</span>
+<div class="opts"><span>1. Underlying Grave’s disease</span><span>2. Untreated primary hypothyroidism</span><span>3. Untreated secondary hypothyroidism</span><span>4. Underlying Hashimoto’s thyroiditis</span><span>5. Hypothermia from impaired heat dissipation</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Autoimmune destruction (Hashimoto's) is the most common cause of hypothyroidism.</p>
+<p><b>2. D</b> ↑ TSH occurs in Hashimoto's (↓ FT4). Goitrogen intake also fits. Recall note: Flattened key picks D, MDCU70 key picks E; answer uncertain.</p>
+<p><b>3. C</b> Goiter with lymphocytic infiltrate is Hashimoto's: primary hypothyroidism, ↑ TSH, ↓ total and free T4. No key exists for AC69; answer from the handout.</p>
+<p><b>4. 2</b> ↓ FT3 with ↑ TSH and no antibodies is untreated primary hypothyroidism. Hashimoto and Graves would show antibodies.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 18 of 19</span><span><b>Slides unnumbered, PDF pages 49–50</b> · p. 21</span></div>
+  <h1>Thyroid function test interpretation</h1>
+  <div class="slides"><figure class="slide" data-page="49"><img src="08-thyroid-handoutPM-slides/049.jpg" alt=""><figcaption>PDF p. 49</figcaption></figure><figure class="slide" data-page="50"><img src="08-thyroid-handoutPM-slides/050.jpg" alt=""><figcaption>PDF p. 50</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Reading the pattern <small>PDF 49–50</small></h2><ul><li>Normal (euthyroid): FT3, FT4 and TSH all normal.</li><li>Primary hyperthyroidism: ↑ FT3, ↑ FT4 with <span class="k">TSH suppressed</span>.</li><li>Primary hypothyroidism: ↓ FT3, ↓ FT4 with <span class="k">TSH raised</span>.</li><li>Secondary (central) hyperthyroidism: ↑ FT3, ↑ FT4, TSH ↑ or normal.</li><li>Secondary (central) hypothyroidism: ↓ FT3, ↓ FT4, TSH ↓ or normal.</li></ul>
+<h2>Subclinical states <small>PDF 50</small></h2><ul><li>Subclinical hyperthyroidism: normal FT3 and FT4, <span class="k">↓ TSH</span> only.</li><li>Subclinical hypothyroidism: normal FT3 and FT4, <span class="k">↑ TSH</span> only.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Normal T3,T4 and low TSH เรียกว่าอะไร <span class="gloss">(Normal T3 and T4 with low TSH is called what?)</span> <span class="src">AC76</span>
+<div class="opts"><span>A. Subclinical hyperthyroidism</span><span>B. Subclinical hypothyroidism</span><span>C. Hyperthyroidism</span><span>D. Hypothyroidism</span></div></li>
+<li>A 27-year-old man comes to an endocrinologist for a follow-up for evaluating the treatment results of her thyroid-related conditions. The laboratory results are as follows: TSH 6.3 mIU/L (normal: 0.4 - 4.0 mIU/L) Free T4 1.2 ng/dL (normal: 0.9–1.7 ng/dL) T3 167 ng/dL (normal: 100–200 ng/dL) What is her current thyroid function test interpretation? <span class="src">AC79</span>
+<div class="opts"><span>A. Primary hyperthyroidism</span><span>B. Primary hypothyroidism</span><span>C. Subclinical hyperthyroidism</span><span>D. Subclinical hypothyroidism</span><span>E. Secondary hypothyroidism</span></div></li>
+<li>A 45-year-old man comes to the emergency room due to seizures, profuse diarrhea and extremely high body temperature of 40.2oC. From examination, he seems to be lack of weight, has exophthalmos and has dermopathy on the pretibial area. Further investigations reveal that he has underlying untreated Graves’ disease. After emergency management, propylthiouracil was prescribed as an anti-thyroid treatment. If the doctor doesn’t prescribe enough dosage of the drug, aside from having symptoms of slight hyperthyroidism, what should be found in laboratory investigations? <span class="src">AC79</span>
+<div class="opts"><span>A. Low TSH, High T4</span><span>B. Low TSH, Low T4</span><span>C. Low TSH, Normal T4</span><span>D. High TSH, High T4</span><span>E. High TSH, Low T4</span></div></li>
+<li>A 40-year-old woman presents with lethargy and muscles clamping. She also has constipation. Laboratory results reveal as follows, Thyroid- stimulating hormone (TSH) 50 mIU/mL (0.3-4.1) Free thyroid hormones (FT4) 0.2 ng/dL (0.8-1.8) Which of the followings is the most likely cause of her condition? <span class="src">AC72 · AC73</span>
+<div class="opts"><span>A. Thyroid nodule</span><span>B. Pituitary adenoma</span><span>C. Pituitary hemorrhage</span><span>D. Post pituitary surgery</span><span>E. Post near total thyroidectomy</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> Normal FT3 and FT4 with ↓ TSH is subclinical hyperthyroidism.</p>
+<p><b>2. D</b> Normal FT4 and T3 with TSH 6.3 (above range) is subclinical hypothyroidism.</p>
+<p><b>3. A</b> Under-dosed antithyroid drug leaves Graves' primary hyperthyroid: ↓ TSH, ↑ T4.</p>
+<p><b>4. E</b> ↑ TSH with ↓ FT4 is primary hypothyroidism; surgery is a listed cause. Pituitary causes give low or normal TSH.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 18 of 19 (continued)</span><span><b>Slides unnumbered, PDF pages 49–50</b> · p. 22</span></div>
+  <h1>Thyroid function test interpretation (continued)</h1>
+  <div class="body">
+<div class="concept"></div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A 25-year-old patient presents with low T4 and inappropriately normal TSH. MRI shows mass in the hypothalamus. What is the most likely diagnosis? <span class="src">AC80</span>
+<div class="opts"><span>1. Primary hypothyroidism</span><span>2. Tertiary hypothyroidism</span><span>3. Pituitary resistance to TRH</span><span>4. Secondary hypothyroidism</span><span>5. Antibody against TSH receptor</span></div></li>
+<li>ตรวจร่างกายหญิงคนหนึ่งพบภาวะ hypothyroidism มี T3, T4 และ TSH ต่ำเมื่อฉีด TRH พบ TSH สูงขึ้น ข้อใดคือความผิดปกติของหญิงรายนี้ <span class="gloss">(A woman with hypothyroidism has low T3, T4 and TSH; TSH rises after a TRH injection; where is the defect?)</span> <span class="src">AC61–70 · AC70</span>
+<div class="opts"><span>A. Pituitary</span><span>B. Thyroid gland</span><span>C. Hypothalamus</span><span>D. Pituitary and thyroid</span><span>E. Hypothalamus and thyroid</span></div></li>
+<li>25-year old men มี TSH ต่ำแต่ TSH markly increase when ให้ TRH เพราะอะไร <span class="gloss">(A 25-year-old man has low TSH, but TSH rises markedly after TRH; why?)</span> <span class="src">AC71 · AC72</span>
+<div class="opts"><span>A. Hyperthyroid due to thyroid gland</span><span>B. Hypothyroid due to primary hypothalamus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. 2</b> Hypothalamic failure gives central hypothyroidism. Recall note: the lecture's 'secondary (central)' covers hypothalamic or pituitary failure; 'tertiary' is not in the handout.</p>
+<p><b>2. C</b> Low T3, T4, TSH is central; TSH rising after TRH shows a working pituitary, so hypothalamus fails (TRH test not in handout).</p>
+<p><b>3. B</b> TSH that rises markedly with TRH means the pituitary works; the failure is hypothalamic, central hypothyroidism (TRH test not in handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Topic 19 of 19</span><span><b>Slides 2:21–22</b> · p. 23</span></div>
+  <h1>Goiter patterns and iodine-related disease</h1>
+  <div class="slides"><figure class="slide" data-page="51"><img src="08-thyroid-handoutPM-slides/051.jpg" alt=""><figcaption>2:s21</figcaption></figure><figure class="slide" data-page="52"><img src="08-thyroid-handoutPM-slides/052.jpg" alt=""><figcaption>2:s22</figcaption></figure></div>
+  <div class="body">
+<div class="concept">
+<h2>Goiter patterns <small>2:21</small></h2><ul><li>Three patterns: <span class="k">diffuse goiter</span>, single thyroid nodule, multinodular goiter.</li></ul>
+<h2>Iodine and disease <small>2:22</small></h2><ul><li>Iodine deficiency: endemic <span class="k">colloid goiter</span> from dietary deficiency.</li><li>{Wolff-Chaikoff effect}: iodine load-induced hypothyroidism; autoregulatory and transient.</li><li>{Jod-Basedow phenomenon}: iodine-induced hyperthyroidism from impaired autoregulation (escaping the Wolff-Chaikoff effect).</li></ul>
+<div class="aid"><p>x.) not Wolff-Chaikoff, which is iodine load causing hypothyroidism; Jod-Basedow is iodine causing hyperthyroidism.</p></div>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following is the most common cause of non toxic goiter in Thai people? <span class="src">AC73</span>
+<div class="opts"><span>A. Pregnancy</span><span>B. Thyroid cancer</span><span>C. Graves' disease</span><span>D. Iodine deficiency</span><span>E. Hashimoto's thyroiditis</span></div></li>
+<li>Which of the following conditions that is mimicking the endemic goiter? <span class="src">AC74</span>
+<div class="opts"><span>A. Iodine excess</span><span>B. 5’diodinase deficiency</span><span>C. Thyroid peroxidase deficiency</span><span>D. Autoantibody to TSH receptor</span><span>E. Autoantibody to thyroid peroxidase</span></div></li>
+<li>Which of the followings is related to an increased serum TSH? <span class="src">AC72</span>
+<div class="opts"><span>A. Pregnancy</span><span>B. Grave's disease</span><span>C. Regular goitrogen intake</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> Dietary iodine deficiency causes endemic non-toxic goiter. Graves' and Hashimoto's are autoimmune.</p>
+<p><b>2. C</b> ⟨TPO⟩ deficiency blocks synthesis → ↓ T4, T3 → ↑ TSH → goiter, like iodine deficiency. Anti-TPO antibody (E) is Hashimoto's.</p>
+<p><b>3. C</b> Regular goitrogen intake lowers hormone output, so TSH rises. Graves' suppresses TSH.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Summary (biochemistry)</span><span><b>Slides 1:3–29</b> · p. 24</span></div>
+  <h1>Summary: biochemistry of thyroid hormone</h1>
+  <div class="body">
+<div class="concept">
+<h2>Synthesis and release <small>1:15–21</small></h2><ul><li>Iodide enters through <span class="k">NIS</span> and pendrin; ⟨TPO⟩ oxidizes iodide, iodinates tyrosine on thyroglobulin and couples DIT + DIT → T4, MIT + DIT → T3.</li><li>TSH stimulates <span class="k">pinocytosis</span>; lysosomal proteases free T3 and T4.</li><li>Thionamides inhibit ⟨TPO⟩; high-dose iodine blocks release.</li></ul>
+<h2>Blood and tissue <small>1:22–29</small></h2><ul><li>T4 (80 mcg/day) is secreted more than T3 (4 mcg/day); over 99% is protein-bound, 75% on <span class="k">TBG</span>.</li><li>⟨D1⟩ and ⟨D2⟩ make active T3; ⟨D3⟩ makes inactive reverse T3.</li><li>THR are nuclear receptors with T3 affinity <span class="k">10–15×</span> that of T4.</li></ul>
+<h2>Iodine <small>1:9–13</small></h2><ul><li>Both iodine deficiency and excess inhibit function; deficiency → ↑ TSH → <span class="k">goiter</span>.</li><li>I-131 destroys thyroid tissue within weeks.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which enzyme performs iodide oxidation, tyrosine iodination and coupling? <span class="src">Check</span></li>
+<li>Think: Why does low iodine produce goiter while TSH is normal or raised? <span class="src">Check</span></li>
+<li>Quiz: Which deiodinase makes reverse T3? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> ⟨Thyroid peroxidase (TPO)⟩.</p>
+<p><b>2.</b> Low iodine ↓ T4 and T3, so feedback is lost and ↑ TSH drives gland growth.</p>
+<p><b>3.</b> ⟨D3⟩, the inactivating enzyme.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Thyroid hormone · Summary (physiology)</span><span><b>Slides 2:3–22</b> · p. 25</span></div>
+  <h1>Summary: physiology of thyroid hormone</h1>
+  <div class="body">
+<div class="concept">
+<h2>Control and actions <small>2:3–10</small></h2><ul><li><span class="k">TRH</span> → TSH → thyroid; T3 and T4 feed back negatively on the pituitary and hypothalamus.</li><li>↑ BMR, ↑ Na/K pump, β1 upregulation → ↑ heart rate and output.</li><li>Deficiency in the perinatal period causes <span class="k">irreversible</span> mental retardation.</li></ul>
+<h2>Disease patterns <small>2:12–22</small></h2><ul><li>Primary hyperthyroidism: ↑ FT3, ↑ FT4, ↓ TSH; primary hypothyroidism: ↓ FT3, ↓ FT4, ↑ TSH.</li><li>Graves' disease: TRAb; Hashimoto's thyroiditis: <span class="k">anti-TPO</span>, anti-Tg.</li><li>Wolff-Chaikoff effect → hypothyroidism; Jod-Basedow → hyperthyroidism.</li></ul>
+</div>
+<div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: What are FT4 and TSH in primary hypothyroidism? <span class="src">Check</span></li>
+<li>Think: Why does a patient with a TSH-secreting pituitary tumor have ↑ FT4 and ↑ TSH together? <span class="src">Check</span></li>
+<li>Think: Why is neonatal screening mandatory? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> FT4 ↓ and TSH ↑.</p>
+<p><b>2.</b> The tumor makes TSH independent of feedback, driving the thyroid to ↑ hormone (secondary hyperthyroidism).</p>
+<p><b>3.</b> Deficiency causes irreversible mental retardation; early treatment prevents it.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

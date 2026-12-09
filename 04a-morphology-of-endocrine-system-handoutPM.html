@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morphology of Endocrine System · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Morphology of Endocrine System</h1>
+  <p class="meta">Assoc.Prof. Depicha Jindatip Ph.D., Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 100369_Morphology of Endocrine System -MDCU.pdf (76 pages, PDF page numbering used)</p>
+  <p class="meta">23 topics · 86 past-paper items from AC61–AC81 · 2 summary pages · 4 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/04a-morphology-of-endocrine-system-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m3 0h1m1 0h1m1 0h2m4 0h1m3 0h1m2 0h2m3 0h7m-41 1h1m5 0h1m1 0h4m2 0h2m2 0h2m1 0h2m1 0h2m4 0h2m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m5 0h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h5m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-31 1h2m2 0h1m3 0h2m3 0h6m2 0h1m-32 1h1m2 0h6m3 0h4m1 0h1m4 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-40 1h2m1 0h2m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h2m2 0h2m3 0h2m-36 1h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h2m3 0h4m7 0h1m-38 1h2m2 0h1m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h2m1 0h1m2 0h1m1 0h2m-41 1h3m1 0h1m1 0h2m1 0h1m3 0h2m1 0h1m2 0h2m1 0h1m4 0h2m1 0h1m3 0h2m-36 1h2m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h2m2 0h4m2 0h1m-41 1h1m1 0h1m1 0h1m1 0h7m2 0h2m4 0h1m4 0h4m1 0h1m1 0h4m3 0h1m-40 1h1m3 0h1m2 0h2m3 0h1m1 0h1m2 0h2m4 0h1m5 0h1m2 0h1m1 0h4m1 0h1m-38 1h4m3 0h3m1 0h1m1 0h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m5 0h1m-37 1h2m2 0h2m2 0h2m5 0h3m1 0h1m2 0h1m1 0h1m2 0h4m2 0h1m1 0h1m-38 1h1m1 0h1m1 0h2m2 0h3m2 0h2m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h4m1 0h1m-40 1h4m3 0h1m1 0h1m2 0h2m1 0h5m1 0h1m1 0h5m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-41 1h3m2 0h4m1 0h1m4 0h2m4 0h3m1 0h1m2 0h3m3 0h1m2 0h2m-39 1h2m2 0h2m2 0h1m9 0h4m1 0h1m1 0h3m2 0h3m2 0h2m-37 1h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h4m1 0h4m4 0h1m2 0h1m-38 1h3m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2m4 0h2m1 0h3m3 0h1m1 0h1m-35 1h2m4 0h3m1 0h1m3 0h1m3 0h2m2 0h1m4 0h1m1 0h2m1 0h1m-37 1h1m2 0h2m2 0h1m1 0h2m2 0h5m4 0h1m2 0h5m1 0h5m1 0h1m1 0h1m-40 1h1m1 0h1m2 0h1m2 0h1m1 0h4m1 0h2m1 0h4m3 0h3m2 0h2m3 0h2m1 0h2m-40 1h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h1m3 0h1m1 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h4m-41 1h3m1 0h3m1 0h1m3 0h3m4 0h1m3 0h3m1 0h2m2 0h1m3 0h1m1 0h1m2 0h1m-41 1h3m1 0h1m2 0h1m1 0h3m3 0h1m1 0h1m3 0h1m1 0h1m2 0h2m2 0h4m2 0h4m-40 1h3m2 0h2m6 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m6 0h1m-41 1h5m2 0h1m1 0h2m1 0h1m6 0h2m1 0h2m1 0h1m5 0h1m2 0h2m1 0h2m1 0h1m-41 1h2m4 0h5m1 0h3m1 0h2m1 0h2m2 0h2m1 0h1m1 0h2m1 0h10m-33 1h1m1 0h1m4 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m3 0h2m-38 1h7m1 0h4m3 0h1m1 0h2m3 0h3m1 0h3m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m1 0h2m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m4 0h2m1 0h1m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h5m1 0h1m1 0h4m2 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m6 0h1m1 0h6m1 0h1m2 0h1m1 0h3m-40 1h1m1 0h3m1 0h1m2 0h1m2 0h2m4 0h2m5 0h1m1 0h3m1 0h3m1 0h2m3 0h1m-41 1h1m5 0h1m4 0h1m1 0h2m1 0h3m9 0h1m4 0h2m1 0h3m1 0h1m-41 1h7m1 0h1m1 0h2m1 0h2m5 0h1m1 0h2m1 0h1m2 0h1m2 0h3m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+        <tr><td>1</td><td>Discrete glands, mixed organs and diffuse endocrine cells</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Hypothalamic nuclei and their hormonal link to the pituitary</td><td>5–7</td><td>3</td></tr>
+    <tr><td>3</td><td>Pituitary gland: size, position and relations</td><td>8–10</td><td>4</td></tr>
+    <tr><td>4</td><td>Embryonic origin and subdivisions of the pituitary</td><td>11–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Adenohypophysis parts and pars distalis cells</td><td>13–15</td><td>6</td></tr>
+    <tr><td>6</td><td>Recognising pituitary hormone cells and prolactinoma surgery</td><td>16–19</td><td>7</td></tr>
+    <tr><td>7</td><td>Neurohypophysis: hormone origin and histology</td><td>20–22</td><td>8</td></tr>
+    <tr><td>8</td><td>Herring bodies in the pars nervosa</td><td>23–24</td><td>9</td></tr>
+    <tr><td>9</td><td>Hypothalamic-hypophyseal vessels and fenestrated capillaries</td><td>25–28</td><td>10</td></tr>
+    <tr><td>10</td><td>Pituitary review sections</td><td>29–32</td><td>11</td></tr>
+    <tr><td>11</td><td>Pineal gland: position, nerve supply and histology</td><td>34–35</td><td>12</td></tr>
+    <tr><td>12</td><td>Pineal histology, brain sand and melatonin</td><td>36–38</td><td>13</td></tr>
+    <tr><td>13</td><td>Thyroid gland: gross anatomy and blood supply</td><td>40–41</td><td>15</td></tr>
+    <tr><td>14</td><td>Thyroid histology: follicles and follicular cells</td><td>42–44</td><td>16</td></tr>
+    <tr><td>15</td><td>Parafollicular C cells</td><td>45–46</td><td>17</td></tr>
+    <tr><td>16</td><td>Parathyroid gland: anatomy, histology and cells</td><td>48–51</td><td>18</td></tr>
+    <tr><td>17</td><td>Calcium control by PTH and the opposing thyroid hormone</td><td>52–54</td><td>19</td></tr>
+    <tr><td>18</td><td>Adrenal gland: parts, development and cortical zones</td><td>56–58</td><td>20</td></tr>
+    <tr><td>19</td><td>Adrenal cortex histology and zone labelling</td><td>59–60</td><td>21</td></tr>
+    <tr><td>20</td><td>Zona glomerulosa, fasciculata and reticularis</td><td>61–63</td><td>22</td></tr>
+    <tr><td>21</td><td>Cortical cell ultrastructure and the adrenal medulla</td><td>64–67</td><td>24</td></tr>
+    <tr><td>22</td><td>Adrenal blood supply and cortical disorders</td><td>68–70</td><td>25</td></tr>
+    <tr><td>23</td><td>Pancreas, thymus, gonads and other hormone sources</td><td>72–75</td><td>26</td></tr>
+    <tr><td></td><td>Summary 1 of 2: classes, pituitary and pineal</td><td>3–38</td><td>27</td></tr>
+    <tr><td></td><td>Summary 2 of 2: thyroid, parathyroid, adrenal and other organs</td><td>40–75</td><td>28</td></tr>
+    <tr><td></td><td>Spot review</td><td>14–75</td><td>29–32</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 1 of 23</span><span><b>Pages 3–4</b> · p. 2</span></div>
+<h1>Discrete glands, mixed organs and diffuse endocrine cells</h1>
+<div class="slides"><figure class="slide" data-page="3"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure><figure class="slide" data-page="4"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Discrete endocrine glands <small>p3</small></h2><ul><li>Six discrete glands: <span class="k">pituitary</span> (hypophysis), <span class="k">pineal</span> (epiphysis), thyroid, parathyroid, thymus and adrenal.</li></ul><h2>Endocrine tissue within an exocrine organ <small>p3</small></h2><ul><li>Pancreas: <span class="k">islets of Langerhans</span>.</li><li>Testis: <span class="k">Leydig cells</span>.</li><li>Ovary: growing follicles and <span class="k">corpus luteum</span>.</li></ul><h2>Endocrine cells diffuse in other organs <small>p4</small></h2><ul><li>Sites: GI tract, respiratory tract with carotid bodies, and hypothalamus.</li><li>Adipose tissue: <span class="k">leptin</span> and estrogens.</li><li>Heart: <span class="k">atrial natriuretic peptide</span>.</li><li>Kidney: renin, erythropoietin, calcitriol and thrombopoietin.</li><li>Duodenum: secretin and cholecystokinin.</li><li>Skin: calcidiol.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which picture is not considered as an endocrine gland <span class="src">AC76</span>
+<div class="opts"><span>A. ภาพ parathyroid gland</span><span>B. ภาพ Pars distalis ของ pituitary gland (เห็นเป็นสีๆ แบบ chromophils, chromophobes)</span><span>C. ภาพ exocrine gland (มี duct ชัดเจน) ของ pancreas หรือ small intestine หรือ sweat gland ไม่เเน่ใจ</span><span>D. ภาพ pineal gland (มี Brainsand ชัดเจน)</span><span>E. ภาพ islet of Langerhans</span></div></li>
+<li>Which of the followings is considered as a classic endocrine gland? <span class="src">AC70</span>
+<div class="opts"><span>A. Liver</span><span>B. Heart</span><span>C. Kidney</span><span>D. Pancreas</span><span>E. Adipose tissue</span></div></li>
+<li>อะไรเป็น classical endocrine gland <span class="gloss">(Which is a classical endocrine gland?)</span> <span class="src">AC73</span>
+<div class="opts"><span>A. หัวใจ</span><span>B. ไต</span><span>C. ตับ</span><span>D. Adipose tissue</span><span>E. รังไข่</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> A pancreas or gut exocrine gland with a clear duct is not an endocrine gland; pars distalis, parathyroid, pineal and islets are endocrine tissue. Recall note: the recaller was unsure which exocrine gland was pictured.</p>
+<p><b>2. D</b> Pancreatic islets are listed as endocrine tissue within an exocrine gland; liver, heart, kidney and adipose tissue hold only diffuse endocrine cells (p3, p4).</p>
+<p><b>3. E</b> Ovary (growing follicles, corpus luteum) is endocrine tissue; heart, kidney, liver and adipose tissue hold only diffuse endocrine cells (p3, p4).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 2 of 23</span><span><b>Pages 5–7</b> · p. 3</span></div>
+<h1>Hypothalamic nuclei and their hormonal link to the pituitary</h1>
+<div class="slides"><figure class="slide" data-page="5"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure><figure class="slide" data-page="6"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure><figure class="slide" data-page="7"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Boundaries of the hypothalamus <small>p5-6</small></h2><ul><li>Medial boundary: the <span class="k">third ventricle</span>.</li><li>Lateral boundary: <span class="k">indistinct</span>.</li><li>Labelled floor structures: tuber cinereum, median eminence and infundibular stalk.</li><li>A nucleus (in the CNS) is a cluster of neurons that usually have similar functions.</li></ul><h2>Releasing and inhibiting factors <small>p7</small></h2><ul><li>Neurons of the dorsal medial, ventral medial and infundibular nuclei send releasing or inhibitory factors to the primary capillary plexus.</li><li>Releasing factors: <span class="k">CRH, TRH, GnRH, GHRH</span>.</li><li>Inhibiting factors: <span class="k">somatostatin</span> and <span class="k">dopamine</span>.</li><li>Anterior pituitary cells then release GH, PRL, LH, FSH, TSH and ACTH.</li></ul><h2>Posterior pituitary hormones <small>p7</small></h2><ul><li>Neurons of the supraoptic and paraventricular nuclei make <span class="k">ADH/oxytocin</span>, released in the pars nervosa.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>What forms the medial boundary of the hypothalamus? <span class="src">Check</span></li>
+<li>Name the two inhibiting factors the hypothalamus sends to the anterior pituitary. <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Third ventricle (p6).</p>
+<p><b>2.</b> Somatostatin and dopamine (p7).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 3 of 23</span><span><b>Pages 8–10</b> · p. 4</span></div>
+<h1>Pituitary gland: size, position and relations</h1>
+<div class="slides"><figure class="slide" data-page="8"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure><figure class="slide" data-page="9"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure><figure class="slide" data-page="10"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Gross anatomy <small>p8-9</small></h2><ul><li>Also called the hypophysis, master gland and neuroendocrine gland.</li><li>About 1 cm in diameter and 0.5-1 g in weight.</li><li>Lies in the <span class="k">sella turcica</span>, a bony cavity at the base of the brain.</li><li>Joined to the hypothalamus by the pituitary stalk (<span class="k">infundibulum</span>).</li></ul><h2>Relations <small>p10</small></h2><ul><li>The gland sits in its fossa above the <span class="k">sphenoidal air sinus</span>.</li><li>Labelled neighbours: <span class="k">optic chiasma</span>, mamillary body and pituitary stalk.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which bony cavity houses the pituitary gland? <span class="src">Check</span></li>
+<li>Which air sinus lies beneath the pituitary gland? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Sella turcica (p9).</p>
+<p><b>2.</b> The sphenoidal air sinus (p10).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 4 of 23</span><span><b>Pages 11–12</b> · p. 5</span></div>
+<h1>Embryonic origin and subdivisions of the pituitary</h1>
+<div class="slides"><figure class="slide" data-page="11"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure><figure class="slide" data-page="12"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Embryonic origin <small>p11</small></h2><ul><li>Adenohypophysis: ectoderm of the primitive oral cavity (<span class="k">Rathke's pouch</span>).</li><li>Neurohypophysis: neuroectoderm of the <span class="k">primitive brain</span>.</li></ul><h2>Subdivisions and clinical names <small>p12</small></h2><ul><li>Adenohypophysis: pars distalis, pars tuberalis and pars intermedia.</li><li>Neurohypophysis: pars nervosa and infundibulum.</li><li><span class="k">Anterior lobe</span>: pars distalis with pars tuberalis.</li><li><span class="k">Intermediate lobe</span>: pars intermedia.</li><li><span class="k">Posterior lobe</span>: pars nervosa with infundibulum.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which pituitary subdivision is the clinical intermediate lobe? <span class="src">Check</span></li>
+<li>From which tissue does the neurohypophysis develop? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Pars intermedia (p12).</p>
+<p><b>2.</b> Neuroectoderm of the primitive brain (p11).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 5 of 23</span><span><b>Pages 13–15</b> · p. 6</span></div>
+<h1>Adenohypophysis parts and pars distalis cells</h1>
+<div class="slides"><figure class="slide" data-page="13"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure><figure class="slide" data-page="14"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure><figure class="slide" data-page="15"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Parts of the adenohypophysis <small>p13</small></h2><ul><li>Pars distalis: chromophils (acidophils and basophils) and chromophobes.</li><li>Pars intermedia: <span class="k">poorly developed</span>; function not known; secretes endorphin and MSH??.</li><li>Pars tuberalis: surrounds the infundibulum; secretes <span class="k">gonadotropin (LH, FSH)</span>.</li></ul><h2>Acidophils (red/pink) <small>p14</small></h2><ul><li>Pars distalis: very cellular, in clumps and cords between <span class="k">fenestrated capillaries</span>.</li><li>Chromophils make up 50% and chromophobes 50%.</li><li>Somatotrophs secrete <span class="k">GH</span>.</li><li>Lactotrophs secrete <span class="k">prolactin</span>.</li></ul><h2>Basophils (blue/black) <small>p14</small></h2><ul><li>Thyrotrophs secrete <span class="k">TSH</span>.</li><li>Corticotrophs secrete <span class="k">ACTH</span>.</li><li>Gonadotrophs secrete <span class="k">FSH, LH</span>.</li></ul><h2>Chromophobes and the whole gland <small>p14-15</small></h2><ul><li>Chromophobes show <span class="k">few granules</span> and unstained cytoplasm.</li><li>A low-power section is lettered T, D, N and I, with cysts between the anterior and posterior lobes.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which is true about gonadotroph? <span class="src">AC75</span>
+<div class="opts"><span>A. Found in pars distalis only</span><span>B. Found in pars nervosa only</span><span>C. Secreting either LH or FSH</span><span>D. Associated with Herring body</span><span>E. Strongly stained by hematoxylin dye by H&amp;E staining</span></div></li>
+<li>Which hormone is produced by acidophil cells of the anterior pituitary gland? <span class="src">AC73 · AC80 · AC81</span>
+<div class="opts"><span>A. Oxytocin</span><span>B. Prolactin</span><span>C. Vasopressin</span><span>D. Somatostatin</span><span>E. Thyrotropin releasing hormone(TRH)</span></div></li>
+<li>From a cross-section of the anterior pituitary gland, basophilic cells can be found within each clump of cells. Which hormone is released from these cells? <span class="src">AC79</span>
+<div class="opts"><span>A. TSH</span><span>B. GH</span><span>C. PRL</span><span>D. Oxytocin</span><span>E. ADH</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. E</b> Gonadotrophs are basophils, so hematoxylin stains them strongly; A fails because pars tuberalis also secretes gonadotropin. Recall note: one key highlights E only, another lists C and E; C reads 'either LH or FSH' while the lecture lists both under gonadotrophs.</p>
+<p><b>2. B</b> Lactotrophs are acidophils and make prolactin; ACTH, TSH, LH and FSH, offered in other years, are basophil products.</p>
+<p><b>3. A</b> Basophils include thyrotrophs, which release TSH; GH and prolactin come from acidophils, oxytocin and ADH from the hypothalamus.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 6 of 23</span><span><b>Pages 16–19</b> · p. 7</span></div>
+<h1>Recognising pituitary hormone cells and prolactinoma surgery</h1>
+<div class="slides"><figure class="slide" data-page="16"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure><figure class="slide" data-page="17"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure><figure class="slide" data-page="18"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure><figure class="slide" data-page="19"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Telling the cells apart <small>p16-18</small></h2><ul><li>Acidophils, basophils and chromophobes are the three classes to name on an H&E field lettered A, B and C.</li><li>TEM of pars distalis cells shows many dense secretory granules.</li><li><span class="k">Immunoperoxidase stain</span> names the cells: prolactin for lactotrophs, ACTH for corticotrophs and HGH for somatotrophs.</li></ul><h2>Surgical approach <small>p19</small></h2><ul><li>Prolactinoma is a pituitary <span class="k">adenoma</span>.</li><li>Endoscopic removal through the nose passes the <span class="k">sphenoid sinus</span> (sphenoidectomy).</li><li>Gross specimen, sagittal MRI and an electron micrograph illustrate the tumour.</li></ul><div class="aid"><p>[USMLE] Prolactinoma is the commonest functioning pituitary tumour, with galactorrhea and amenorrhea in women; a dopamine agonist is first-line, and surgery is reserved for resistant tumours.</p></div></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which paranasal sinus is involved in the surgery of macroprolactinoma ? <span class="src">AC72 · AC80</span>
+<div class="opts"><span>A. Frontal</span><span>B. Maxillary</span><span>C. Sphenoid</span><span>D. Ant. Ethmoidal</span><span>E. Post ethmoidal</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> The pituitary lies above the sphenoidal air sinus and is reached through it (sphenoidectomy, p19). Recall note: the AC80 version lists the sphenoid sinus as option 1.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 7 of 23</span><span><b>Pages 20–22</b> · p. 8</span></div>
+<h1>Neurohypophysis: hormone origin and histology</h1>
+<div class="slides"><figure class="slide" data-page="20"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure><figure class="slide" data-page="21"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure><figure class="slide" data-page="22"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Origin of its hormones <small>p20</small></h2><ul><li>Extension of the hypothalamus: pars nervosa and infundibulum.</li><li>Axons from <span class="k">supraoptic</span> nuclei carry ADH (arginine vasopressin, AVP).</li><li>Axons from paraventricular nuclei carry <span class="k">oxytocin</span>.</li></ul><h2>Histology <small>p21-22</small></h2><ul><li>Axons are <span class="k">unmyelinated</span>.</li><li>Pituicytes act as the glial cells.</li><li>Fenestrated capillaries come from the <span class="k">inferior hypophyseal artery</span>.</li><li>Nerve fibres lie in relation to capillaries and pituicytes.</li><li>H&E fields label pituicytes, axons, Herring bodies and capillaries.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which nuclei send axons carrying oxytocin to the neurohypophysis? <span class="src">Check</span></li>
+<li>Which cell acts as the glial cell of the pars nervosa? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Paraventricular nuclei; supraoptic nuclei send ADH (p20).</p>
+<p><b>2.</b> Pituicytes (p21).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 8 of 23</span><span><b>Pages 23–24</b> · p. 9</span></div>
+<h1>Herring bodies in the pars nervosa</h1>
+<div class="slides"><figure class="slide" data-page="23"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure><figure class="slide" data-page="24"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Herring bodies <small>p23-24</small></h2><ul><li><span class="k">Neurosecretory granules</span> accumulate in them close to the axon terminal.</li><li>ADH shows up in them on immunohistochemical staining.</li><li>Under light microscopy they are rounded pink bodies among the axons.</li><li>Under TEM, granules fill axon profiles beside the endothelium.</li></ul><div class="aid"><p>x.) not corpora arenacea, the calcified brain sand of the pineal gland.</p></div></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which part of the pituitary gland contains Herring body? <span class="src">AC76 · AC77</span>
+<div class="opts"><span>A. Pars distalis</span><span>B. Pars tuberalis</span><span>C. Pars intermedia</span><span>D. Pars nervosa</span><span>E. Infundibulum</span></div></li>
+<li>What is the name of the granular structure in the posterior pituitary observed in Electron microscope? <span class="src">AC71</span>
+<div class="opts"><span>A. nissl body</span><span>B. herring body</span><span>C. corpora arenacea</span><span>D. negri body</span><span>E. Amyloid Beta</span></div></li>
+<li>Which of the following is unique to pars nervosa? <span class="src">AC74 · AC79</span>
+<div class="opts"><span>A. Colloid</span><span>B. herring body</span><span>C. corpora arenacea</span><span>D. corpora amylacea</span><span>E. Hassall's corpuscle</span></div></li>
+<li>Which of the following is the characteristic of Herring bodies? <span class="src">AC70</span>
+<div class="opts"><span>A. They assemble astrocytes</span><span>B. They serve as radiologic markers</span><span>C. They contain neurosecretory granules</span><span>D. They are only found in diseased pituitary gland</span><span>E. They are calcified along with the increase in age</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. D</b> Herring bodies sit in the pars nervosa. AC77 reordered the options but the answer stayed pars nervosa.</p>
+<p><b>2. B</b> Neurosecretory granules gather in Herring bodies near axon terminals of the posterior pituitary (p24); corpora arenacea belong to the pineal.</p>
+<p><b>3. B</b> Herring bodies are unique to the pars nervosa; colloid is thyroid and corpora arenacea are pineal. AC79 also offered Hassall corpuscle and Rathke's cyst.</p>
+<p><b>4. C</b> Herring bodies contain neurosecretory granules; calcification and radiologic marking belong to corpora arenacea, and astrocytes are not their parts.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 9 of 23</span><span><b>Pages 25–28</b> · p. 10</span></div>
+<h1>Hypothalamic-hypophyseal vessels and fenestrated capillaries</h1>
+<div class="slides"><figure class="slide" data-page="25"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure><figure class="slide" data-page="26"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure><figure class="slide" data-page="27"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure><figure class="slide" data-page="28"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Portal supply of the anterior pituitary <small>p25</small></h2><ul><li>The superior hypophyseal artery supplies the <span class="k">primary capillary plexus</span> in the upper infundibulum.</li><li><span class="k">Portal veins</span> carry the hormones to the secondary capillary plexus in the pars distalis.</li><li>The secondary plexus serves basophils and acidophils; hypophysial veins drain to the dural sinuses.</li></ul><h2>Supply of the posterior pituitary <small>p25</small></h2><ul><li>The <span class="k">inferior hypophyseal artery</span> feeds the capillary plexus of the pars nervosa.</li><li>The trabecular artery connects the superior and inferior hypophyseal arteries.</li></ul><h2>Fenestrated capillaries <small>p26-28</small></h2><ul><li>Anterior pituitary capillaries have <span class="k">fenestrae with diaphragms</span>, with endothelial cells, pericytes and hormone-producing cells beside them.</li><li>Posterior pituitary capillaries are also fenestrated.</li><li>TEM contrasts anterior cells packed with dense granules with the posterior tissue around a capillary.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which part of the pituitary gland contains primary capillary plexus? <span class="src">AC80</span>
+<div class="opts"><span>1. Infundibulum</span><span>2. Pars tuberalis</span><span>3. Pars nervosa</span><span>4. Pars distalis</span><span>5. Pars intermedia</span></div></li>
+<li>Which vessels carry blood from the primary to the secondary capillary plexus? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. 1</b> The primary capillary plexus lies in the upper infundibulum; the secondary plexus is in the pars distalis (p25). Recall note: the long key's explanation text names option 4, but its answer column and the short key give option 1.</p>
+<p><b>2.</b> Portal veins (p25).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 10 of 23</span><span><b>Pages 29–32</b> · p. 11</span></div>
+<h1>Pituitary review sections</h1>
+<div class="slides"><figure class="slide" data-page="29"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure><figure class="slide" data-page="30"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure><figure class="slide" data-page="31"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure><figure class="slide" data-page="32"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Review fields <small>p29-32</small></h2><ul><li>Unlabelled H&E sections of the pituitary: low power, then <span class="k">clumps of cells</span> outlined in red, then high power with yellow, blue and green arrows, then a pale fibrous field with black and blue arrows.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac70-s77.jpg" alt="Spot"><b>Spot</b></span>A: identify this organ (be specific) <span class="src">AC70 · Spot 77</span></li>
+<li class="spotq">B: cell at the point produce which substance <span class="src">AC70 · Spot 77</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac71-s03.jpg" alt="Spot"><b>Spot</b></span>A. Identify this endocrine gland. <span class="src">AC71 · Spot 3</span></li>
+<li class="spotq">B. Which part can produce hormone? (A, B and/or C) <span class="src">AC71 · Spot 3</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Anterior pituitary (pars distalis): pink and blue cells in clumps and cords (p14).</p>
+<p><b>2.</b> PRL and GH, made by acidophils (p14). Recall note: the photo shows no visible pointer.</p>
+<p><b>3.</b> Pituitary gland.</p>
+<p><b>4. C ± B</b> C is cellular pars distalis; B, with cysts, is pars intermedia, which also secretes endorphin and MSH?? (p13); A is fibrous pars nervosa. Recall note: the key reads 'C ± B'.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 11 of 23</span><span><b>Pages 34–35</b> · p. 12</span></div>
+<h1>Pineal gland: position, nerve supply and histology</h1>
+<div class="slides"><figure class="slide" data-page="34"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure><figure class="slide" data-page="35"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Anatomy <small>p34</small></h2><ul><li>Cone-shaped and 5-8 mm long.</li><li>Joined by a stalk to the <span class="k">roof of the third ventricle</span>.</li><li>No direct nerve connection with the brain.</li><li>Regulated by postganglionic sympathetic nerves from the <span class="k">superior cervical ganglion</span>.</li></ul><h2>Cells and stroma <small>p35</small></h2><ul><li>Capsule: <span class="k">pia mater</span>.</li><li><span class="k">Pinealocytes</span> are neuroepithelial secretory cells with a round nucleus, prominent nucleoli and slightly stained cytoplasm.</li><li>Their two or more processes with bulb endings are not shown by H&E; they lie in cords or clusters.</li><li>Glial-like interstitial cells mingle with them.</li><li>Stroma: connective tissue, fenestrated capillaries and nerves, with corpora arenacea (brain sand).</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>ข้อใดถูกเกี่ยวกับ pineal gland <span class="gloss">(Which statement about the pineal gland is correct?)</span> <span class="src">AC74</span>
+<div class="opts"><span>A. เรียกอีกอย่างว่า hypophysis</span><span>B. หลั่ง melanin</span><span>C. เซลล์ที่หลั่ง hormone คือ pinealocyte</span><span>D. ถูกควบคุมโดย CNS</span><span>E. เมื่อแก่ไปจะมี adipocyte มากขึ้น</span></div></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac70-s76.jpg" alt="Spot"><b>Spot</b></span>A: Identify structure A <span class="src">AC70 · Spot 76</span></li>
+<li class="spotq">B: Which cell is most abundant in this gland? <span class="src">AC70 · Spot 76</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> Pinealocytes are the pineal's neuroepithelial secretory cells; the gland has no direct nerve link to the brain and is regulated by sympathetic nerves.</p>
+<p><b>2.</b> Brain sand (corpora arenacea): the dark calcified bodies at A (p35).</p>
+<p><b>3.</b> Pinealocytes, the parenchymal cells, with glial-like interstitial cells among them (p35).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 12 of 23</span><span><b>Pages 36–38</b> · p. 13</span></div>
+<h1>Pineal histology, brain sand and melatonin</h1>
+<div class="slides"><figure class="slide" data-page="36"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure><figure class="slide" data-page="37"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure><figure class="slide" data-page="38"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Histology <small>p36</small></h2><ul><li>Labelled cells: pinealocytes, the secretory cells, and astrocytes.</li><li>Brain sands are dense, dark-staining bodies.</li></ul><h2>Brain sand (corpora arenacea) <small>p37</small></h2><ul><li>The adult pineal contains lamellated, calcified, basophilic <span class="k">glycoprotein</span>.</li><li>It is a <span class="k">radiologic marker</span> of the midline of the brain.</li></ul><h2>Melatonin <small>p38</small></h2><ul><li>Peak secretion at 1-5 years; 75% lower by puberty.</li><li>Serotonin by day, converted to melatonin at <span class="k">night</span>.</li><li>May regulate puberty timing and <span class="k">circadian rhythms</span> (biological clock).</li><li>Plasma melatonin rises in sleep, then falls before waking.</li><li>Clinical use: <span class="k">insomnia, jet lag</span>.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>ต่อมอะไรจะมี calcified glycoprotein มากขึ้นเมื่ออายุมากขึ้น (Age-Calcified glycoproteins) <span class="gloss">(Which gland accumulates more calcified glycoprotein with age?)</span> <span class="src">AC76</span>
+<div class="opts"><span>A. Pineal gland</span><span>B. Parathyroid gland</span><span>C. Anterior pituitary gland</span><span>D. Posterior pituitary gland</span><span>E. Hypothalamus</span></div></li>
+<li>(Some choices by ChatGPT) Which statement is true regarding the pineal gland? <span class="src">AC79</span>
+<div class="opts"><span>A. Decalcification when aging</span><span>B. Store melanin</span><span>C. Involved in calcium regulation</span><span>D. Produces hormone that decreases during sleeping</span><span>E. Mid-sagittal axis mark of the brain</span></div></li>
+<li>What is the characteristic of brain sand <span class="src">AC72 · AC81</span>
+<div class="opts"><span>A. It is typically intense acidophilic</span><span>B. Found in diseased pineal gland</span><span>C. Melatonin storage</span><span>D. Decalcified with increasing age</span><span>E. Marker for radiologist</span></div></li>
+<li>Concerning melatonin, which of the following is incorrect? <span class="src">AC70 · AC74</span>
+<div class="opts"><span>A. Low at day, high at night</span><span>B. It is a polypeptide hormone</span><span>C. It has a sleep-promoting effect</span><span>D. It is secreted from pineal gland</span><span>E. It serves as a supplement at various dosages</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. A</b> The adult pineal contains lamellated, calcified, basophilic glycoprotein (brain sand, p37); the rise with age is not stated.</p>
+<p><b>2. E</b> Calcified brain sand marks the midline on imaging (p37). Melatonin rises during sleep (p38), so D is wrong.</p>
+<p><b>3. E</b> Brain sand is calcified, basophilic and a radiologic midline marker (p37). The AC81 wording ('marker for midline') placed the same answer at A.</p>
+<p><b>4. B</b> Melatonin is made from serotonin, high at night and used for insomnia (p38); it is not a polypeptide (not in the handout).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 12 of 23 (continued)</span><span><b>Pages 36–38</b> · p. 14</span></div>
+<h1>Pineal histology, brain sand and melatonin (continued)</h1>
+
+
+<div class="body"><div class="concept"></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>cell อะไรสร้าง melatonin <span class="gloss">(Which cell makes melatonin?)</span> <span class="src">AC73</span>
+<div class="opts"><span>A. pituicyte</span><span>B. melanocyte</span><span>C. pinealocyte</span><span>D. chromaffin cell</span><span>E. parafollicular cell</span></div></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac77-s03.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 3</span></li>
+<li class="spotq">B. What is the function of hormone synthesis in this picture? <span class="src">AC77 · Spot 3</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac78-s01.jpg" alt="Spot"><b>Spot</b></span>A. Identify this organ as a whole picture <span class="src">AC78 · Spot 1</span></li>
+<li class="spotq">B. Name the structure at the pointed arrow <span class="src">AC78 · Spot 1</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> Pinealocytes are the secretory cells of the pineal, which converts serotonin into melatonin at night (p36, p38).</p>
+<p><b>2.</b> Brain sand (corpora arenacea) in the pineal gland: the dark calcified body at A (p36).</p>
+<p><b>3.</b> Melatonin may regulate the timing of puberty and circadian rhythms (p38).</p>
+<p><b>4.</b> Pineal gland, recognised by the dark calcified brain sand among its cells (p36).</p>
+<p><b>5.</b> Corpora arenacea (brain sand), the dark calcified bodies the arrows mark (p36).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 13 of 23</span><span><b>Pages 40–41</b> · p. 15</span></div>
+<h1>Thyroid gland: gross anatomy and blood supply</h1>
+<div class="slides"><figure class="slide" data-page="40"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure><figure class="slide" data-page="41"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Gross anatomy <small>p40</small></h2><ul><li>Lies inferior to the larynx, on the anterior and lateral sides of the trachea.</li><li>Lateral lobes, <span class="k">isthmus</span> and <span class="k">pyramidal lobe</span> (a remnant of development).</li><li>Produces thyroid hormone and calcitonin.</li></ul><h2>Arterial supply and venous drainage <small>p41</small></h2><ul><li>Arteries: superior and inferior thyroid arteries, and the <span class="k">thyroidea ima</span> (10%), a branch of the brachiocephalic trunk.</li><li>Superior and middle thyroid veins drain to the <span class="k">internal jugular vein</span>.</li><li>The inferior thyroid vein drains to the brachiocephalic vein.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Superior thyroid artery มาจากไหน <span class="gloss">(Where does the superior thyroid artery arise from?)</span> <span class="src">AC72</span>
+<div class="opts"><span>A. Internal carotid</span><span>B. External carotid</span><span>C. Left subclavian</span><span>D. Right subclavian</span><span>E. Common carotid</span></div></li>
+<li>From which vessel does the thyroidea ima artery branch? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. B</b> The lecture lists the superior, inferior and thyroidea ima arteries (p41); the superior arises from the external carotid (not in the handout).</p>
+<p><b>2.</b> The brachiocephalic trunk (p41).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 14 of 23</span><span><b>Pages 42–44</b> · p. 16</span></div>
+<h1>Thyroid histology: follicles and follicular cells</h1>
+<div class="slides"><figure class="slide" data-page="42"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure><figure class="slide" data-page="43"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure><figure class="slide" data-page="44"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Organization <small>p42</small></h2><ul><li>Capsule: fibrous connective tissue that divides the gland into lobes and lobules.</li><li>Stroma: loose connective tissue with <span class="k">fenestrated capillary</span>.</li><li>Parenchyma: thyroid follicles and parafollicular cells.</li><li>Colloid is a gel-like mass.</li></ul><h2>Follicular cells <small>p43</small></h2><ul><li>Form acini of simple cuboidal epithelium around a lumen with colloid.</li><li>Synthesize <span class="k">thyroglobulin</span> (printed thyroglobin), an inactive storage form of thyroid hormone.</li></ul><h2>Active follicular cells <small>p44</small></h2><ul><li>EM labels at the colloid border: <span class="k">pseudopod</span>, phagosomes and lysosomes.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which protein is the inactive storage form of thyroid hormone? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Thyroglobulin (printed thyroglobin, p43).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 15 of 23</span><span><b>Pages 45–46</b> · p. 17</span></div>
+<h1>Parafollicular C cells</h1>
+<div class="slides"><figure class="slide" data-page="45"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure><figure class="slide" data-page="46"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Recognising C cells <small>p45-46</small></h2><ul><li>Distinguished from surrounding follicular cells by <span class="k">pale cytoplasm</span>.</li><li>Two identification approaches: <span class="k">immunocytochemistry</span> with an antibody to calcitonin.</li><li>Electron microscopy shows calcitonin-containing cytoplasmic granules.</li><li>Immunostained C cells appear brown beside the follicles.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>What do C (parafollicular) cells produce? <span class="src">Check</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac71-s04.jpg" alt="Spot"><b>Spot</b></span>A. Circle a c-cell found in the picture. <span class="src">AC71 · Spot 4 · also AC72 · AC73 · AC74</span></li>
+<li class="spotq">B. Name the hormone(s) that produced by this gland. <span class="src">AC71 · Spot 4 · also AC72 · AC73 · AC74</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Calcitonin (p45).</p>
+<p><b>2.</b> The pale parafollicular C cells in the cluster between follicles, with pale cytoplasm and round nuclei (p45). Recall note: the thumbnail carries no circle; the keys circle the cell cluster between follicles.</p>
+<p><b>3.</b> Thyroid hormone from follicular cells and calcitonin from C cells (p40, p45).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 16 of 23</span><span><b>Pages 48–51</b> · p. 18</span></div>
+<h1>Parathyroid gland: anatomy, histology and cells</h1>
+<div class="slides"><figure class="slide" data-page="48"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure><figure class="slide" data-page="49"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure><figure class="slide" data-page="50"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure><figure class="slide" data-page="51"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Anatomy <small>p48</small></h2><ul><li>10% of individuals have 2-3 glands.</li><li>Each weighs 35-40 g (as printed).</li><li>Landmark: a <span class="k">fatty mass</span>.</li></ul><h2>Cells <small>p49-50</small></h2><ul><li>Parathyroid tissue has a capsule and sits beside thyroid follicles.</li><li><span class="k">Chief (principal) cells</span> are smaller and rather basophilic, predominate and synthesize PTH.</li><li><span class="k">Oxyphil cells</span> are larger and eosinophilic, in small clusters, with unknown function.</li></ul><h2>Stroma <small>p51</small></h2><ul><li>Fat increases with age up to 25 years and occupies <span class="k">30%</span> of the adult gland.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which of the following is correct regarding cells in the parathyroid gland? <span class="src">AC80</span>
+<div class="opts"><span>1. Oxyphil cell secretes PTH</span><span>2. Chief cell is basophilic than oxyphil cell</span><span>3. Chief cell is not hormone-secreting cell</span><span>4. Chief cell secretes calcitonin hormone</span><span>5. This gland has more fat deposit in children</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. 2</b> Chief cells are smaller and rather basophilic, oxyphils larger and eosinophilic (p50). Chief cells make PTH, and fat increases with age (p51).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 17 of 23</span><span><b>Pages 52–54</b> · p. 19</span></div>
+<h1>Calcium control by PTH and the opposing thyroid hormone</h1>
+<div class="slides"><figure class="slide" data-page="52"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure><figure class="slide" data-page="53"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure><figure class="slide" data-page="54"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>PTH actions <small>p52</small></h2><ul><li><span class="k">Hypocalcemia</span> stimulates the parathyroid glands; rising Ca<sup>2+</sup> inhibits PTH release.</li><li>PTH activates osteoclasts, releasing calcium and phosphate from bone.</li><li>PTH increases calcium absorption from food and promotes <span class="k">vitamin D</span> activation and renal calcium reabsorption.</li></ul><h2>The opposing loop <small>p53</small></h2><ul><li>Rising blood Ca<sup>2+</sup> makes the thyroid release <span class="k">calcitonin</span>.</li><li>It stimulates Ca<sup>2+</sup> deposition in bone and reduces renal Ca<sup>2+</sup> uptake.</li><li>Falling blood Ca<sup>2+</sup> makes the parathyroid release PTH, which stimulates bone release, renal uptake and, through active <span class="k">vitamin D</span>, intestinal uptake.</li></ul><h2>Imbalances <small>p54</small></h2><ul><li>Hyper PTH: severe disease is bone destruction; moderate is impaired muscle and kidney function.</li><li>Hypo PTH: <span class="k">overactive neurons</span> with tetany and too low calcium.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which stimulus triggers parathyroid hormone release? <span class="src">Check</span></li>
+<li>Which parathyroid imbalance gives overactive neurons and tetany? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Hypocalcemia, a low blood calcium (p52).</p>
+<p><b>2.</b> Hypo PTH, with too low calcium (p54).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 18 of 23</span><span><b>Pages 56–58</b> · p. 20</span></div>
+<h1>Adrenal gland: parts, development and cortical zones</h1>
+<div class="slides"><figure class="slide" data-page="56"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure><figure class="slide" data-page="57"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure><figure class="slide" data-page="58"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Two parts <small>p56</small></h2><ul><li>Cortex makes corticosteroids.</li><li>Medulla makes <span class="k">catecholamines</span>, epinephrine and norepinephrine, as a neurohormone.</li></ul><h2>Development <small>p57</small></h2><ul><li>A mesodermal primordium of the fetal cortex at 6 weeks; neural crest cells join at 7 weeks.</li><li>The cortex encapsulates the medulla; the fetal cortex has almost disappeared by 1 year.</li><li>The adult pattern of cortical zones is reached by 4 years.</li></ul><h2>Cortical zones <small>p58</small></h2><ul><li>Zona glomerulosa: thin outermost zone.</li><li>Zona fasciculata: thick middle zone, <span class="k">80%</span> of cortical volume.</li><li>Zona reticularis: thin inner zone.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which type of cell is the most abundant in adrenal gland <span class="src">AC76</span>
+<div class="opts"><span>A. Cell in Zona fasciculata</span><span>B. Cell in Zona reticularis</span><span>C. Cell in Zona glomerulosa</span><span>D. Epinephrine secreting cell</span><span>E. Norepinephrine secreting cell</span></div></li>
+<li>Which adrenal part makes catecholamines? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. A</b> Zona fasciculata is the thick middle zone and 80% of cortical volume (p58), so its cells are the most abundant.</p>
+<p><b>2.</b> The medulla (p56).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 19 of 23</span><span><b>Pages 59–60</b> · p. 21</span></div>
+<h1>Adrenal cortex histology and zone labelling</h1>
+<div class="slides"><figure class="slide" data-page="59"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure><figure class="slide" data-page="60"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Low and high magnification <small>p59</small></h2><ul><li>Cortex lies outside and medulla inside on the labelled section.</li></ul><h2>Lettered bands <small>p60</small></h2><ul><li>From the capsule inward: capsule (A), thin outer zone (B), thick pale zone (C), thin dark inner band (D) and medulla (E).</li><li>By zone order and thickness, B is <span class="k">glomerulosa</span>, C <span class="k">fasciculata</span> and D <span class="k">reticularis</span>.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>On the lettered section, name the thick pale zone C. <span class="src">Check</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac79-s05.jpg" alt="Spot"><b>Spot</b></span>Hormonal secretion from which section(s) are controlled by ACTH? (1-2 answers) <span class="src">AC79 · Spot 5</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Zona fasciculata, the thick middle zone (p58).</p>
+<p><b>2.</b> C and D: ACTH acts on zona fasciculata (C) and zona reticularis (D) (p62, p63); B follows the renin-angiotensin system.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 20 of 23</span><span><b>Pages 61–63</b> · p. 22</span></div>
+<h1>Zona glomerulosa, fasciculata and reticularis</h1>
+<div class="slides"><figure class="slide" data-page="61"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure><figure class="slide" data-page="62"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure><figure class="slide" data-page="63"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Zona glomerulosa <small>p61</small></h2><ul><li>Under the {renin-angiotensin system} it makes <span class="k">aldosterone</span>, which drives Na<sup>+</sup> resorption.</li><li>Columnar cells in irregular cords; regular arcades beside the capsule.</li><li>Less cytoplasm than fasciculata, so a darker layer; boundaries between zones are indistinct.</li></ul><h2>Zona fasciculata <small>p62</small></h2><ul><li><span class="k">Polyhedral</span> cells in long straight columns, light from abundant lipid droplets.</li><li>ACTH (with CRF) drives glucocorticoids and sex steroids for metabolic control.</li></ul><h2>Zona reticularis <small>p63</small></h2><ul><li>Cells smaller and darker than fasciculata, in an irregular network of branching cords that <span class="k">anastomose</span>.</li><li>Some cells contain lipofuscin.</li><li>ACTH drives androgens (especially <span class="k">DHEA</span>) and glucocorticoids.</li></ul><div class="aid"><p>m.) GFR — Glomerulosa, Fasciculata, Reticularis, from outermost to innermost (coined).</p></div></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which is least likely to describe morphology of zona glomerulosa? <span class="src">AC77</span>
+<div class="opts"><span>A. Darker layer</span><span>B. arranged in irregular cords</span><span>C. columnar shape</span><span>D. anastomose with one another cell</span><span>E. capsular plexus</span></div></li>
+<li>A pathologist is viewing a section in the adrenal gland that has polyhedral cells arranged in long straight columns and has abundant lipid droplets. What is the adrenal gland layer that the pathologist is viewing? <span class="src">AC79</span>
+<div class="opts"><span>A. Zona reticularis</span><span>B. Capsule</span><span>C. Zona glomerulosa</span><span>D. Zona fasciculata</span><span>E. Medulla</span></div></li>
+<li>Zona glomerulosa, Zona fasciculate และ Zona reticularis สร้างฮอร์โมนอะไรบ้างตามลำดับ <span class="gloss">(In order, which hormones do the three zones make?)</span> <span class="src">AC70 · AC71</span>
+<div class="opts"><span>A. Mineralocorticoid, glucocorticoid, sex hormone</span><span>B. Mineralocorticoid, sex hormone, glucocorticoid</span><span>C. Glucocorticoid, mineralocorticoid, sex hormone</span><span>D. Glucocorticoid, sex hormone, mineralocorticoid</span><span>E. Sex hormone, glucocorticoid, mineralocorticoid</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. D</b> Anastomosing cords are a zona reticularis feature (p63); glomerulosa cells are columnar, in irregular cords and darker (p61).</p>
+<p><b>2. D</b> Polyhedral, lipid-laden cells in long straight columns identify zona fasciculata (p62).</p>
+<p><b>3. A</b> Aldosterone from glomerulosa (p61), glucocorticoids from fasciculata (p62), androgens from reticularis (p63). Recall note: AC71 recalled this as an open item; the lecture also lists sex steroids for fasciculata and glucocorticoids for reticularis.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 20 of 23 (continued)</span><span><b>Pages 61–63</b> · p. 23</span></div>
+<h1>Zona glomerulosa, fasciculata and reticularis (continued)</h1>
+
+
+<div class="body"><div class="concept"></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>ลักษณะของ zona reticularis <span class="gloss">(Features of zona reticularis)</span> <span class="src">AC74</span>
+<div class="opts"><span>A. เป็น layer, มี vascular space</span><span>B. มี vascular plexus</span><span>C. Beneath adrenal capsule, forming cluster shapes</span><span>D. เป็น multilayer, irregular webs of impacted cells</span><span>E. เป็น anastomosing cords, มี lipid droplets ใน cytoplasm</span></div></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> Reticularis is the inner zone of branching, anastomosing cords (p63); beneath the capsule describes glomerulosa (p61). Recall note: the key marks C, so the stem was probably 'not a feature'.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 21 of 23</span><span><b>Pages 64–67</b> · p. 24</span></div>
+<h1>Cortical cell ultrastructure and the adrenal medulla</h1>
+<div class="slides"><figure class="slide" data-page="64"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure><figure class="slide" data-page="65"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure><figure class="slide" data-page="66"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure><figure class="slide" data-page="67"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Steroid-secreting cells <small>p64</small></h2><ul><li>Abundant <span class="k">smooth endoplasmic reticulum</span>.</li><li>Mitochondria with <span class="k">tubular cristae</span>.</li><li>Numerous lipid droplets.</li></ul><h2>Chromaffin and ganglion cells <small>p65-66</small></h2><ul><li>Chromaffin cells: columnar, rather basophilic, pale granular cytoplasm, in clusters with sinusoidal capillaries and preganglionic sympathetic fibres.</li><li>Ganglion cells: round or polygonal with prominent nuclei, in clusters.</li><li>The medulla is innervated by preganglionic sympathetic fibres and consists of <span class="k">modified neurons</span> (chromaffin cells).</li><li>High glucocorticoid from the cortex gives epinephrine; low glucocorticoid gives norepinephrine.</li></ul><h2>Medullary EM <small>p67</small></h2><ul><li>Epinephrine-secreting cells: about 75%, small homogeneous granules.</li><li>Norepinephrine-secreting cells: about 25%, <span class="k">dense-core</span> larger granules.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Adrenal medulla เทียบได้กับอะไรใน nervous system <span class="src">AC61–70 · AC72 · AC73 · AC74</span>
+<div class="opts"><span>A. Target organ of sympathetic</span><span>B. Preganglionic neuron of sympathetic</span><span>C. Postganglionic neuron of sympathetic</span><span>D. Preganglionic neuron of parasympathetic</span><span>E. Postganglionic neuron of parasympathetic</span></div></li>
+<li>Which cells of the medulla secrete norepinephrine, and about what share? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> Chromaffin cells are modified neurons under preganglionic sympathetic fibres (p66), so the medulla matches the sympathetic postganglionic neuron. AC73 put it at B.</p>
+<p><b>2.</b> Norepinephrine-secreting cells, about 25% (p67).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 22 of 23</span><span><b>Pages 68–70</b> · p. 25</span></div>
+<h1>Adrenal blood supply and cortical disorders</h1>
+<div class="slides"><figure class="slide" data-page="68"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure><figure class="slide" data-page="69"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure><figure class="slide" data-page="70"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure></div>
+<figure class="diagram">
+    <figcaption><b>Blood flow through the adrenal gland</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  SM["Superior and middle<br/>adrenal arteries"] --> CP["Capsular plexus"]
+  CP --> FC["Fenestrated cortical<br/>capillaries"]
+  FC --> MS["Medullary venous<br/>sinuses"]
+  IA["Inferior adrenal<br/>artery"] --> MA["Straight medullary<br/>artery"]
+  MA --> MS
+  MS --> CV["Central vein"]
+    </pre>
+  </figure>
+<div class="body"><div class="concept"><h2>Extra-adrenal vessels <small>p68</small></h2><ul><li>Superior suprarenal artery arises from the inferior phrenic artery; middle from the abdominal aorta; inferior from the <span class="k">renal artery</span>.</li><li>Right suprarenal vein drains to the <span class="k">inferior vena cava</span>; left to the left renal vein.</li></ul><h2>Intra-adrenal flow <small>p69</small></h2><ul><li>The capsular plexus (superior and middle arteries) supplies the cortex; cortical capillaries form a network in the reticularis before the medulla.</li><li>The straight medullary artery, from the inferior adrenal artery, bypasses the cortex and supplies the medulla directly.</li><li>The medulla has <span class="k">two blood supplies</span>.</li><li>Cortisol reaches ⟨PNMT⟩, which converts norepinephrine to epinephrine.</li></ul><h2>Cortical disorders <small>p70</small></h2><ul><li>Specimens compare Addison's, normal and ACTH hypersecretion adrenals.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which vessel gives rise to the medullary arteries of the adrenal gland? <span class="src">AC81</span>
+<div class="opts"><span>A. Capsular plexus</span><span>B. Cortical plexus</span><span>C. Inferior adrenal artery</span><span>D. Middle adrenal artery adrenal artery</span><span>E. Superior adrenal artery</span></div></li>
+</ol></section>
+<p class="screen"><b>Netflix-based learning</b> · House M.D. S3E1 “Meaning” (Addison's disease): House, back at work after his shooting, takes two cases at once, including Richard McNeil, who drove his motorized wheelchair headfirst into a swimming pool.</p><p class="screen"><b>Netflix-based learning</b> · House M.D. S1E16 “Heavy” (Cushing's disease): House and his team investigate Jessica Simms, an overweight ten-year-old girl who has a heart attack while her mother insists they look past her weight.</p>
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1. C</b> The medullary artery derives from the inferior adrenal artery (p69); the capsular plexus comes from the superior and middle arteries.</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Topic 23 of 23</span><span><b>Pages 72–75</b> · p. 26</span></div>
+<h1>Pancreas, thymus, gonads and other hormone sources</h1>
+<div class="slides"><figure class="slide" data-page="72"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure><figure class="slide" data-page="73"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure><figure class="slide" data-page="74"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure><figure class="slide" data-page="75"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure></div>
+
+<div class="body"><div class="concept"><h2>Pancreas <small>p72</small></h2><ul><li>Exocrine part: 98%, digestive enzymes.</li><li>Endocrine islets of Langerhans: 1-2%.</li><li>α cells: glucagon (15-20%).</li><li>β cells: <span class="k">insulin</span> (60-80%).</li><li>δ cells: somatostatin (under 5%).</li><li>F cells: pancreatic polypeptide (PP).</li></ul><h2>Other organs <small>p73-75</small></h2><ul><li>Thymus and gonads (testis, ovary) appear as gross and H&E pictures only.</li><li>Heart: ANP; skin: cholecalciferol; adipose tissue: <span class="k">leptin</span>; kidney: erythropoietin; liver: albumin.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li>Which islet cell secretes insulin, and what share of the islet is it? <span class="src">Check</span></li>
+<li>Which islet cell type secretes somatostatin? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> β cells, 60-80% (p72).</p>
+<p><b>2.</b> δ cells, under 5% (p72).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Summary</span><span><b>Pages 3–38</b> · p. 27</span></div>
+<h1>Summary 1 of 2: classes, pituitary and pineal</h1>
+
+
+<div class="body"><div class="concept"><h2>Pituitary <small>p8-28</small></h2><ul><li>Adenohypophysis: ectoderm, <span class="k">Rathke's pouch</span>; neurohypophysis: neuroectoderm of the brain.</li><li>Pars distalis acidophils: GH, prolactin; basophils: TSH, ACTH, FSH, LH.</li><li>Neurohypophysis stores ADH and oxytocin in <span class="k">Herring bodies</span>; capillaries are fenestrated.</li></ul><h2>Pineal <small>p34-38</small></h2><ul><li>Pinealocytes make melatonin; brain sand is a <span class="k">midline marker</span> on imaging.</li><li>Melatonin: serotonin by day, melatonin at night.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>Quiz and think</h3><ol class="qs">
+<li>Quiz: Which part stores ADH and oxytocin, and in which structures? <span class="src">Check</span></li>
+<li>Quiz: Name the basophil hormones. <span class="src">Check</span></li>
+<li>Think: Why does a prolactinoma operation pass through the sphenoid sinus? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> The pars nervosa, in Herring bodies (p23).</p>
+<p><b>2.</b> TSH, ACTH, FSH and LH (p14).</p>
+<p><b>3.</b> The pituitary sits in the sella turcica above the sphenoidal air sinus (p10, p19).</p>
+</div></div>
+</section>
+
+<section class="page">
+<div class="top"><span>Morphology of Endocrine System · Summary</span><span><b>Pages 40–75</b> · p. 28</span></div>
+<h1>Summary 2 of 2: thyroid, parathyroid, adrenal and other organs</h1>
+
+
+<div class="body"><div class="concept"><h2>Thyroid and parathyroid <small>p40-54</small></h2><ul><li>Follicular cells make <span class="k">thyroglobulin</span> in colloid; C cells make calcitonin.</li><li>Chief cells make PTH; hypocalcemia triggers it; hypo PTH gives tetany.</li></ul><h2>Adrenal and islets <small>p56-72</small></h2><ul><li>Zones outer to inner: glomerulosa (aldosterone), fasciculata (glucocorticoids), reticularis (androgens).</li><li>Medulla: chromaffin cells, epinephrine about 75%, norepinephrine about 25%.</li><li>The medulla has two blood supplies: cortical capillaries and the medullary artery.</li><li>Islets are 1-2% of the pancreas; <span class="k">β cells</span> make insulin.</li></ul></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>Quiz and think</h3><ol class="qs">
+<li>Quiz: Which zone makes aldosterone, and what drives it? <span class="src">Check</span></li>
+<li>Quiz: Which thyroid cells secrete calcitonin? <span class="src">Check</span></li>
+<li>Think: Why does cortex blood matter to the medulla? <span class="src">Check</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Zona glomerulosa, the renin-angiotensin system (p61).</p>
+<p><b>2.</b> Parafollicular C cells (p45).</p>
+<p><b>3.</b> Cortisol in cortical capillaries activates PNMT, converting norepinephrine to epinephrine (p69).</p>
+</div></div>
+</section>
+
+<section class="page spotreview">
+<div class="top"><span>Morphology of Endocrine System · Spot review 1 of 4</span><span><b>Pages 14–75</b> · p. 29</span></div>
+<h1>Spot review 1 of 4</h1>
+
+
+<div class="body"><div class="concept"><h2>Asked in more than one year <small>p14-66</small></h2><ul><li>Brain sand of the pineal gland (AC69, AC70, AC71, AC72, AC77, AC78): revise p35-38.</li><li>Thyroid C cell (AC70, AC71, AC72, AC73, AC74): revise p43-46.</li><li>Zona fasciculata with ACTH (AC74, AC77, AC78): revise p58 and p62.</li><li>Adrenal medulla and zona reticularis (AC71, AC74, AC77): revise p63-66.</li><li>Herring bodies and pituicytes (AC72, AC74, AC77): revise p21-24.</li><li>Acidophils and basophils of pars distalis (AC70, AC74, AC77, AC80): revise p14.</li><li>Parathyroid beside thyroid (AC77, AC78): revise p48-51.</li></ul><h2>Stations that did not fit on their topic page <small>p14-75</small></h2></div><div class="notes">Notes</div></div>
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac77-s04.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure (red circle) <span class="src">AC77 · Spot 4</span></li>
+<li class="spotq">B. Give 2 examples of hormones that secreted from this structure ? <span class="src">AC77 · Spot 4</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac77-s05.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 5</span></li>
+<li class="spotq">B. Tell a function of structure B <span class="src">AC77 · Spot 5</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac74-s01.jpg" alt="Spot"><b>Spot</b></span>a) บอกชื่อเซลล์ B ทั้งหมด <span class="gloss">(Name all the cell types of B)</span> <span class="src">AC74 · Spot 1</span></li>
+<li class="spotq">b) บอกฮอร์โมนที่หลั่งจากเซลล์ A อย่างน้อย 2 ชื่อ <span class="gloss">(Name at least two hormones secreted by cell A)</span> <span class="src">AC74 · Spot 1</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac69-s01.jpg" alt="Spot"><b>Spot</b></span>A: Tell the name of this structure shown in this microscopic picture (at the arrow head) <span class="src">AC69 · Spot 1</span></li>
+<li class="spotq">B: Which substance(s) does this structure contains? <span class="src">AC69 · Spot 1</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac71-s02.jpg" alt="Spot"><b>Spot</b></span>A. Identify this endocrine gland. <span class="src">AC71 · Spot 2</span></li>
+<li class="spotq">B. What is the significance of the structure at the red arrow? <span class="src">AC71 · Spot 2</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Basophil of the pars distalis: the circled cell stains blue-purple among pink acidophils (p14).</p>
+<p><b>2.</b> Any two of TSH, ACTH, FSH and LH, the basophil products (p14).</p>
+<p><b>3.</b> Pituicytes: the glial cells, here the arrowed nuclei among the axons (p22).</p>
+<p><b>4.</b> Herring bodies store neurosecretory granules with oxytocin or ADH, made in the hypothalamus, near the axon terminal until release (p23).</p>
+<p><b>5.</b> Somatotrophs and lactotrophs, the acidophils (p14). Recall note: the key labels B as acidophil with a query mark and the arrow pins are hard to read on the thumbnail.</p>
+<p><b>6.</b> FSH, LH, TSH or ACTH, the basophil hormones (p14).</p>
+<p><b>7.</b> Brain sand (corpora arenacea), the round dark body at the arrow (p36).</p>
+<p><b>8.</b> Calcium, magnesium and silicon (not in the lecture; the page says calcified glycoprotein, p37).</p>
+<p><b>9.</b> Pineal gland, recognised by its brain sand (p36).</p>
+<p><b>10.</b> Radiologic marker of the midline of the brain (p37). Recall note: the thumbnail shows no red arrow; the structure meant is the brain sand.</p>
+</div></div>
+</section>
+
+<section class="page spotreview">
+<div class="top"><span>Morphology of Endocrine System · Spot review 2 of 4</span><span><b>Pages 14–75</b> · p. 30</span></div>
+<h1>Spot review 2 of 4</h1>
+
+
+
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac72-s02.jpg" alt="Spot"><b>Spot</b></span>a) Identify this organ <span class="src">AC72 · Spot 2</span></li>
+<li class="spotq">b) Specify capillary <span class="src">AC72 · Spot 2</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac74-s06.jpg" alt="Spot"><b>Spot</b></span>a) Which picture is the pineal gland ? and tell its hormone production <span class="gloss">(Which picture is the pineal gland? Name its hormone)</span> <span class="src">AC74 · Spot 6</span></li>
+<li class="spotq">b) Which picture is the gland that stores ADH ? and tell its hormone producing cell ? <span class="gloss">(Which picture is the gland that stores ADH? Name its hormone-producing cell)</span> <span class="src">AC74 · Spot 6</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac70-s80.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure specifically <span class="src">AC70 · Spot 80</span></li>
+<li class="spotq">B: Identify this cell <span class="src">AC70 · Spot 80</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac78-s05.jpg" alt="Spot"><b>Spot</b></span>A. What are the cells pointed by the arrows? <span class="src">AC78 · Spot 5</span></li>
+<li class="spotq">B. Which hormone do they produce? <span class="src">AC78 · Spot 5</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac77-s01.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 1</span></li>
+<li class="spotq">B. Name the cells in structure A which can synthesis hormone <span class="src">AC77 · Spot 1</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Brain sand in the pineal gland (the key says brain sand; the recall says pineal gland).</p>
+<p><b>2.</b> Fenestrated capillary, listed in the pineal stroma (p35).</p>
+<p><b>3.</b> B, the picture with brain sand; melatonin (p36, p38).</p>
+<p><b>4.</b> A, the pars nervosa picture with Herring bodies; ADH is made by supraoptic neurons (p20, p22). Recall note: the key lists anterior pituitary cells, but the lecture has supraoptic neurons make ADH; pictures are A top left, B right, C bottom left.</p>
+<p><b>5.</b> Thyroid gland. Recall note: the compiled key adds 'carcinoma' and 'hyperplasia'; the school key says thyroid gland and C cell.</p>
+<p><b>6.</b> C (parafollicular) cell (p45).</p>
+<p><b>7.</b> Follicular cells: the simple cuboidal cells lining the follicle around the colloid, marked by the arrows (p43).</p>
+<p><b>8.</b> Thyroid hormone, stored as thyroglobulin in the colloid (p43).</p>
+<p><b>9.</b> Parathyroid gland: a dense cell mass with its own capsule beside thyroid follicles (p49).</p>
+<p><b>10.</b> Chief (principal) cells synthesize PTH (p50).</p>
+</div></div>
+</section>
+
+<section class="page spotreview">
+<div class="top"><span>Morphology of Endocrine System · Spot review 3 of 4</span><span><b>Pages 14–75</b> · p. 31</span></div>
+<h1>Spot review 3 of 4</h1>
+
+
+
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac78-s02.jpg" alt="Spot"><b>Spot</b></span>A. Identify organ A <span class="src">AC78 · Spot 2</span></li>
+<li class="spotq">B. Which type of capillary can be found in organ A <span class="src">AC78 · Spot 2</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac77-s02.jpg" alt="Spot"><b>Spot</b></span>A. Name the hormones synthesized by structure A <span class="src">AC77 · Spot 2</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 2</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac78-s04.jpg" alt="Spot"><b>Spot</b></span>A. Identify the layer of the organ pointed by the arrow (be specific) <span class="src">AC78 · Spot 4</span></li>
+<li class="spotq">B. Which hormone regulates this layer? <span class="src">AC78 · Spot 4</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac71-s05.jpg" alt="Spot"><b>Spot</b></span>A. Tell the name of the area in the red circle. <span class="src">AC71 · Spot 5 · also AC74</span></li>
+<li class="spotq">B. Name the hormone(s) that produced by the area in the green rectangle. <span class="src">AC71 · Spot 5 · also AC74</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac74-s02.jpg" alt="Spot"><b>Spot</b></span>a) ฮอร์โมนที่ควบคุม F <span class="gloss">(Which hormone controls F?)</span> <span class="src">AC74 · Spot 2</span></li>
+<li class="spotq">b) บอกฮอร์โมนที่หลั่งจาก F อย่างน้อย 2 ชื่อ <span class="gloss">(Name at least two hormones secreted by F)</span> <span class="src">AC74 · Spot 2</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Parathyroid gland, a solid cell mass beside thyroid follicles (p49).</p>
+<p><b>2.</b> Fenestrated capillary, named for thyroid, pituitary and pineal stroma, not the parathyroid (p42).</p>
+<p><b>3.</b> Epinephrine and norepinephrine from the adrenal medulla, A (p66).</p>
+<p><b>4.</b> Zona fasciculata, the thick pale middle zone, B (p58).</p>
+<p><b>5.</b> Zona fasciculata: pale polyhedral cells in long straight columns (p62).</p>
+<p><b>6.</b> ACTH (p62).</p>
+<p><b>7.</b> Adrenal medulla: pale chromaffin cells in clusters among sinusoids (p65).</p>
+<p><b>8.</b> Androgens (especially DHEA) and glucocorticoids from zona reticularis (p63).</p>
+<p><b>9.</b> ACTH (p62).</p>
+<p><b>10.</b> Glucocorticoids such as cortisol and cortisone from zona fasciculata, F (p62).</p>
+</div></div>
+</section>
+
+<section class="page spotreview">
+<div class="top"><span>Morphology of Endocrine System · Spot review 4 of 4</span><span><b>Pages 14–75</b> · p. 32</span></div>
+<h1>Spot review 4 of 4</h1>
+
+
+
+<section class="pp"><h3>AC-based learning</h3><ol class="qs">
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac72-s01.jpg" alt="Spot"><b>Spot</b></span>a) Identify this organ ( be specific ). <span class="src">AC72 · Spot 1</span></li>
+<li class="spotq">b) Identify this structure ( arrow ) <span class="src">AC72 · Spot 1</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac70-s79.jpg" alt="Spot"><b>Spot</b></span>A: เจอ capillary ชื่ออะไร <span class="gloss">(What is the name of the capillary seen?)</span> <span class="src">AC70 · Spot 79</span></li>
+<li class="spotq">B: อะไรเป็นตัวกระตุ้นการหลั่ง <span class="gloss">(What stimulates the secretion?)</span> <span class="src">AC70 · Spot 79</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac78-s03.jpg" alt="Spot"><b>Spot</b></span>A. Which one does not have hormone-producing cells? <span class="gloss">(From the above pictures,)</span> <span class="src">AC78 · Spot 3</span>
+<div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq">B. Which one has both endocrine and exocrine function? <span class="src">AC78 · Spot 3</span>
+<div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac79-s01.jpg" alt="Spot"><b>Spot</b></span>Which structures don’t produce hormones? (2 answers) <span class="gloss">(Use these pictures to answer questions 1 to 4.)</span> <span class="src">AC79 · Spot 1-4</span></li>
+<li class="spotq">Which structure is a mixed exo-endocrine gland? <span class="src">AC79 · Spot 1-4</span></li>
+<li class="spotq">Which structure is the site of prolactinoma? <span class="src">AC79 · Spot 1-4</span></li>
+<li class="spotq">Which structure produces melatonin? <span class="src">AC79 · Spot 1-4</span></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac80-s01.jpg" alt="Spot"><b>Spot</b></span>Which of the following is NOT hormone-secreting cells? (25 choices) <span class="gloss">(Item 1-3: Spot Test)</span> <span class="gloss">(choices: 1. A,B  2. A,C  3. A,D  4. A,E  5. A,F  6. B,A  7. B,C  8. B,D  9. B,E  10. B,F  11. C,A  12. C,B  13. C,D  14. C,E  15. C,F  16. D,A  17. D,B  18. D,C  19. D,E  20. D,F  21. F,A  22. F,B  23. F,C  24. F,D  25. F,E)</span> <span class="src">AC80 · Spot 1-3</span></li>
+<li class="spotq">Which cell is TSH (thyroid-stimulating hormone) secreted from? (6 choices) <span class="src">AC80 · Spot 1-3</span>
+<div class="opts"><span>1. A</span><span>2. B</span><span>3. C</span><span>4. D</span><span>5. E</span><span>6. F</span></div></li>
+<li class="spotq">Where is F located? <span class="src">AC80 · Spot 1-3</span>
+<div class="opts"><span>1. Pineal gland</span><span>2. Hypothalamus</span><span>3. Pituitary gland</span><span>4. Adrenal cortex</span><span>5. Parathyroid gland</span></div></li>
+<li class="spotq first"><span class="spot"><img src="04a-morphology-of-endocrine-system-handoutPM-slides/spot-ac81-s01.jpg" alt="Spot"><b>Spot</b></span>which picture can see prolactinoma <span class="src">AC81 · Spot 1-3</span>
+<div class="opts"><span>A.</span><span>B.</span><span>C.</span><span>D.</span><span>E.</span></div></li>
+<li class="spotq">which picture have both endocrine and exocrine gland (ภาพเดียวกับข้อ 1) <span class="src">AC81 · Spot 1-3</span></li>
+<li class="spotq">which picture can found ADH (ภาพเดียวกับข้อ 1) <span class="src">AC81 · Spot 1-3</span></li>
+</ol></section>
+
+<div class="foot"><div class="key"><h3>Answers</h3>
+<p><b>1.</b> Neurohypophysis (pars nervosa) of the pituitary gland (p20).</p>
+<p><b>2.</b> Herring body, the pale rounded body at the arrows (p23).</p>
+<p><b>3.</b> Cortical sinusoidal capillary: fenestrated cortical capillaries (sinusoids) run through the zones (p69).</p>
+<p><b>4.</b> ACTH drives the fasciculata and reticularis hormones (p62, p63); RAS drives glomerulosa (p61).</p>
+<p><b>5. D</b> D, the pars nervosa: axons, capillaries and Herring bodies, with no hormone-producing cells (p22).</p>
+<p><b>6. A</b> A, the pancreas, has endocrine islets and exocrine acini (p72).</p>
+<p><b>7.</b> D and F: neurohypophysis and exocrine pancreas (p22, p72).</p>
+<p><b>8.</b> C, the pancreas with an islet (p72).</p>
+<p><b>9.</b> B, the adenohypophysis (p19).</p>
+<p><b>10.</b> E, the pineal gland with brain sand (p38).</p>
+<p><b>11. 10</b> Option 10, B and F: oxyphil cells (unknown function, p50) and pituicytes (glia, p21).</p>
+<p><b>12. 3</b> C, a basophil of the pars distalis secreting TSH (p14).</p>
+<p><b>13. 3</b> Pituitary gland: F is a pituicyte in the pars nervosa (p21).</p>
+<p><b>14. A</b> A, the anterior pituitary (p19).</p>
+<p><b>15.</b> B, the testis, with endocrine and exocrine function (p74). Recall note: the pool reads B as testis, since no pancreas is among the pictures.</p>
+<p><b>16.</b> C, the posterior pituitary, where ADH is found (p23).</p>
+</div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

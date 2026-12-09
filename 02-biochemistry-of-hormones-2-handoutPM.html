@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Biochemistry of Hormones II · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Biochemistry of Hormones II</h1>
+  <p class="meta">Contact printed on the title slide: thananyathongtan@gmail.com</p>
+  <p class="meta">Source: 090369_Biochemistry of Hormones II ( TT 2026).pdf (72 pages, PDF page numbering used)</p>
+  <p class="meta">27 topics · 36 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/02-biochemistry-of-hormones-2-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m1 0h1m1 0h2m2 0h2m3 0h2m3 0h4m3 0h7m-41 1h1m5 0h1m4 0h1m1 0h1m2 0h2m1 0h2m7 0h1m2 0h1m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m3 0h2m2 0h3m4 0h1m1 0h3m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h6m1 0h1m1 0h3m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h5m1 0h2m1 0h2m3 0h3m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m6 0h3m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m6 0h2m1 0h1m-33 1h1m3 0h1m1 0h4m6 0h2m1 0h3m5 0h1m1 0h1m2 0h6m2 0h1m-41 1h2m1 0h2m4 0h2m1 0h1m4 0h1m3 0h1m1 0h1m1 0h4m1 0h1m2 0h5m1 0h2m-41 1h5m1 0h2m5 0h1m2 0h2m5 0h2m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1m-41 1h2m2 0h2m1 0h4m2 0h1m2 0h3m1 0h2m1 0h1m3 0h1m1 0h4m1 0h2m1 0h1m-36 1h1m1 0h3m2 0h4m2 0h3m1 0h1m1 0h1m1 0h2m3 0h3m1 0h1m6 0h2m-40 1h4m2 0h1m5 0h3m2 0h3m1 0h1m2 0h2m2 0h2m3 0h4m2 0h1m-40 1h1m2 0h3m1 0h1m2 0h5m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m2 0h1m2 0h1m-40 1h3m1 0h1m3 0h2m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m2 0h4m1 0h1m4 0h1m1 0h2m-37 1h5m3 0h2m2 0h2m1 0h3m1 0h2m4 0h1m1 0h2m2 0h1m1 0h1m2 0h1m-40 1h2m1 0h2m3 0h5m2 0h1m1 0h1m2 0h1m1 0h1m1 0h6m1 0h5m1 0h1m1 0h1m-40 1h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h4m1 0h1m2 0h1m1 0h1m2 0h1m-41 1h1m1 0h2m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m-40 1h2m1 0h7m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h2m2 0h2m1 0h2m-40 1h1m1 0h1m3 0h2m4 0h3m5 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-40 1h2m2 0h2m1 0h2m2 0h1m1 0h5m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-41 1h1m3 0h2m7 0h1m2 0h3m1 0h5m2 0h9m1 0h1m1 0h1m-40 1h2m2 0h1m1 0h2m3 0h1m1 0h3m1 0h1m3 0h2m1 0h1m3 0h2m2 0h2m1 0h1m4 0h1m-39 1h1m1 0h1m3 0h4m2 0h1m2 0h2m4 0h1m2 0h5m1 0h5m1 0h1m1 0h1m-40 1h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h11m1 0h1m7 0h1m-41 1h2m1 0h1m3 0h4m4 0h1m1 0h2m2 0h2m1 0h1m1 0h8m1 0h3m1 0h2m-38 1h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h2m7 0h1m3 0h1m5 0h1m-40 1h3m5 0h1m1 0h4m2 0h4m1 0h2m1 0h1m3 0h1m1 0h1m3 0h3m3 0h1m-39 1h2m2 0h4m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m-39 1h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m-37 1h2m3 0h2m2 0h1m7 0h1m2 0h2m2 0h1m2 0h1m1 0h2m1 0h6m-30 1h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m3 0h1m-41 1h7m1 0h1m1 0h2m2 0h3m1 0h1m2 0h7m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-41 1h1m5 0h1m4 0h2m6 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m2 0h2m2 0h1m1 0h1m1 0h1m2 0h8m-38 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h7m3 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m2 0h3m3 0h1m1 0h2m4 0h2m2 0h2m1 0h1m2 0h1m6 0h1m-41 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h5m1 0h1m1 0h2m1 0h1m1 0h2m-41 1h7m1 0h3m1 0h3m2 0h6m4 0h3m2 0h1m2 0h2m1 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>What a hormone is and how endocrine signalling works</td><td>4–7</td><td>2</td></tr>
+    <tr><td>2</td><td>Hormone actions, response speed and the signalling cascade</td><td>8–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Neural control of endocrine secretion</td><td>11–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Hypothalamus, pituitary and the portal circulation</td><td>13–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Amino acid derivative hormones and catecholamine synthesis</td><td>16–17</td><td>6</td></tr>
+    <tr><td>6</td><td>Peptide, protein and steroid hormone structures</td><td>18–19</td><td>7</td></tr>
+    <tr><td>7</td><td>Peptide hormone synthesis, storage and release</td><td>20–22</td><td>8</td></tr>
+    <tr><td>8</td><td>Transport proteins, prohormones and vitamin D hormone synthesis</td><td>23–24</td><td>9</td></tr>
+    <tr><td>9</td><td>Hormone receptor families</td><td>25–26</td><td>10</td></tr>
+    <tr><td>10</td><td>Hypothalamic-pituitary-thyroid axis</td><td>28–29</td><td>12</td></tr>
+    <tr><td>11</td><td>Hypothalamic-pituitary-gonadal axis and GnRH</td><td>30–32</td><td>13</td></tr>
+    <tr><td>12</td><td>Steroid hormone synthesis and aromatase</td><td>33–35</td><td>14</td></tr>
+    <tr><td>13</td><td>Steroid hormone action: cytoplasmic and nuclear receptor routes</td><td>36–37</td><td>15</td></tr>
+    <tr><td>14</td><td>Intracellular receptor domains and ligand-receptor pairs</td><td>38–39</td><td>16</td></tr>
+    <tr><td>15</td><td>GHRH and somatostatin on somatotrophs</td><td>40–41</td><td>17</td></tr>
+    <tr><td>16</td><td>Growth hormone, IGF-1 and the growth plate</td><td>42–44</td><td>18</td></tr>
+    <tr><td>17</td><td>Prolactin and dopamine</td><td>45–46</td><td>19</td></tr>
+    <tr><td>18</td><td>HPA axis, ACTH and its action on the adrenal cell</td><td>47–49</td><td>20</td></tr>
+    <tr><td>19</td><td>Effects of excess cortisol</td><td>50</td><td>21</td></tr>
+    <tr><td>20</td><td>POMC, MSH and opioid peptides</td><td>51–53</td><td>22</td></tr>
+    <tr><td>21</td><td>Receptor key concepts: kinase, cytokine and intracellular receptors</td><td>54</td><td>23</td></tr>
+    <tr><td>22</td><td>Oxytocin</td><td>55–57</td><td>24</td></tr>
+    <tr><td>23</td><td>Antidiuretic hormone (vasopressin)</td><td>58–60</td><td>25</td></tr>
+    <tr><td>24</td><td>Pineal gland, melatonin and serotonin</td><td>61–62</td><td>26</td></tr>
+    <tr><td>25</td><td>Hormone inactivation and degradation</td><td>63–65</td><td>27</td></tr>
+    <tr><td>26</td><td>Measuring hormones: free hormone, specimens and secretion patterns</td><td>66–68</td><td>28</td></tr>
+    <tr><td>27</td><td>Immunoassays for hormones: RIA and ELISA</td><td>69–71</td><td>29</td></tr>
+    <tr><td></td><td>Summary 1</td><td>4–26</td><td>30</td></tr>
+    <tr><td></td><td>Summary 2</td><td>28–71</td><td>31</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 1 of 27</span><span><b>Pages 4–7</b> · p. 2</span></div>
+  <h1>What a hormone is and how endocrine signalling works</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p4</small></h2>
+      <ul><li>A chemical released into the blood in <span class="k">small amounts</span> that, after delivery by the circulation, elicits a typical physiological response in other cells.</li><li>The responding cells are called <span class="k">target cells</span>.</li><li>Release of chemical signals into the bloodstream is <span class="k">endocrine secretion</span>.</li></ul>
+      <h2>Endocrine signalling <small>p5–6</small></h2>
+      <ul><li>Endocrine cells secrete different hormones into the bloodstream to signal specific cells.</li><li>Signalling relies on <span class="k">blood flow</span> to reach distant cells.</li></ul>
+      <h2>Endocrine glands <small>p7</small></h2>
+      <ul><li>Hormones are secreted from endocrine glands.</li><li>Glands labelled: pineal gland, hypothalamus, pituitary gland, thyroid gland, <span class="k">parathyroid glands</span>, thymus, adrenal glands, pancreas, ovary (female), testis (male).</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the release of chemical signals into the bloodstream called, and what does the signalling rely on to reach distant target cells? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Endocrine secretion; it relies on blood flow (p4, p6).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 2 of 27</span><span><b>Pages 8–10</b> · p. 3</span></div>
+  <h1>Hormone actions, response speed and the signalling cascade</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three levels of action <small>p8</small></h2>
+      <ul><li>Whole body: ionic and fluid balance, metabolism, coping with the environment, growth, reproduction.</li><li>Molecular level: regulation of <span class="k">gene transcription</span>, protein synthesis and degradation, enzyme activity, protein conformation and protein-protein interactions.</li><li>Cellular level: cell division, differentiation, death (apoptosis), motility, secretion, nutrient uptake.</li></ul>
+      <h2>Speed of the response <small>p9</small></h2>
+      <ul><li>A signal molecule binds a cell-surface receptor protein and starts an intracellular signalling pathway.</li><li>The <span class="k">fast</span> route (under a second to minutes) alters protein function.</li><li>The <span class="k">slow</span> route (minutes to hours) alters {protein synthesis}.</li></ul>
+      <h2>Cascade <small>p10</small></h2>
+      <ul><li>Sensory input → CNS → hypothalamus → releasing factors → anterior pituitary; the posterior pituitary is reached directly.</li><li>ACTH → adrenal cortex → cortisol, corticosterone, aldosterone; TSH → thyroid → <span class="k">T4 and T3</span>.</li><li>FSH and LH → ovaries and testes → sex steroids.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which response route after cell-surface receptor binding takes minutes to hours, and what does it alter? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The slow route; it alters protein synthesis (p9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 3 of 27</span><span><b>Pages 11–12</b> · p. 4</span></div>
+  <h1>Neural control of endocrine secretion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two neural mechanisms <small>p11</small></h2>
+      <ul><li><span class="k">Neurosecretion</span>: neurons secrete hormones into the circulation.<ul><li>Hypothalamic neurons release hormones into vessels that reach the anterior pituitary.</li></ul></li><li>Direct <span class="k">autonomic innervation</span> of endocrine tissue couples CNS signals to hormone release.<ul><li>Examples: adrenal medulla, kidney, parathyroid gland, pancreatic islets.</li></ul></li></ul>
+      <h2>Hypothalamic output to the pituitary <small>p12</small></h2>
+      <ul><li>Direct nervous control of the adrenal medulla → epinephrine and norepinephrine.</li><li>Direct release of hormones from hypothalamic neurons into the <span class="k">posterior pituitary</span>: ADH to the kidneys, oxytocin to uterus and mammary glands.</li><li>Indirect control through regulatory hormones → anterior pituitary → ACTH, TSH, GH, PRL, FSH, LH, MSH.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the special characteristic of neuroendocrine signaling that distinguishes it from conventional synapse and endocrine signaling through the bloodstream? <span class="src">AC80</span>
+        <div class="opts"><span>1. Endocrine gland secretes signal molecules that transport through blood vessels to the effector organs.</span><span>2. Neurons secrete signal molecules which diffuse across synaptic clefts to another cell.</span><span>3. Neurons secrete signaling molecules through the bloodstream, which then enhance their action at the effector organs.</span><span>4. Endocrine gland secretes signal molecules that transport through the lymphatic duct, then return back to the systemic circulation via jugular vein.</span><span>5. Neurons propagate the action potential through nodes of Ranvier, then transmit signal to the effector organs.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 3</b> Neurosecretion: neurons secrete signalling molecules into the circulation (p11). Option 2 describes a synapse; option 1 ordinary endocrine signalling.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 4 of 27</span><span><b>Pages 13–15</b> · p. 5</span></div>
+  <h1>Hypothalamus, pituitary and the portal circulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hypothalamus <small>p13</small></h2>
+      <ul><li>Major integrating link between nervous and endocrine systems; controls the sleep-wake cycle, fluid homeostasis, thermoregulation and energy expenditure.</li></ul>
+      <h2>Pituitary and posterior route <small>p13–14</small></h2>
+      <ul><li>The pituitary has an adenohypophysis and a neurohypophysis, joined to the hypothalamus by a stalk.</li><li><span class="k">Magnocellular</span> neurons of the paraventricular nucleus (PVH) and supraoptic nucleus (SON) send axon terminals directly to the posterior lobe.</li></ul>
+      <h2>Anterior route <small>p15</small></h2>
+      <ul><li><span class="k">Parvicellular</span> neurons end on capillaries in the median eminence at the base of the hypothalamus.</li><li>These capillaries drain into the <span class="k">portal capillary plexus</span>, which carries the hormones to the anterior lobe.</li><li>Hypothalamic releasing or inhibiting hormones control the tropic hormones of the anterior pituitary.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hypothalamic neurons release their hormones directly into the posterior lobe? <span class="src">Check</span></li>
+      <li>How do hormones from parvicellular neurons reach the anterior lobe? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Magnocellular neurons of the paraventricular and supraoptic nuclei (p13).</p>
+    <p><b>2.</b> Through capillaries in the median eminence that drain into the portal capillary plexus (p15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 5 of 27</span><span><b>Pages 16–17</b> · p. 6</span></div>
+  <h1>Amino acid derivative hormones and catecholamine synthesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Amino acid derivatives <small>p16</small></h2>
+      <ul><li>From tyrosine: T3, T4, epinephrine and norepinephrine.</li><li>From <span class="k">tryptophan</span>: serotonin and <span class="k">melatonin</span>.</li></ul>
+      <h2>Steps of the pathway <small>p17</small></h2>
+      <ul><li>Phenylalanine → tyrosine by ⟨phenylalanine hydroxylase⟩ (needs BH<sub>4</sub>).</li><li>Tyrosine → dopa by <span class="k">⟨tyrosine hydroxylase⟩</span>.</li><li>Dopa → dopamine by <span class="k">⟨dopa decarboxylase⟩</span>, which needs PLP and releases CO<sub>2</sub>.</li><li>Dopamine → norepinephrine by ⟨dopamine β-hydroxylase⟩, which needs Cu<sup>2+</sup> and vitamin C.</li><li>Norepinephrine → epinephrine by <span class="k">⟨phenylethanolamine N-methyltransferase⟩</span>, using S-adenosylmethionine.</li></ul>
+      <h2>Where it runs <small>p17</small></h2>
+      <ul><li>Neurons carry the pathway as far as norepinephrine.</li><li>The <span class="k">adrenal medulla</span> goes on to epinephrine.</li><li>In melanocytes, tyrosine → dopa → melanins; blocks are marked as <span class="k">albinism</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which amino acid is melatonin derived from? <span class="src">AC81</span>
+        <div class="opts"><span>A. Tyrosine</span><span>B. Tryptrophan</span><span>C. phenylalanine</span><span>D. Aspartate</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Tryptophan is the precursor of serotonin and melatonin (p16); tyrosine gives T3, T4, epinephrine and norepinephrine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 6 of 27</span><span><b>Pages 18–19</b> · p. 7</span></div>
+  <h1>Peptide, protein and steroid hormone structures</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Small peptide and protein hormones <small>p18</small></h2>
+      <ul><li>Examples: oxytocin (small peptide) and FSH (protein).</li><li>Oxytocin has two Cys residues linked by a <span class="k">disulfide bond</span>; a ribbon structure of a protein marks such a bond too.</li></ul>
+      <h2>Steroid hormone classes by carbon number <small>p19</small></h2>
+      <ul><li><span class="k">Progestins</span> (C21): progesterone, 17-hydroxyprogesterone.</li><li><span class="k">Androgens</span> (C19): testosterone, dihydrotestosterone, dehydroepiandrosterone, androstenedione.</li><li><span class="k">Estrogens</span> (C18): estrone (E1), estradiol (E2), estriol (E3).</li><li>Glucocorticoid (C21): cortisol. Mineralocorticoid (C21): aldosterone.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which steroid class has 18 carbons, and which three hormones belong to it? <span class="src">Check</span></li>
+      <li>Which hormone classes are C21 steroids? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Estrogens: estrone (E1), estradiol (E2) and estriol (E3) (p19).</p>
+    <p><b>2.</b> Progestins, the glucocorticoid cortisol and the mineralocorticoid aldosterone (p19).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 7 of 27</span><span><b>Pages 20–22</b> · p. 8</span></div>
+  <h1>Peptide hormone synthesis, storage and release</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Synthesis in the ER <small>p20–21</small></h2>
+      <ul><li>mRNA on ribosomes → <span class="k">preprohormone</span>, steered into the ER lumen by a <span class="k">signal sequence</span> (12-30 hydrophobic amino acids).</li><li>ER enzymes cut it off → inactive prohormone.</li><li>{Glycosylation} begins in the ER (TSH, FSH, LH); final processing is in secretory granules.</li></ul>
+      <h2>Golgi and vesicles <small>p20–21</small></h2>
+      <ul><li>The prohormone passes through the Golgi complex; enzymes in secretory vesicles cut it into active peptides plus fragments.</li><li>GH and PRL are ready for secretion at the vesicle, whereas ACTH is still a <span class="k">precursor</span> there.</li><li>Hypothalamic releasing and inhibiting hormones (TRH, GnRH, GHRH, GHIH, CRH) are cleaved from prohormones; <span class="k">PRIH</span> is the exception.</li></ul>
+      <h2>Release <small>p22</small></h2>
+      <ul><li>Stored hormone leaves by {exocytosis}: vesicle recruitment, docking, fusion into a secretory pore, then retrieval of vesicle membrane by endocytosis.</li><li>Most circulate at low concentrations, unbound to transport proteins.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Hypothalamus ใช้สารตั้งต้นใดในการสร้าง ฮอร์โมน <span class="gloss">(Which precursor does the hypothalamus use to make its hormones?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Amino acid</span><span>B. Cholesterol</span><span>C. Pregnenolone</span><span>D. Arachidonic acid</span><span>E. N-acetyl glucosamine</span></div></li>
+      <li>Somatotropin สร้างที่ไหน <span class="gloss">(Where is somatotropin made?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Nucleus</span><span>B. RER</span><span>C. Vesicle</span><span>D. Axon terminal</span><span>E. Synaptic vesicle</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Hypothalamic releasing and inhibiting hormones are peptides cleaved from prohormones, so amino acids are the precursors (p21).</p>
+    <p><b>2. B</b> Peptide hormones are made on ribosomes of the rough ER, the signal sequence steering the chain into the lumen (p20–21); vesicles only store them.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 8 of 27</span><span><b>Pages 23–24</b> · p. 9</span></div>
+  <h1>Transport proteins, prohormones and vitamin D hormone synthesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Transport proteins <small>p23</small></h2>
+      <ul><li>Polypeptide hormones and epinephrine are hydrophilic.</li><li>Steroid and thyroid hormones are nearly insoluble in water and need transport proteins:<ul><li>thyroxine-binding globulin (TBG); sex hormone-binding globulin (SHBG); corticosteroid-binding globulin (CBG, transcortin); albumin</li></ul></li><li>Binding proteins raise solubility, regulate stability and act as a hormone <span class="k">reservoir</span>.</li></ul>
+      <h2>Activation <small>p23</small></h2>
+      <ul><li>Insulin is fully active when released.</li><li>T4 leaves the thyroid as a <span class="k">prohormone</span> and is activated in target cells.</li></ul>
+      <h2>Vitamin D hormone <small>p24</small></h2>
+      <ul><li>Skin, with UV light: 7-dehydrocholesterol → cholecalciferol.</li><li>Liver: cholecalciferol → <span class="k">25-hydroxycholecalciferol</span>.</li><li>Kidney, with parathyroid hormone: → 1,25-dihydroxycholecalciferol (calcitriol).</li><li>Calcitriol acts on intestinal epithelial cells for calcium absorption and on osteocytes to release bone calcium into the blood.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where is the second hydroxy group added in vitamin D hormone synthesis, and what is present? <span class="src">Check</span></li>
+      <li>Name two transport proteins for steroid and thyroid hormones. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> In the kidney, in the presence of parathyroid hormone, giving 1,25-dihydroxycholecalciferol (p24).</p>
+    <p><b>2.</b> Any two of TBG, SHBG, CBG (transcortin) and albumin (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 9 of 27</span><span><b>Pages 25–26</b> · p. 10</span></div>
+  <h1>Hormone receptor families</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptor classes <small>p25</small></h2>
+      <ul><li>Two classes: cell-surface receptors and <span class="k">intracellular receptors</span> (nuclear receptor superfamily).</li><li>A receptor is a protein that binds its ligand specifically, at 10<sup>-9</sup> to 10<sup>-12</sup> M.</li></ul>
+      <h2>Cell-surface families and pathways <small>p25</small></h2>
+      <ul><li>Cytokine, GH and PRL receptors → <span class="k">{JAK/STAT}</span>.</li><li>G protein-coupled receptors → G protein, ⟨PKA⟩, ⟨PKC⟩.</li><li>Insulin and IGF-I receptors (tyrosine kinase) → <span class="k">{Ras/Raf MAPK}</span>; growth factor receptors (tyrosine kinase) → the same route.</li><li>Activin, MIS, BMP and TGF-β receptors (serine kinase) → <span class="k">Smads</span>.</li></ul>
+      <h2>TGF-β receptor <small>p26</small></h2>
+      <ul><li>Receptor with intrinsic serine/threonine kinase (RSTK); ligand binding leads to heterodimer formation.</li><li>TGF-β controls cell proliferation and differentiation.</li><li>Type-II receptor phosphorylates type-I receptor → Smad2 or Smad3 → oligomer with Smad4 → nucleus → target gene transcription.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the characteristic action of IGF-1? <span class="src">AC80</span>
+        <div class="opts"><span>1. Membrane-soluble hormone - interacting with nuclear receptor</span><span>2. Membrane-soluble hormone - interacting with cytoplasmic receptor</span><span>3. Cell surface receptor - binding hormone activating G protein</span><span>4. Cell surface receptor - binding hormone activating kinase cascades</span><span>5. Cell surface receptor - binding hormone activating cytokine receptor</span></div></li>
+      <li>ข้อใดจับคู่ถูกต้อง <span class="gloss">(Which pairing is correct?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Growth hormone : Cytokine receptor</span><span>B. IGF : GPCR</span><span>C. Insulin : Cytokine receptor</span><span>D. EPO : nuclear receptor</span><span>E. Leptin : Growth factor receptor</span></div></li>
+      <li>อะไรเป็น kinase ของ growth hormone <span class="gloss">(Which kinase belongs to growth hormone?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. PK</span><span>B. PFK II</span><span>C. MAPK</span><span>D. Janus kinase</span><span>E. Tyrosine kinase</span></div></li>
+      <li>Which of the following is the receptor of growth hormone? <span class="src">AC70</span>
+        <div class="opts"><span>A. Gi couple receptor</span><span>B. Gs couple receptor</span><span>C. Cytoplasmic nuclear receptor</span><span>D. JAK/STAT involving type-tyrosine kinase</span><span>E. Autophosphorylation involving type- tyrosine kinase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 4</b> IGF-1 acts through a tyrosine kinase receptor and kinase cascades (Ras/Raf MAPK, p25). Option 3 is the GPCR route.</p>
+    <p><b>2. A</b> GH uses a cytokine receptor (p25, p42). IGF and insulin use tyrosine kinase receptors, so options B and C are wrong.</p>
+    <p><b>3. D</b> The GH receptor is a cytokine receptor that signals through Janus kinase (JAK) and STAT (p25).</p>
+    <p><b>4. D</b> GH uses a cytokine receptor with JAK/STAT (p25), not autophosphorylation by an intrinsic tyrosine kinase. Recall note: the MDCU70 key picks E, but the lecture supports D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 9 of 27 (continued)</span><span><b>Pages 25–26</b> · p. 11</span></div>
+  <h1>Topic 9 (continued)</h1>
+  <div class="body">
+    <div class="concept"><p class="meta">Extra past-paper items for Topic 9: hormone receptor families (pages 25–26).</p></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ฮอร์โมนใดไม่ต้องออกฤทธิ์ผ่าน G protein <span class="gloss">(Which hormone does not need to act through a G protein?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. TSH</span><span>B. FSH</span><span>C. Somatostatin</span><span>D. Corticosterone</span><span>E. Growth hormone</span></div></li>
+      <li>ฮอร์โมนใดใช้ tyrosine kinase receptor <span class="gloss">(Which hormone uses a tyrosine kinase receptor?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. GH</span><span>B. ADH</span><span>C. CRH</span><span>D. GnRH</span><span>E. Dopamine</span></div></li>
+      <li>Which hormone/ growth factor is not affected by an alteration of STAT protein? <span class="src">AC74</span>
+        <div class="opts"><span>A. Prolactin</span><span>B. Lactogen</span><span>C. Growth factor</span><span>D. Erythropoietin</span><span>E. Colony stimulating factor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> GH uses a cytokine receptor (JAK/STAT, p25). TSH, FSH and somatostatin act through GPCRs. Recall note: corticosterone (D), a steroid on an intracellular receptor, also needs no G protein.</p>
+    <p><b>2. A</b> Answer uncertain: no option is marked. GH is closest, since JAK is a cytoplasmic tyrosine kinase (p54); ADH, CRH, GnRH and dopamine use GPCRs. Recall note: the recalled key marks no option (annotator wrote 'no choice ?').</p>
+    <p><b>3. C</b> Growth factors use receptor tyrosine kinases (Ras/Raf MAPK, p25), not JAK/STAT. Prolactin uses JAK/STAT; lactogen, EPO and CSF are not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 10 of 27</span><span><b>Pages 28–29</b> · p. 12</span></div>
+  <h1>Hypothalamic-pituitary-thyroid axis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hypothalamic hormone <small>p28</small></h2>
+      <ul><li><span class="k">TRH</span>: (pyro)Glu-His-(amidated)Pro.</li><li>TRH receptor: GPCR on thyrotrophs.</li></ul>
+      <h2>Anterior pituitary hormone <small>p28</small></h2>
+      <ul><li>TSH (thyrotropin) has α and β subunits of about 100 amino acids each.</li><li>TSH receptor: GPCR mainly in the thyroid, signalling through <span class="k">Gαs/cAMP</span> or Gαq/DAG and IP<sub>3</sub>.</li></ul>
+      <h2>Axis and feedback <small>p29</small></h2>
+      <ul><li>Hypothalamus → TRH (+) → anterior pituitary → TSH (+) → thyroid → T4 and T3 → increased metabolism.</li><li>T4 and T3 give <span class="k">negative feedback</span> on both the hypothalamus and the anterior pituitary.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hormones give negative feedback in the HPT axis, and at which two sites? <span class="src">Check</span></li>
+      <li>Which G protein pathways carry TSH receptor signalling? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> T4 and T3, on the hypothalamus and the anterior pituitary (p29).</p>
+    <p><b>2.</b> Gαs/cAMP, or Gαq/DAG and IP3 (p28).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 11 of 27</span><span><b>Pages 30–32</b> · p. 13</span></div>
+  <h1>Hypothalamic-pituitary-gonadal axis and GnRH</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>GnRH <small>p30–31</small></h2>
+      <ul><li>GnRH has an N-terminal pyroglutamate and a C-terminal amidated glycine.</li><li>GnRH receptor: GPCR on gonadotrophs, brain and other tissues, signalling through <span class="k">DAG/IP3/PKC</span>.</li></ul>
+      <h2>LH and FSH <small>p30</small></h2>
+      <ul><li>Each has α and β subunits of about 100 amino acids.</li><li>Their receptor is a GPCR on the gonads, signalling through <span class="k">Gαs/cAMP</span>.</li><li>Target hormones: gonadal steroids (androgens, estrogens, progestins).</li></ul>
+      <h2>Male axis <small>p32</small></h2>
+      <ul><li>FSH acts on <span class="k">Sertoli cells</span> (inhibin, sperm); LH acts on <span class="k">Leydig cells</span> (testosterone).</li><li>The testis gives negative feedback to the hypothalamus and the anterior pituitary.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ประมาณว่า hormone regulate which one is correct. <span class="gloss">(Roughly: which statement about hormone regulation is correct?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. CRH acts on corticotroph by increasing intracellular Ca ion.</span><span>B. GnRH acts on gonadotrph by increasing intracellular Ca ion.</span><span>C. TRH acts on thyrotroph, increasing intracellular cAMP.</span><span>D. ADH acts on tubular cells in kidney by increasing intracellular Ca ion.</span><span>E. Somatostatin acts on somatotroph by increasing intracellular cAMP.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> GnRH signals through DAG/IP3/PKC (p30), and IP3 raises Ca²⁺ (not in the handout). Somatostatin uses Gαi (p40); ADH uses cAMP (p58).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 12 of 27</span><span><b>Pages 33–35</b> · p. 14</span></div>
+  <h1>Steroid hormone synthesis and aromatase</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Steroid hormone pathway; numbers as printed (1 desmolase, 2 3β-hydroxysteroid DH, 3 17α-hydroxylase / 17,20-lyase, 8 aromatase)</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  CHOL["Cholesterol"] -->|"1"| PREG["Pregnenolone"]
+  PREG -->|"2"| PROG["Progesterone"]
+  PREG -->|"3"| OHPREG["17-OH-pregnenolone"]
+  OHPREG -->|"3"| DHEA["DHEA"]
+  OHPREG -->|"2"| OHPROG["17-OH-progesterone"]
+  PROG -->|"3"| OHPROG
+  DHEA -->|"2"| ANDRO["Androstenedione"]
+  OHPROG -->|"3"| ANDRO
+  ANDRO -->|"8"| EST["Estrone"]
+  PROG -->|"4, 5, 6"| ALDO["Aldosterone"]
+  OHPROG -->|"4, 5"| CORT["Cortisol"]
+  class ALDO,CORT,EST dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin <small>p33</small></h2>
+      <ul><li>{Steroidogenesis} makes every steroid hormone from cholesterol.</li><li>Two groups result: <span class="k">sex steroids</span> (progestin, androgen, estrogen) and adrenal steroids (glucocorticoids, mineralocorticoids).</li></ul>
+      <h2>Enzymes of the pathway <small>p34</small></h2>
+      <ul><li>Step 1, <span class="k">⟨CYP450 scc⟩</span> (desmolase): cholesterol → pregnenolone.</li><li>Step 2, <span class="k">⟨3β-hydroxysteroid dehydrogenase⟩</span>: pregnenolone → progesterone; also 17-OH-pregnenolone → 17-OH-progesterone and DHEA → androstenedione.</li><li>Step 3, ⟨17α-hydroxylase / 17,20-lyase⟩: pregnenolone → 17-OH-pregnenolone → DHEA; progesterone → 17-OH-progesterone → androstenedione.</li></ul>
+      <h2>Estrogen synthesis <small>p34–35</small></h2>
+      <ul><li>Step 8, ⟨aromatase⟩: androstenedione → <span class="k">estrone</span> and testosterone → estradiol.</li><li>It runs {enolization} then four NADPH-dependent steps to the aromatic ring.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which numbered enzyme step converts cholesterol to pregnenolone, and what is the enzyme? <span class="src">Check</span></li>
+      <li>Which enzyme converts testosterone to estradiol? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Step 1, CYP450 scc (desmolase) (p34).</p>
+    <p><b>2.</b> Aromatase, step 8 (p34).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 13 of 27</span><span><b>Pages 36–37</b> · p. 15</span></div>
+  <h1>Steroid hormone action: cytoplasmic and nuclear receptor routes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Free and bound hormone <small>p36</small></h2>
+      <ul><li>Bound steroid hormone dissociates from steroid binding globulin to give free hormone, which enters the cell.</li></ul>
+      <h2>Cytoplasmic receptor route <small>p36–37</small></h2>
+      <ul><li>The receptor waits in the cytoplasm with a bound <span class="k">heat shock protein</span> (HSP).</li><li>Hormone binding releases HSP; the receptor dimerises, crosses the nuclear pore and binds the <span class="k">HRE</span> with a coactivator.</li><li>Then {transcription} → mRNA → {translation} → new protein → changed cell function.</li></ul>
+      <h2>Nuclear receptor route <small>p37</small></h2>
+      <ul><li>The receptor (TR with RXR) already sits on the HRE.</li><li>Without hormone a <span class="k">corepressor</span> is bound; hormone binding swaps it for a coactivator and RNA polymerase → transcription.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Heat shock protein 90 (HSP90) is attached to a certain receptor in the cytoplasm and then goes into the nucleus. What is this type of receptor? <span class="src">AC79</span>
+        <div class="opts"><span>A. Tyrosine kinase-coupled receptor</span><span>B. Ligand-gated ion channels</span><span>C. G-protein coupled receptor</span><span>D. Type I nuclear receptor</span><span>E. Type II nuclear receptor</span></div></li>
+      <li>How does heat shock protein work during estrogen signaling? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Bind to estrogen</span><span>B. Bind to estrogen receptor in nucleus</span><span>C. Facilitate binding of estrogen and its receptor</span><span>D. Bind to DNA binding protein of estrogen receptor</span><span>E. Facilitate binding of estrogen receptor and DNA domain</span></div></li>
+      <li>Hormone ที่มี LDL เป็น main source มี receptor ยังไง? <span class="src">AC78</span>
+        <div class="opts"><span>A. Nuclear receptor type I</span><span>B. Nuclear receptor type II</span><span>C. Thyroid main receptor</span><span>D. GPCR</span><span>E. Cytokine-like receptor</span></div></li>
+      <li>There is an observation that, at some levels, thyroid hormone can interfere with estrogen target gene expression in menopausal woman with breast cancer. Which of the following is the most likely possible mechanism? <span class="src">AC75</span>
+        <div class="opts"><span>A. Thyroid hormone interferes with the diffusion of estrogen into target cells.</span><span>B. Thyroid hormone competes with estrogen in binding to estrogen receptor.</span><span>C. Thyroid hormone inhibits the downstream signaling by estrogen binding receptor.</span><span>D. Thyroid hormone activates the downstream signaling by estrogen binding receptor.</span><span>E. Bound thyroid hormone receptor competes with estrogen receptor in binding to estrogen response element.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> A cytoplasmic receptor with bound heat shock protein that enters the nucleus is type I (p36–37; type naming not in the handout).</p>
+    <p><b>2. D</b> Heat shock protein stays on the inactive cytoplasmic receptor and is shed when hormone binds, so the receptor can reach DNA (p36–37). Recall note: option D is awkwardly worded; the lecture only shows HSP held on the receptor until hormone binds.</p>
+    <p><b>3. A</b> LDL supplies cholesterol for steroid hormones (p49), which use cytoplasmic receptors, called type I nuclear receptors (naming not in the handout).</p>
+    <p><b>4. E</b> Both receptors bind a hormone response element (HRE, p36–37), so bound thyroid hormone receptor can compete for the site. Option A is wrong.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 14 of 27</span><span><b>Pages 38–39</b> · p. 16</span></div>
+  <h1>Intracellular receptor domains and ligand-receptor pairs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptor domains <small>p38</small></h2>
+      <ul><li>An N-terminal transcription-activating domain, a <span class="k">DNA-binding</span> domain and a ligand-binding domain near the C-terminus.</li><li>The inactive receptor carries <span class="k">inhibitory proteins</span>.</li><li>Ligand binding recruits coactivator proteins; the receptor binds its response element → transcription of target genes.</li></ul>
+      <h2>Ligand and receptor pairs <small>p39</small></h2>
+      <ul><li>Classic hormones:<ul><li>Thyroid hormone: TR (α, β)</li><li>Estrogen: ER (α, β)</li><li>Testosterone: AR</li><li>Progesterone: PR</li><li>Aldosterone: <span class="k">MR</span></li><li>Cortisol: <span class="k">GR</span></li></ul></li><li>Vitamins:<ul><li>1,25-(OH)<sub>2</sub>-vitamin D<sub>3</sub>: VDR</li><li>All-trans-retinoic acid: retinoic acid receptor (α, β, γ)</li><li>9-cis-retinoic acid: <span class="k">retinoid X receptor</span> (RXR)</li></ul></li></ul>
+      <h2>Domain map <small>p39</small></h2>
+      <ul><li>Domain C: P box and dimerization; domain E: ligand-dependent activation, AF-2 helix 12, repression.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following helps a receptor binding to DNA receptor element? <span class="src">AC70 · AC72</span>
+        <div class="opts"><span>A. Type I Bla</span><span>B. Type II Src</span><span>C. Zinc-finger</span><span>D. Janus kinase</span><span>E. ATP synthase</span></div></li>
+      <li>The researcher wants to study the binding of a certain hormone to its receptor. Which compartment should be studied in order to select a receptor that is specific to that hormone? <span class="src">AC80</span>
+        <div class="opts"><span>1. Ligand-binding site domain</span><span>2. Gαs domain</span><span>3. Gαi domain</span><span>4. Gβγ complex</span><span>5. GPCR</span></div></li>
+      <li>จับคู่ hormone receptor <span class="gloss">(Match the hormone with its receptor.)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Insulin : GPCR</span><span>B. Epinephrine : tyrosine kinase</span><span>C. Estrogen : nuclear receptor</span><span>D. Triiodothyronine : growth factor receptor</span><span>E. Growth hormone : JAK STAT.</span></div></li>
+      <li>สารใดสามารถแย่งจับกับ thyroid hormone ได้ <span class="gloss">(Which substance can compete with thyroid hormone for binding?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Retinoic acid</span><span>B. IGF</span><span>C. Insulin</span><span>D. Prolactin</span><span>E. Parathyroid hormone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> DNA-binding domain binds the response element (p38–39); zinc-finger is not in the handout. JAK is a cytokine kinase.</p>
+    <p><b>2. 1</b> The ligand-binding domain recognises the hormone (p38–39). G protein subunits and the GPCR belong to cell-surface signalling.</p>
+    <p><b>3. C</b> Estrogen acts through the estrogen receptor, an intracellular receptor (p39). Triiodothyronine also uses an intracellular receptor, not a growth factor receptor. Recall note: option E (growth hormone, JAK/STAT, p25) also matches the lecture.</p>
+    <p><b>4. A</b> 9-cis-retinoic acid acts on RXR, the partner of thyroid hormone receptor on the response element (p37, p39). IGF, insulin, prolactin and PTH use cell-surface receptors.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 15 of 27</span><span><b>Pages 40–41</b> · p. 17</span></div>
+  <h1>GHRH and somatostatin on somatotrophs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>GHRH <small>p40–41</small></h2>
+      <ul><li>GHRH (somatocrinin) is a 44-amino-acid peptide (p41 prints 43) with an amidated C-terminal Leu.</li><li>Neurons of the arcuate nucleus release it; it reaches somatotrophs through long portal veins.</li><li>It makes somatotrophs synthesise and release <span class="k">GH</span>.</li></ul>
+      <h2>Somatostatin <small>p40–41</small></h2>
+      <ul><li>Somatostatin (GHIH, GIF) is a 14-amino-acid peptide cleaved from a precursor and released by periventricular cells.</li><li>It inhibits GH release, and also TSH and prolactin secretion.</li></ul>
+      <h2>Receptor signalling <small>p40–41</small></h2>
+      <ul><li>GHRH receptor: GPCR on somatotrophs, stimulatory G protein → ⟨adenylyl cyclase⟩ → <span class="k">cAMP</span> → PKA.</li><li>Somatostatin receptor: GPCR on somatotrophs, inhibitory <span class="k">Gαi</span>, blocks adenylyl cyclase.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following triggers a signaling pathway that is directly stimulated by action of the target cell with an inhibitor of cAMP phosphodiesterase? <span class="src">AC75</span>
+        <div class="opts"><span>A. GnRH</span><span>B. Insulin</span><span>C. Prolactin</span><span>D. Thyroxine</span><span>E. Somatocrinin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> A cAMP phosphodiesterase inhibitor raises cAMP (not in the handout); GHRH signals through a stimulatory G protein, adenylyl cyclase and cAMP (p41). GnRH uses DAG/IP3.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 16 of 27</span><span><b>Pages 42–44</b> · p. 18</span></div>
+  <h1>Growth hormone, IGF-1 and the growth plate</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Growth hormone <small>p42</small></h2>
+      <ul><li>GH (somatotropin) is a 191-amino-acid protein with 2 S-S bonds.</li><li>About half circulates bound to a protein; <span class="k">free GH</span> crosses capillary membranes readily.</li><li>Receptor: a member of the <span class="k">cytokine receptor</span> family on liver, muscle, bone and other tissues.</li></ul>
+      <h2>GH axis <small>p43</small></h2>
+      <ul><li>Hypothalamic GHRH (+) and somatostatin (-) control pulsatile GH release.</li><li>GH acts on the liver → IGF-1 (<span class="k">somatomedin</span>), carried bound to IGFBP-3 and ALS.</li><li>IGF-1 gives negative feedback to the hypothalamus and pituitary.</li></ul>
+      <h2>Effects on the growth plate <small>p44</small></h2>
+      <ul><li>GH: ↑ prechondrocyte recruitment and proliferation, ↑ IGF-1 synthesis.</li><li>IGF-1: ↑ chondrocyte division and differentiation, ↑ hypertrophy.</li><li>Thyroid hormone: ↑ differentiation and hypertrophy, ↓ proliferation.</li><li>Cortisol: ↓ proliferation, ↑ apoptosis, ↓ GH receptor and <span class="k">IGF-1 expression</span>.</li><li>Estradiol and testosterone: ↑ chondrocyte proliferation.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the target organ of Somatotropin which secretes somatomedin? <span class="src">AC80</span>
+        <div class="opts"><span>1. Liver</span><span>2. Muscle</span><span>3. Pituitary gland</span><span>4. Heart</span><span>5. Hypothalamus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> GH acts on the liver, which releases IGF-1 (somatomedin) (p42–43). The pituitary and hypothalamus receive IGF-1 feedback instead.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 17 of 27</span><span><b>Pages 45–46</b> · p. 19</span></div>
+  <h1>Prolactin and dopamine</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dopamine as the inhibitor <small>p45</small></h2>
+      <ul><li>Hypothalamic control of prolactin is <span class="k">inhibitory</span>: PRIH (PIF), which is dopamine.</li><li>Receptor: dopamine <span class="k">D2 receptor</span>, a GPCR on lactotrophs and in the CNS.</li><li>During lactation the inhibition is relieved and prolactin is released.</li><li>Dopamine also inhibits TSH and FSH/LH secretion.</li></ul>
+      <h2>Prolactin <small>p45–46</small></h2>
+      <ul><li>PRL is a 198-amino-acid protein.</li><li>Receptor: PRL receptor or GH receptor, cytokine receptor family members on the mammary gland and other tissues.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Is hypothalamic control of prolactin stimulatory or inhibitory, and which receptor mediates it? <span class="src">Check</span></li>
+      <li>Which other anterior pituitary hormones does dopamine inhibit? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Inhibitory; dopamine (PRIH) acts on the D2 receptor of lactotrophs (p45).</p>
+    <p><b>2.</b> TSH and FSH/LH (p45).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 18 of 27</span><span><b>Pages 47–49</b> · p. 20</span></div>
+  <h1>HPA axis, ACTH and its action on the adrenal cell</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hypothalamic and pituitary hormones <small>p47</small></h2>
+      <ul><li><span class="k">CRH</span> (about 40 amino acids): GPCR on corticotrophs, adrenal and ovary.</li><li>ACTH (about 40 amino acids) is cleaved from a precursor encoded by the {POMC} gene.</li><li>ACTH receptor: GPCR in the adrenal cortex; target hormone cortisol.</li></ul>
+      <h2>Control of the axis <small>p48</small></h2>
+      <ul><li>CRH-producing neurons are stimulated (+) by <span class="k">serotonin</span> and norepinephrine, and inhibited (-) by GABA and opioids.</li><li>CRH (+) → pituitary POMC cells → ACTH (+) → adrenal cortisol-producing cells; β-LPH and β-endorphin are released too.</li><li>Cortisol feeds back (-) on the hypothalamus and the pituitary.</li></ul>
+      <h2>ACTH in the adrenal cell <small>p49</small></h2>
+      <ul><li>ACTH → receptor → adenylyl cyclase → cAMP → protein kinase A.</li><li><span class="k">StAR</span> (steroid acute regulatory protein) brings cholesterol into the mitochondrion to ⟨P450scc⟩.</li><li>Then pregnenolone → 17-OH-pregnenolone → 17-OH-progesterone → 11-deoxycortisol → cortisol; cholesterol comes from esters and LDL receptors.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two neurotransmitters stimulate, and which two inhibit, CRH-producing neurons? <span class="src">Check</span></li>
+      <li>Which protein brings cholesterol into the mitochondrion in ACTH-stimulated cells? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Stimulate: serotonin (5-HT) and norepinephrine; inhibit: GABA and opioids (p48).</p>
+    <p><b>2.</b> StAR, steroid acute regulatory protein (p49).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 19 of 27</span><span><b>Pages 50</b> · p. 21</span></div>
+  <h1>Effects of excess cortisol</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Metabolic and body effects <small>p50</small></h2>
+      <ul><li>Carbohydrate and lipid metabolism: ↑ hepatic glycogen deposition, ↑ peripheral insulin resistance, ↑ <span class="k">gluconeogenesis</span>, ↑ free fatty acids; overall diabetogenic.</li><li>Adipose tissue: promotes <span class="k">visceral obesity</span>.</li><li>Cardiovascular and renal: salt and water retention, hypertension.</li><li>Bone: ↓ bone formation, ↓ bone mass and osteoporosis.</li><li>Skin and muscle: protein catabolism, collagen breakdown, skin thinning, muscular atrophy.</li></ul>
+      <h2>Other systems <small>p50</small></h2>
+      <ul><li>Immune system: anti-inflammatory action and immunosuppression.</li><li>Endocrine: ↓ LH, FSH, TSH release and ↓ <span class="k">GH secretion</span>; growth: ↓ linear growth.</li><li>Brain: depression, psychosis; eye: glaucoma; GI tract: peptic ulcerations.</li></ul>
+      <div class="aid">
+        <p>[USMLE] Hypertension, hyperglycaemia, central obesity, thin skin and osteoporosis in one patient point to cortisol excess (Cushing syndrome).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 10-year-old female presents with short stature and short 4th and 5th metacarpals. Lab investigations indicate low IGF-1. Which of the following hormones plays a role in suppressing the GH in this patient. <span class="src">AC80</span>
+        <div class="opts"><span>1. Glucocorticoid</span><span>2. Dopamine</span><span>3. Somatomedin C</span><span>4. Inhibin B</span><span>5. Somatotropin</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S1E16 “Heavy” (Cushing's disease): House and his team investigate Jessica Simms, an overweight ten-year-old who has a heart attack and whose mother insists they look past her weight to find the diagnosis.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Excess glucocorticoid lowers GH secretion and GH receptor and IGF-1 expression (p44, p50). Dopamine acts on prolactin, TSH and FSH/LH; IGF-1 is already low here.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 20 of 27</span><span><b>Pages 51–53</b> · p. 22</span></div>
+  <h1>POMC, MSH and opioid peptides</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>POMC processing <small>p51–52</small></h2>
+      <ul><li>{POMC} is made in the anterior pituitary and in CNS cells; tissue-specific processing gives different products.</li><li>Human corticotropes mainly secrete <span class="k">ACTH and β-lipotropin</span>; some β-endorphin may also be released.</li><li>In melanotropes of the intermediate lobe, ACTH is split into α-MSH and CLIP, and β-lipotropin into γ-lipotropin and β-endorphin.</li></ul>
+      <h2>MSH and ACTH <small>p53</small></h2>
+      <ul><li>ACTH can activate the MSH receptor because α-MSH matches the first <span class="k">13 amino acids</span> of ACTH.</li></ul>
+      <h2>Opioid peptides <small>p53</small></h2>
+      <ul><li>Endorphins act like opium: they kill pain or cause sleepiness.</li><li>The pituitary holds more β-endorphin than the hypothalamus.</li><li><span class="k">Enkephalin</span> was the first brain opioid peptide found, resembling morphine; Met-ENK is YGGFM and Leu-ENK is YGGFL.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>นักวิ่งวิ่งไปแล้วล้ม แต่ไม่เจ็บ การที่ไม่รู้สึกถึง pain perception เกิดจากฮอร์โมนอะไร (modified question) <span class="gloss">(A runner falls but feels no pain; which hormone causes the lack of pain perception? (modified question))</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Norepinephrine</span><span>B. Epinephrine</span><span>C. Cortisol</span><span>D. Dopamine</span><span>E. Endorphin</span></div></li>
+      <li>Which endogenous hormone act as morphine? <span class="src">AC73</span>
+        <div class="opts"><span>A. MSH</span><span>B. ACTH</span><span>C. POMC</span><span>D. Lipotropin</span><span>E. Enkephalin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Endorphins act like opium to kill pain (p53). Norepinephrine, epinephrine, cortisol and dopamine are not described as painkillers.</p>
+    <p><b>2. E</b> Enkephalin was the first brain opioid peptide found that resembles morphine (p53). MSH, ACTH, POMC and lipotropin are not described as morphine-like.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 21 of 27</span><span><b>Pages 54</b> · p. 23</span></div>
+  <h1>Receptor key concepts: kinase, cytokine and intracellular receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptors with kinase domains <small>p54</small></h2>
+      <ul><li>Ligand binding to RTK and RSTK causes <span class="k">dimerization</span>, which activates their kinase domain.</li></ul>
+      <h2>Cytokine receptors <small>p54</small></h2>
+      <ul><li>Cytokine receptors depend on cytoplasmic tyrosine kinases, for example <span class="k">Jak and Tyk</span>.</li></ul>
+      <h2>Steroid and thyroid hormone receptors <small>p54</small></h2>
+      <ul><li>Steroid and thyroid hormones bind intracellular receptors that alter control of <span class="k">transcription of specific genes</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>From the cytokine receptor, which of the following is found in the pathway? <span class="src">AC76</span>
+        <div class="opts"><span>A. JAK</span><span>B. MAP</span><span>C. Pyruvate kinase</span><span>D. PKA</span><span>E. PKC</span></div></li>
+      <li>A researcher is investigating hormones that act via nuclear hormone receptors. She has developed an assay to analyze the activity of these hormones by assessing mRNA levels of known downstream products in various tissues. What hormone can be studied by this technique? <span class="src">AC69</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Glucagon</span><span>C. Histamine</span><span>D. Norepinephrine</span><span>E. Thyroid hormone</span></div></li>
+      <li>Which of the following hormones acts via nuclear receptor? <span class="src">AC69</span>
+        <div class="opts"><span>A. Dopamine</span><span>B. Testosterone</span><span>C. Progesterone</span><span>D. Triiodothyronine</span><span>E. Mineralocorticoid</span></div></li>
+      <li>Thyroid hormone ใช้ receptor อะไร? <span class="src">AC72</span>
+        <div class="opts"><span>A. Interferon</span><span>B. GPCR</span><span>C. Intercellular</span><span>D. Serine/threonine kinase</span><span>E. Guanylate cyclase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Cytokine receptors depend on cytoplasmic tyrosine kinases such as Jak and Tyk (p54). MAP, PKA and PKC belong to other pathways; pyruvate kinase is metabolic.</p>
+    <p><b>2. E</b> Thyroid hormone changes transcription via an intracellular receptor (p54), so mRNA readouts track it; the others act at the cell surface (not in handout).</p>
+    <p><b>3. D</b> Triiodothyronine is the hormone shown on a nuclear receptor (TR/RXR on DNA, p37, p39); dopamine uses a GPCR. Recall note: testosterone, progesterone and mineralocorticoid also use intracellular receptors (p39); the key fits only the lecture's 'nuclear receptor' label.</p>
+    <p><b>4. C</b> Thyroid hormone binds an intracellular receptor (p39, p54); 'Intercellular' reads as a misprint of intracellular. A GPCR is not its receptor. Recall note: the recalled key says B (GPCR), but the lecture supports C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 22 of 27</span><span><b>Pages 55–57</b> · p. 24</span></div>
+  <h1>Oxytocin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Making and releasing <small>p55</small></h2>
+      <ul><li>Neurons of the paraventricular and supraoptic nuclei make oxytocin or ADH.</li><li>The hormone travels down the <span class="k">hypothalamic-hypophyseal tract</span>, is stored in axon terminals and is released into the blood when the neurons fire.</li></ul>
+      <h2>Oxytocin action <small>p56</small></h2>
+      <ul><li>A 9-amino-acid neurohormone that stimulates uterine contraction and milk ejection.</li><li>Receptor on uterine smooth muscle and myoepithelial cells of mammary alveoli: GPCR (Gq) → ⟨phospholipase Cβ⟩ → DAG and IP<sub>3</sub>.</li><li>Synthetic oxytocin is sometimes used to <span class="k">induce labor</span>.</li></ul>
+      <h2>Suckling reflex <small>p57</small></h2>
+      <ul><li>Nipple stimulation → afferent neurons → hypothalamus.</li><li>The posterior pituitary releases oxytocin for milk release; the anterior pituitary releases <span class="k">prolactin</span> for more milk production.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้หญิงอายุครรภ์ 39 สัปดาห์ มีปัญหาเกี่ยวกับ labor induction ควรให้ยาอะไร <span class="gloss">(A woman at 39 weeks of pregnancy has a problem with labor induction; which drug should be given?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Oxytocin</span><span>B. Desmopressin</span><span>C. Octreotide</span><span>D. Urofollitropin</span><span>E. Bromocriptine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Synthetic oxytocin is used to induce labor (p56). Desmopressin, octreotide and bromocriptine act on ADH-, GH- and prolactin-related pathways (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 23 of 27</span><span><b>Pages 58–60</b> · p. 25</span></div>
+  <h1>Antidiuretic hormone (vasopressin)</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>ADH action <small>p58</small></h2>
+      <ul><li>ADH (vasopressin, AVP) is a 9-amino-acid neurohormone that stimulates <span class="k">water reabsorption</span>.</li><li>One receptor subtype sits on the nephron collecting duct and signals through Gs → cAMP → PKA.</li><li>Release is controlled mainly by <span class="k">osmotic pressure</span>.</li></ul>
+      <h2>Control of release <small>p59</small></h2>
+      <ul><li>Stimulated by ↑ blood solute concentration or ↓ blood volume; also by pain, some drugs, low blood pressure.</li><li>Inhibited by adequate hydration and by alcohol.</li><li>ADH comes mostly from the supraoptic nucleus; oxytocin mostly from the paraventricular nucleus.</li></ul>
+      <h2>Oxytocin versus ADH <small>p60</small></h2>
+      <ul><li>Both are 9-amino-acid peptides with an S-S bridge and an amidated C-terminal Gly.</li><li>They differ at position <span class="k">3 and 8</span>: Ile and Leu in oxytocin, Phe and Arg in ADH.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which stimuli raise ADH release, and which inhibit it? <span class="src">Check</span></li>
+      <li>At which two amino acid positions do oxytocin and vasopressin differ? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Raised by ↑ blood solute concentration and ↓ blood volume; inhibited by adequate hydration and alcohol (p59).</p>
+    <p><b>2.</b> Positions 3 and 8: Ile/Phe and Leu/Arg (p60).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 24 of 27</span><span><b>Pages 61–62</b> · p. 26</span></div>
+  <h1>Pineal gland, melatonin and serotonin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Melatonin secretion <small>p61</small></h2>
+      <ul><li>Pinealocytes secrete melatonin in a <span class="k">diurnal rhythm</span>: stimulation at night, inhibition by day.</li><li>There is no storage mechanism for melatonin.</li><li>Receptors MT1 (pituitary) and MT2 (retina) are both GPCRs.</li><li>Route: retinohypothalamic tract → suprachiasmatic nucleus → superior cervical ganglion → sympathetic neurons → pineal gland.</li></ul>
+      <h2>Control by darkness <small>p62</small></h2>
+      <ul><li>Lack of light → norepinephrine release → β-adrenergic receptor on the pinealocyte; CREs sit in the promoter of <span class="k">⟨AANAT⟩</span>.</li></ul>
+      <h2>Serotonin and melatonin synthesis <small>p62</small></h2>
+      <ul><li>Tryptophan → 5-hydroxytryptophan by ⟨tryptophan hydroxylase⟩.</li><li>5-Hydroxytryptophan → serotonin by ⟨dopa decarboxylase⟩.</li><li>Serotonin → N-acetylserotonin by <span class="k">⟨AANAT⟩</span>, then a SAM-dependent step → melatonin.</li><li>Serotonin → 5-hydroxyindoleacetaldehyde by ⟨MAO-A⟩ → <span class="k">5-hydroxyindoleacetic acid</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient is prescribed an anti-anxiety drug which is a selective serotonin reuptake inhibitor. Which of the following substances is low before the drug is given? <span class="src">AC76</span>
+        <div class="opts"><span>A. HIAA</span><span>B. HVA</span><span>C. VMA</span><span>D. Metanephrine</span><span>E. 3-methoxy-4-hydroxyphenylglycol</span></div></li>
+      <li>A patient was diagnosed with depression disorder. He was prescribed a selective serotonin reuptake inhibitor (SSRI) to alleviate his symptoms. What substance is elevated in urine examination in this patient after the drug is given? <span class="src">AC80</span>
+        <div class="opts"><span>1. Metanephrine</span><span>2. Homovanillic Acid</span><span>3. Vanillylmandelic acid</span><span>4. 5-hydroxyindoleacetic acid</span><span>5. 3-methoxy-4-hydroxyphenyl ethylene glycol</span></div></li>
+      <li>A patient has depression with low serotonin levels. Which of the following metabolites would also most likely be decreased? Is the patient treated with selective serotonin reuptake inhibitors (SSRIs)? <span class="src">AC81</span>
+        <div class="opts"><span>A. HVA</span><span>B. VMA</span><span>C. Norepinephrine</span><span>D. Dopamine</span><span>E. HIAA</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> 5-HIAA is the end product of serotonin breakdown (p62), so it is low when serotonin is low. The others come from catecholamines (p65).</p>
+    <p><b>2. 4</b> 5-hydroxyindoleacetic acid is the serotonin metabolite (p62); metanephrine, HVA, VMA and MHPG are catecholamine products (p65). The SSRI effect is not in the handout. Recall note: the lecture teaches only that 5-HIAA is the serotonin metabolite.</p>
+    <p><b>3. E</b> HIAA is the serotonin breakdown product (p62), so it falls when serotonin is low. HVA, VMA and dopamine belong to catecholamine pathways (p17, p65).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 25 of 27</span><span><b>Pages 63–65</b> · p. 27</span></div>
+  <h1>Hormone inactivation and degradation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Peptide hormones <small>p63–64</small></h2>
+      <ul><li>Most peptide hormones have half-lives of 10 minutes or less; thyroid hormone lasts <span class="k">days</span>.</li><li>Main route: binding to a cell-surface receptor, then {endocytosis} and degradation in the cell.</li><li>Clathrin-coated pit → vesicle → endosome; acidification dissociates ligand from receptor, and receptors recycle.</li><li>The <span class="k">lysosome</span> fuses with the endocytotic vesicles.</li></ul>
+      <h2>Catecholamines <small>p65</small></h2>
+      <ul><li>Norepinephrine and epinephrine are broken down by ⟨MAO⟩ and ⟨COMT⟩, with alcohol dehydrogenase and aldehyde oxidase, to <span class="k">VMA</span>.</li><li>Intermediates include normetanephrine, metanephrine and MHPG.</li></ul>
+      <h2>Dopamine <small>p65</small></h2>
+      <ul><li>Dopamine → DOPAC (⟨MAO⟩ and aldehyde dehydrogenase) → <span class="k">HVA</span> (⟨COMT⟩).</li><li>Or dopamine → 3-methoxytyramine (COMT) → HVA (MAO and aldehyde dehydrogenase).</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the mechanism of somatostatin receptor down-regulation? <span class="src">AC79</span>
+        <div class="opts"><span>A. Activation of GTPase activity of G protein</span><span>B. Ligand-mediated endocytosis</span><span>C. Activation of inhibitory G protein</span><span>D. Negative feedback from downstream molecules</span><span>E. Dephosphorylation of tyrosine kinase receptor</span></div></li>
+      <li>ผู้ชายเป็นพาร์กินสัน มีอะไรในurineต่ำ <span class="gloss">(A man with Parkinson disease: which substance is low in his urine?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. VMA</span><span>B. HVA</span><span>C. Pregnenolone</span><span>D. Dehydroepiandrosterone (DHEA)</span><span>E. 3-Methoxy-4-hydroxyphenylglycol (MHPG)</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Ligand binding triggers receptor-mediated endocytosis, which pulls receptors off the cell surface (p63–64). Recall note: the long key remarks that D might also be accepted.</p>
+    <p><b>2. B</b> HVA is the dopamine end product (p65); Parkinson disease as dopamine deficiency is not in the handout. VMA and MHPG come from norepinephrine and epinephrine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 26 of 27</span><span><b>Pages 66–68</b> · p. 28</span></div>
+  <h1>Measuring hormones: free hormone, specimens and secretion patterns</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What to measure <small>p66</small></h2>
+      <ul><li>Biological responses follow the free hormone reaching <span class="k">target cells</span>, not the total in the bloodstream.</li></ul>
+      <h2>Specimens <small>p66</small></h2>
+      <ul><li>Whole blood, plasma, serum.</li><li><span class="k">Urine</span> holds active hormones and also their metabolites.</li><li>Saliva correlates with blood for some hormones, such as cortisol and progesterone.</li></ul>
+      <h2>Secretion patterns <small>p67–68</small></h2>
+      <ul><li>Secretion may be <span class="k">circadian</span> (24 h), pulsatile (hourly) or episodic.</li><li>Plotted examples: LH pulses hourly, testosterone follows a 24-hour rhythm, prolactin rises with suckling.</li><li>Serial measurements may be needed before hyper- or hypofunction is confirmed.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why is free hormone measured rather than the total circulating hormone? <span class="src">Check</span></li>
+      <li>Name the three patterns of hormone secretion. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Biological responses relate to the free hormone that reaches target cells (p66).</p>
+    <p><b>2.</b> Circadian, pulsatile and episodic (p67).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Topic 27 of 27</span><span><b>Pages 69–71</b> · p. 29</span></div>
+  <h1>Immunoassays for hormones: RIA and ELISA</h1>
+  <div class="slides">
+    <figure class="slide" data-page="69"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+    <figure class="slide" data-page="70"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="02-biochemistry-of-hormones-2-handoutPM-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Radioimmunoassay <small>p69</small></h2>
+      <ul><li>{Competitive binding}: labelled hormone competes with sample hormone for a <span class="k">limited amount</span> of antibody.</li><li>More hormone in the sample → less labelled hormone in the H-Ab complex → lower bound/free (B/F) ratio.</li><li>A standard curve converts the B/F ratio into hormone concentration.</li><li>The lecture asks for the major limitation of the assay but prints no answer.</li></ul>
+      <h2>ELISA <small>p70</small></h2>
+      <ul><li>Sandwich ELISA: a <span class="k">capture antibody</span> on the plate holds the target protein and a detection antibody binds it.</li><li><span class="k">HRP</span>, the reporter enzyme, sits on an HRP-linked antibody bound to the detection antibody; TMB substrate gives the colour.</li></ul>
+      <h2>Assay request form <small>p71</small></h2>
+      <ul><li>Four parts: patient identification, sample type, specific advice, and the specific test(s) to select.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the followings can be used to determine hormonal activity? <span class="src">AC70</span>
+        <div class="opts"><span>A. ELISA</span><span>B. RT-PCR</span><span>C. Western blot</span><span>D. Southern blot</span><span>E. Real time PCR</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Answer uncertain: the keys disagree. The lecture teaches RIA and ELISA for hormone concentration (p69–70), not for hormone activity. Recall note: the compiled key says E (real-time PCR); the MDCU70 key says A (ELISA).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Summary 1</span><span><b>Pages 4–26</b> · p. 30</span></div>
+  <h1>Summary 1: chemistry, synthesis and receptors</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Hormones and chemical classes <small>p4–19</small></h2>
+      <ul><li>A hormone is released into the blood and acts on <span class="k">target cells</span>.</li><li>Tyrosine gives T3, T4, epinephrine and norepinephrine; <span class="k">tryptophan</span> gives serotonin and melatonin.</li><li>Steroid classes by carbons: progestins C21, androgens C19, estrogens C18, cortisol and aldosterone C21.</li></ul>
+      <h2>Peptide synthesis and transport <small>p20–24</small></h2>
+      <ul><li>Peptide hormones: preprohormone → prohormone in the ER → active peptide in secretory vesicles → {exocytosis}.</li><li>Steroid and thyroid hormones need transport proteins (TBG, SHBG, CBG, albumin).</li><li>Vitamin D hormone: liver adds the 25-hydroxyl, then the <span class="k">kidney</span>, with PTH, adds the 1-hydroxyl.</li></ul>
+      <h2>Receptors <small>p25–26</small></h2>
+      <ul><li>Cytokine, GH and PRL receptors use <span class="k">{JAK/STAT}</span>; insulin and IGF-I receptors use kinase activity → Ras/Raf MAPK.</li><li>TGF-β receptors have serine kinase activity and signal through Smads.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Which enzyme turns tyrosine into dopa, and which turns norepinephrine into epinephrine? <span class="src">Check</span></li>
+      <li>A hormone is insoluble in water. How does it travel in blood, and why does that help? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Tyrosine hydroxylase; phenylethanolamine N-methyltransferase (p17).</p>
+    <p><b>2.</b> Bound to a transport protein; this raises solubility, stabilises it and forms a reservoir (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones II · Summary 2</span><span><b>Pages 28–71</b> · p. 31</span></div>
+  <h1>Summary 2: axes, steroid action and the fate of hormones</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Axes <small>p28–50</small></h2>
+      <ul><li>HPT: TRH → TSH → T4 and T3, with <span class="k">negative feedback</span> on hypothalamus and pituitary.</li><li>HPG: GnRH → LH and FSH → gonadal steroids. HPA: CRH → ACTH → cortisol.</li><li>GHRH (+) and somatostatin (-) control GH, which makes IGF-1 in the liver; dopamine inhibits prolactin.</li></ul>
+      <h2>Steroids <small>p33–39</small></h2>
+      <ul><li>⟨CYP450 scc⟩ (desmolase) makes pregnenolone from cholesterol; ⟨aromatase⟩ makes estrogens from androgens.</li><li>Steroid receptors wait with <span class="k">heat shock protein</span> and bind the HRE after hormone binding.</li></ul>
+      <h2>Posterior pituitary and fate <small>p55–71</small></h2>
+      <ul><li>Oxytocin and ADH are made in hypothalamic neurons and stored in the posterior pituitary.</li><li>Peptide hormones are removed by receptor-mediated {endocytosis} and lysosomes.</li><li>Biological response follows the <span class="k">free hormone</span>; RIA and ELISA measure hormone concentration.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Which protein brings cholesterol into the mitochondrion in ACTH-stimulated adrenal cells? <span class="src">Check</span></li>
+      <li>Why is a hormone with a half-life of days, such as thyroid hormone, different from most peptide hormones? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> StAR, steroid acute regulatory protein (p49).</p>
+    <p><b>2.</b> Most peptide hormones last 10 minutes or less because receptor binding and endocytosis degrade them (p63).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

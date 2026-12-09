@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 4–5 wrap-up · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<!-- built from template -->
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Case 4–5 wrap-up</h1>
+  <p class="meta">Assoc. Prof. Kasiphak Kaikaew, MD, PhD (Case 4); Asst. Prof. Kasiphak Kaikaew, MD, PhD (Case 5); Department of Physiology, MDCU</p>
+  <p class="meta">Source: 200369 Case 4-5 Wrap-Up.pdf (33 pages)</p>
+  <p class="meta">16 topics · 7 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/16-case-4-5-wrap-up-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m1 0h3m3 0h5m1 0h1m2 0h1m1 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h1m4 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m3 0h4m2 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h5m2 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h4m3 0h1m4 0h2m3 0h2m-29 1h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m-34 1h2m5 0h8m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-36 1h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m2 0h7m-33 1h1m4 0h1m1 0h1m1 0h2m2 0h1m2 0h3m1 0h1m1 0h3m2 0h3m2 0h1m-34 1h1m3 0h2m2 0h1m1 0h2m1 0h1m2 0h3m3 0h5m1 0h2m1 0h5m-36 1h2m1 0h2m4 0h2m2 0h6m1 0h1m2 0h1m1 0h8m2 0h1m-37 1h2m2 0h6m1 0h2m3 0h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h2m-35 1h1m5 0h1m2 0h1m2 0h4m1 0h4m6 0h2m1 0h2m3 0h1m-37 1h2m3 0h2m1 0h1m1 0h1m5 0h1m1 0h6m1 0h1m1 0h2m4 0h2m-35 1h1m4 0h1m3 0h1m1 0h1m4 0h1m2 0h5m3 0h2m1 0h1m2 0h1m1 0h2m-37 1h1m3 0h4m1 0h8m1 0h1m3 0h1m1 0h1m2 0h2m1 0h3m1 0h3m-36 1h2m1 0h2m1 0h1m1 0h2m2 0h2m2 0h2m1 0h1m2 0h1m4 0h1m3 0h1m2 0h1m-36 1h1m2 0h2m1 0h1m6 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h4m1 0h3m2 0h1m-35 1h1m4 0h2m1 0h2m1 0h1m2 0h6m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m-35 1h1m1 0h4m1 0h1m1 0h2m1 0h2m2 0h2m3 0h3m1 0h1m1 0h1m2 0h1m-30 1h4m1 0h1m5 0h3m2 0h3m1 0h1m2 0h2m2 0h1m2 0h4m-36 1h1m1 0h1m1 0h4m1 0h2m1 0h1m4 0h1m2 0h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h3m-32 1h1m2 0h1m1 0h2m1 0h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h4m2 0h2m-36 1h1m4 0h5m2 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h3m2 0h3m-36 1h1m4 0h1m1 0h1m2 0h3m3 0h1m3 0h3m4 0h3m1 0h3m2 0h1m-35 1h2m1 0h4m1 0h1m4 0h1m2 0h1m1 0h4m1 0h2m1 0h8m-28 1h2m3 0h3m1 0h1m2 0h6m1 0h2m3 0h1m1 0h3m-37 1h7m1 0h3m4 0h2m3 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m3 0h1m3 0h2m2 0h1m3 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m3 0h5m4 0h1m1 0h1m1 0h1m-35 1h1m5 0h1m5 0h1m1 0h1m1 0h1m2 0h2m3 0h2m1 0h1m1 0h4m1 0h1m-35 1h7m1 0h1m4 0h3m1 0h1m5 0h5m1 0h2m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Case 4: history, symptoms and examination</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Signs, problem list and two terms: thyrotoxicosis and hyperthyroidism</td><td>5–7</td><td>3</td></tr>
+    <tr><td>3</td><td>Thyroid function tests: case results and TSH control</td><td>8–9</td><td>4</td></tr>
+    <tr><td>4</td><td>Reading thyroid function test patterns</td><td>10</td><td>5</td></tr>
+    <tr><td>5</td><td>How excess T4 and T3 produce the signs, and the case diagnosis</td><td>11–12</td><td>6</td></tr>
+    <tr><td>6</td><td>Differential diagnosis and further investigation</td><td>13–14</td><td>7</td></tr>
+    <tr><td>7</td><td>How a goiter becomes multinodular: the two routes</td><td>15</td><td>8</td></tr>
+    <tr><td>8</td><td>Case 5: history and examination</td><td>18–19</td><td>9</td></tr>
+    <tr><td>9</td><td>Problem list and clinical features: photographs and discriminatory signs</td><td>20–22</td><td>10</td></tr>
+    <tr><td>10</td><td>Case 5 laboratory results</td><td>23</td><td>11</td></tr>
+    <tr><td>11</td><td>The HPA axis and the adrenal CT</td><td>24–25</td><td>12</td></tr>
+    <tr><td>12</td><td>Types of Cushing syndrome and how often its features occur</td><td>26–27</td><td>13</td></tr>
+    <tr><td>13</td><td>Diagnostic testing for Cushing syndrome and conditions that mimic it</td><td>28</td><td>14</td></tr>
+    <tr><td>14</td><td>Treatment algorithm for Cushing syndrome</td><td>29</td><td>15</td></tr>
+    <tr><td>15</td><td>Drugs for Cushing syndrome and care after adrenalectomy</td><td>30–31</td><td>16</td></tr>
+    <tr><td>16</td><td>Thai-style rhyme for the signs and symptoms of Cushing syndrome</td><td>32</td><td>17</td></tr>
+    <tr><td></td><td>Summary 1 of 2: Case 4, thyrotoxicosis with a nodular goiter</td><td>2–15</td><td>18</td></tr>
+    <tr><td></td><td>Summary 2 of 2: Case 5, Cushing syndrome</td><td>18–32</td><td>19</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 1 of 16</span><span><b>Slides 2–4</b> · p. 2</span></div>
+  <h1>Case 4: history, symptoms and examination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="16-case-4-5-wrap-up-handoutPM-slides/002.jpg" alt=""><figcaption>s2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="16-case-4-5-wrap-up-handoutPM-slides/003.jpg" alt=""><figcaption>s3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="16-case-4-5-wrap-up-handoutPM-slides/004.jpg" alt=""><figcaption>s4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History and symptoms <small>s2–3</small></h2>
+      <ul>
+        <li>A 55-year-old woman with progressive dyspnea for 3 months, tired when climbing stairs, with palpitations</li>
+        <li>Smartwatch heart rate: 105–125 bpm</li>
+        <li>Lost 5 kg (58 to 53 kg) in 3 months despite a <span class="k">good appetite</span></li>
+        <li>Significant weight loss: 10% in 6 months, 7.5% in 3 months or 5% in 1 month</li>
+        <li><span class="k">Heat intolerance</span>, which she attributes to perimenopause</li>
+      </ul>
+      <h2>Examination <small>s4</small></h2>
+      <ul>
+        <li>Thin woman, BMI 19.2 kg/m<sup>2</sup> (53 kg, 166 cm)</li>
+        <li>BP 150/70 mmHg, PR 102/min regular, BT 37.2 °C, RR 16/min</li>
+        <li>Thyroid: enlarged, <span class="k">nodular surface</span>, rubbery, no bruit<ul><li>Right lobe nodules: 2 cm and 0.7 cm</li><li>Left lobe nodule: 2.5 cm</li></ul></li>
+        <li>Hyperactive bowel sounds, moist skin, <span class="k">fine tremor</span> of both hands; heart and lungs normal</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What does the patient report about her weight and appetite? <span class="src">Check</span></li>
+<li>Which two findings of the skin and hands did the examination show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Weight loss despite a good appetite: 5 kg (58 to 53 kg) in 3 months.</p>
+    <p><b>2.</b> Moist skin and a fine tremor of both hands.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 2 of 16</span><span><b>Slides 5–7</b> · p. 3</span></div>
+  <h1>Signs, problem list and two terms: thyrotoxicosis and hyperthyroidism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="16-case-4-5-wrap-up-handoutPM-slides/005.jpg" alt=""><figcaption>s5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="16-case-4-5-wrap-up-handoutPM-slides/006.jpg" alt=""><figcaption>s6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="16-case-4-5-wrap-up-handoutPM-slides/007.jpg" alt=""><figcaption>s7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Signs <small>s5</small></h2>
+      <ul>
+        <li>Enlarged thyroid gland with <span class="k">3 palpable nodules</span></li>
+        <li>Systolic hypertension: SBP over 140 mmHg</li>
+        <li>Tachycardia: HR over 100 bpm</li>
+        <li>Hyperactive bowel sounds, moist skin, fine tremor of both hands</li>
+      </ul>
+      <h2>Problem list <small>s6</small></h2>
+      <ul>
+        <li>Clinical syndrome of thyrotoxicosis</li>
+        <li><span class="k">Palpable thyroid nodules</span></li>
+      </ul>
+      <h2>Two terms <small>s7</small></h2>
+      <ul>
+        <li>Thyrotoxicosis: symptoms and signs from elevated thyroid hormones of <span class="k">any cause</span></li>
+        <li>Hyperthyroidism: symptoms and signs from increased production of thyroid hormones by a <span class="k">hyperfunctioning thyroid gland</span></li>
+        <li>Hyperthyroidism is the narrower term, a subset of thyrotoxicosis</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which term covers symptoms and signs of elevated thyroid hormones from any cause? <span class="src">Check</span></li>
+<li>Is every patient with thyrotoxicosis hyperthyroid? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Thyrotoxicosis.</p>
+    <p><b>2.</b> No. Hyperthyroidism needs the gland itself to overproduce hormone; thyrotoxicosis covers any cause.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 3 of 16</span><span><b>Slides 8–9</b> · p. 4</span></div>
+  <h1>Thyroid function tests: case results and TSH control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="16-case-4-5-wrap-up-handoutPM-slides/008.jpg" alt=""><figcaption>s8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="16-case-4-5-wrap-up-handoutPM-slides/009.jpg" alt=""><figcaption>s9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case results (reference range) <small>s8</small></h2>
+      <ul>
+        <li>TSH 0.002 mIU/L (0.3–4.1) ↓</li>
+        <li>FT4 7.87 ng/dL (0.8–1.8) ↑</li>
+        <li>FT3 17.29 pg/mL (1.6–4.0) ↑</li>
+        <li>Labelled <span class="k">primary hyperthyroidism</span></li>
+      </ul>
+      <h2>TSH regulation: HPT axis <small>s9</small></h2>
+      <ul>
+        <li>Stimulated by <span class="k">TRH</span> and cold</li>
+        <li>Inhibited by T3 and T4 ({negative feedback}), somatostatin, dopamine and severe stress (GC)</li>
+        <li>Major feedback: T3 (also T4) downregulates expression and activity of <span class="k">TRH receptors</span> at the anterior pituitary</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pattern of TSH, FT4 and FT3 do the case results show? <span class="src">Check</span></li>
+<li>Which receptors does T3 downregulate at the anterior pituitary? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> TSH ↓ with FT4 ↑ and FT3 ↑, labelled primary hyperthyroidism.</p>
+    <p><b>2.</b> TRH receptors (expression and activity).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 4 of 16</span><span><b>Slides 10</b> · p. 5</span></div>
+  <h1>Reading thyroid function test patterns</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="16-case-4-5-wrap-up-handoutPM-slides/010.jpg" alt=""><figcaption>s10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hyperthyroid patterns <small>s10</small></h2>
+      <ul>
+        <li>Euthyroid: FT3, FT4 and TSH all ↔</li>
+        <li>Primary hyperthyroidism: FT3 ↑, FT4 ↑, <span class="k">TSH ↓</span></li>
+        <li>Subclinical hyperthyroidism: FT3 ↔, FT4 ↔, <span class="k">TSH ↓</span></li>
+        <li>Secondary (central) hyperthyroidism: FT3 ↑, FT4 ↑, <span class="k">TSH ↑ or ↔</span></li>
+      </ul>
+      <h2>Hypothyroid patterns <small>s10</small></h2>
+      <ul>
+        <li>Primary hypothyroidism: FT3 ↓, FT4 ↓, TSH ↑</li>
+        <li>Subclinical hypothyroidism: FT3 ↔, FT4 ↔, TSH ↑</li>
+        <li>Secondary (central) hypothyroidism: FT3 ↓, FT4 ↓, <span class="k">TSH ↓ or ↔</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which interpretation fits FT3 ↔, FT4 ↔ and TSH ↓? <span class="src">Check</span></li>
+<li>Which result separates primary from secondary (central) hyperthyroidism? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Subclinical hyperthyroidism.</p>
+    <p><b>2.</b> TSH: ↓ in primary, ↑ or ↔ in secondary (central); FT3 and FT4 are ↑ in both.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 5 of 16</span><span><b>Slides 11–12</b> · p. 6</span></div>
+  <h1>How excess T4 and T3 produce the signs, and the case diagnosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="16-case-4-5-wrap-up-handoutPM-slides/011.jpg" alt=""><figcaption>s11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="16-case-4-5-wrap-up-handoutPM-slides/012.jpg" alt=""><figcaption>s12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Metabolic effects <small>s11</small></h2>
+      <ul>
+        <li>↑ <span class="k">BMR</span> → ↑ energy expenditure (EE) → weight loss</li>
+        <li>↑ {thermogenesis} → <span class="k">heat intolerance</span> and moist skin</li>
+        <li>{Lipolysis} in white adipose tissue (WAT)</li>
+      </ul>
+      <h2>Organ effects <small>s11</small></h2>
+      <ul>
+        <li>Nervous system: ↑ neuronal activity → emotional lability, insomnia, mood disturbance, poor concentration, restlessness, <span class="k">tremor</span>; hyperphagia</li>
+        <li>Heart: ↑ <span class="k">β<sub>1</sub>-adrenergic receptor</span>; tachycardia, atrial fibrillation, ↑ cardiac output (CO = SV × HR; BP = CO × TPR)<br>* whereas the mechanism of pulmonary hypertension is marked uncertain</li>
+        <li>GI tract: increased motility (β<sub>2</sub>-adrenergic receptor?)</li>
+        <li>Muscle: myopathy; bone: ↑ turnover, osteoporosis</li>
+      </ul>
+      <h2>Case diagnosis <small>s12</small></h2>
+      <ul>
+        <li>Anti-TSHR 0.92 IU/L (under 1.75) is <span class="k">negative</span></li>
+        <li>Primary hyperthyroidism with this result is labelled <span class="k">toxic multinodular goiter</span> (Plummer disease)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following should not be found in patient with toxic multinodular goiter. <span class="src">AC78</span>
+        <div class="opts"><span>A. Thyroid dermopathy</span><span>B. Heat intolerance</span><span>C. Fine tremor of outreached hand</span><span>D. Lid retraction and lid lag</span><span>E. Increased GI motility</span></div></li>
+<li>Which adrenergic receptor does the slide link to the heart effects of excess T4 and T3? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Thyroid dermopathy is a Graves-specific sign, not a nodular-goiter sign (not in the handout); heat intolerance, tremor and ↑ motility fit.</p>
+    <p><b>2.</b> β<sub>1</sub>-adrenergic receptor (↑).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 6 of 16</span><span><b>Slides 13–14</b> · p. 7</span></div>
+  <h1>Differential diagnosis and further investigation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="16-case-4-5-wrap-up-handoutPM-slides/013.jpg" alt=""><figcaption>s13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="16-case-4-5-wrap-up-handoutPM-slides/014.jpg" alt=""><figcaption>s14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Differential diagnosis <small>s13</small></h2>
+      <ul>
+        <li><span class="k">Thyrotoxic phase of subacute thyroiditis</span></li>
+        <li>Graves' disease (less likely): diffuse toxic goiter with <span class="k">positive anti-TSHR</span></li>
+        <li>Thyroid carcinoma: requires <span class="k">tissue diagnosis</span></li>
+      </ul>
+      <h2>Further investigation <small>s14</small></h2>
+      <ul>
+        <li>I-123 or Tc-99 thyroid scan (<span class="k">scintigraphy</span>) when biochemical hyperthyroidism lacks Graves' stigmata such as negative TRAb</li>
+        <li>Hot versus cold nodule: <span class="k">thyroid ultrasound</span> and fine needle aspiration (FNA)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which antibody result supports Graves' disease in the differential diagnosis? <span class="src">Check</span></li>
+<li>Which two tests does the slide list for a hot versus cold nodule? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Positive anti-TSHR.</p>
+    <p><b>2.</b> Thyroid ultrasound and fine needle aspiration (FNA).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 7 of 16</span><span><b>Slides 15</b> · p. 8</span></div>
+  <h1>How a goiter becomes multinodular: the two routes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="16-case-4-5-wrap-up-handoutPM-slides/015.jpg" alt=""><figcaption>s15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Start <small>s15</small></h2>
+      <ul>
+        <li><span class="k">Iodine deficiency</span> and genetic susceptibility, with TSH ↑, start two routes</li>
+      </ul>
+      <h2>Hypertrophy route <small>s15</small></h2>
+      <ul>
+        <li>Efficient adaptation of iodine metabolism: ↑ clearance, ↑ uptake, ↑ genetic expression</li>
+        <li>→ <span class="k">Diffuse goiter</span></li>
+      </ul>
+      <h2>Hyperplasia route <small>s15</small></h2>
+      <ul>
+        <li>Inadequate adaptation of iodine metabolism → altered hormonal synthesis → proliferation → mutagenesis → <span class="k">somatic mutations</span></li>
+        <li>Free radicals and other substances (H<sub>2</sub>O<sub>2</sub>, ⟨SOD3⟩) act on proliferation and mutagenesis</li>
+        <li>Goiter with cell clones including a somatic mutation → cell clones with mutational expansion → <span class="k">multinodular goiter</span> (hot or cold nodules)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which route ends in a diffuse goiter? <span class="src">Check</span></li>
+<li>Which two nodule types can a multinodular goiter contain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The hypertrophy route (efficient adaptation of iodine metabolism).</p>
+    <p><b>2.</b> Hot or cold nodules.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 8 of 16</span><span><b>Slides 18–19</b> · p. 9</span></div>
+  <h1>Case 5: history and examination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="16-case-4-5-wrap-up-handoutPM-slides/018.jpg" alt=""><figcaption>s18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="16-case-4-5-wrap-up-handoutPM-slides/019.jpg" alt=""><figcaption>s19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History <small>s18</small></h2>
+      <ul>
+        <li>A 38-year-old woman with progressive weight gain, fatigue and facial puffiness over 1 year</li>
+        <li>Easy bruising and irregular menstrual cycles</li>
+        <li>Mood swings and difficulty sleeping</li>
+        <li>Denies any <span class="k">medication or herbal supplement</span> use</li>
+      </ul>
+      <h2>Examination <small>s19</small></h2>
+      <ul>
+        <li>Obese: BMI 31.2 kg/m<sup>2</sup> (84 kg, 164 cm), waist circumference 109 cm</li>
+        <li>BP 150/90 mmHg, PR 92/min, BT 37.0 °C, RR 14/min</li>
+        <li>Round and plethoric face, dorsocervical fat deposition, <span class="k">no thyroid enlargement</span></li>
+        <li>Abdomen: <span class="k">wide, purple striae</span> over 1 cm in diameter</li>
+        <li>Normal visual field by confrontation test</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which history item does the patient deny? <span class="src">Check</span></li>
+<li>What size and colour are her abdominal striae? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Any medication or herbal supplement use.</p>
+    <p><b>2.</b> Wide and purple, over 1 cm in diameter.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 9 of 16</span><span><b>Slides 20–22</b> · p. 10</span></div>
+  <h1>Problem list and clinical features: photographs and discriminatory signs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="16-case-4-5-wrap-up-handoutPM-slides/020.jpg" alt=""><figcaption>s20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="16-case-4-5-wrap-up-handoutPM-slides/021.jpg" alt=""><figcaption>s21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="16-case-4-5-wrap-up-handoutPM-slides/022.jpg" alt=""><figcaption>s22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Problem list: Cushingoid appearance <small>s20</small></h2>
+      <ul>
+        <li><span class="k">Buffalo hump</span> (dorsocervical fat deposition) and <span class="k">moon face</span> (round and plethoric face)</li>
+        <li>Progressive weight gain with <span class="k">central obesity</span></li>
+        <li>Also: purple abdominal striae, easy bruising, hypertension, menstrual irregularity, mood swings and insomnia, fatigue</li>
+      </ul>
+      <h2>Photographs <small>s21</small></h2>
+      <ul>
+        <li>Photographs of patients (A to H) show an obese body habit, rounded faces, striae and bruising</li>
+      </ul>
+      <h2>Discriminatory signs (highly specific) <small>s22</small></h2>
+      <ul>
+        <li><span class="k">Facial plethora</span>; <span class="k">proximal myopathy</span>; bruising</li>
+        <li>Cutaneous striae: <span class="k">red-purple</span>, over 1 cm wide</li>
+        <li>In children: weight gain with <span class="k">reduced height percentile</span></li>
+      </ul>
+      <h2>Less discriminatory signs <small>s22</small></h2>
+      <ul>
+        <li><span class="k">Central obesity</span>; <span class="k">buffalo hump</span> with supraclavicular fullness; facial fullness</li>
+        <li>Acne and hirsutism; skin thinning; poor wound healing; peripheral edema</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two problem-list findings are named buffalo hump and moon face? <span class="src">Check</span></li>
+<li>Name two discriminatory signs for Cushing other than striae. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Buffalo hump is the dorsocervical fat deposition; moon face is the round and plethoric face.</p>
+    <p><b>2.</b> Any two of: facial plethora, proximal myopathy, bruising.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 10 of 16</span><span><b>Slides 23</b> · p. 11</span></div>
+  <h1>Case 5 laboratory results</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="16-case-4-5-wrap-up-handoutPM-slides/023.jpg" alt=""><figcaption>s23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Glucose control (reference range) <small>s23</small></h2>
+      <ul>
+        <li>Fasting plasma glucose 179 mg/dL (70–99) ↑</li>
+        <li>HbA1c 8.0 % (4.2–6.0) ↑</li>
+      </ul>
+      <h2>Cortisol axis (reference range) <small>s23</small></h2>
+      <ul>
+        <li>Cortisol (8 a.m.) 30 µg/dL (5–25) ↑</li>
+        <li>24h urine free cortisol 374 µg (21–143) ↑</li>
+        <li><span class="k">ACTH 0.4 pg/mL</span> (0–46) ↓</li>
+      </ul>
+      <h2>Not flagged <small>s23</small></h2>
+      <ul>
+        <li>Creatinine 0.9 mg/dL (0.6–1.2)</li>
+        <li>DHEA-S 217 mg/dL (35–430)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How does HbA1C testing benefit people with type II diabetes? <span class="src">AC74</span>
+        <div class="opts"><span>A. Sorbital</span><span>B. Hyperglycemia-induced oxidative stress</span><span>C. estimate plasma glucose over passing 3 month</span><span>D. Glycate Frc 1m</span><span>E. Frc</span></div></li>
+<li>Which two results show an elevated cortisol, one in blood and one in urine? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> HbA1c reflects average plasma glucose over about 3 months (not in the handout). Recall note: options A, B, D and E are garbled in the recall.</p>
+    <p><b>2.</b> Cortisol (8 a.m.) 30 µg/dL and 24h urine free cortisol 374 µg.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 11 of 16</span><span><b>Slides 24–25</b> · p. 12</span></div>
+  <h1>The HPA axis and the adrenal CT</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="16-case-4-5-wrap-up-handoutPM-slides/024.jpg" alt=""><figcaption>s24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="16-case-4-5-wrap-up-handoutPM-slides/025.jpg" alt=""><figcaption>s25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Control of cortisol release: HPA axis <small>s24</small></h2>
+      <ul>
+        <li>{Circadian rhythm} and stress → hypothalamic <span class="k">CRH</span> → pituitary ACTH (from POMC) → adrenal cortisol</li>
+        <li>Cortisol acts on immune system, liver, muscle and adipose tissue</li>
+        <li><span class="k">Long-loop</span> {negative feedback} from cortisol onto CRH and ACTH</li>
+        <li>Stressors: hypoglycemia, hypotension, fever or infection, physical stress (trauma, surgery), psychological stress</li>
+        <li>Cortisol peaks in the <span class="k">morning</span></li>
+      </ul>
+      <h2>Radiological findings <small>s25</small></h2>
+      <ul>
+        <li>CT: well-circumscribed 2 × 2 cm mass in the <span class="k">right adrenal gland</span></li>
+        <li>Left adrenal gland appears normal</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which feedback loop does cortisol use to lower CRH and ACTH? <span class="src">Check</span></li>
+<li>Which adrenal gland carries the mass on CT, and how large is it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Long-loop negative feedback.</p>
+    <p><b>2.</b> The right adrenal gland; 2 × 2 cm.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 12 of 16</span><span><b>Slides 26–27</b> · p. 13</span></div>
+  <h1>Types of Cushing syndrome and how often its features occur</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="16-case-4-5-wrap-up-handoutPM-slides/026.jpg" alt=""><figcaption>s26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="16-case-4-5-wrap-up-handoutPM-slides/027.jpg" alt=""><figcaption>s27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Etiology <small>s26</small></h2>
+      <ul>
+        <li>Normal state: CRH → ACTH → cortisol; cortisol feeds back (−) on hypothalamus and pituitary</li>
+        <li><span class="k">Pituitary ACTH-dependent</span> Cushing syndrome: a pituitary tumour makes ACTH</li>
+        <li><span class="k">Adrenal adenoma</span> (ACTH-independent): the adrenal tumour makes cortisol; CRH and ACTH are suppressed</li>
+        <li><span class="k">Ectopic ACTH syndrome</span>: a tumour outside the pituitary makes ACTH</li>
+        <li><span class="k">Ectopic CRH syndrome</span>: a tumour outside the hypothalamus makes CRH</li>
+      </ul>
+      <h2>Frequency of features and comorbidities <small>s27</small></h2>
+      <ul>
+        <li>Central obesity or weight gain 95–97%; acne and hirsutism 90%; facial plethora 90%</li>
+        <li>Menstrual irregularity 80–90%; poor wound healing 80%; hypertension 75%</li>
+        <li>No percentage given: stroke, myocardial infarction, sepsis, dyslipidemia, <span class="k">thrombosis diathesis</span></li>
+      </ul>
+      <div class="aid">
+        <p>x.) Cushing disease is the pituitary form of ACTH-dependent Cushing syndrome; Cushing syndrome is the umbrella for every cause of cortisol excess.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient presents with purplish striae, dorsocervical hump, increases muscle weakness. High doses of dexamethasone can suppress the serum cortisol level. Which of the following is the most likely diagnosis? <span class="src">AC80</span>
+        <div class="opts"><span>1. Cushing disease</span><span>2. Adrenal Cushing syndrome</span><span>3. Addison’s disease</span><span>4. Sheehan’s disease</span><span>5. Pituitary apoplexy</span></div></li>
+<li>A 28-year-old woman presents with progressive weight gain, facial acne, and proximal muscle weakness over the past several months. Physical examination reveals central obesity and multiple violaceous abdominal striae. Laboratory studies show markedly decreased ACTH and decreased endogenous cortisol production. Which of the following is the most likely cause of her condition? (Generated choices by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Primary adrenal insufficiency</span><span>B. Chronic exogenous glucocorticoid use</span><span>C. Ectopic CRH secretion</span><span>D. ACTH-secreting pituitary adenoma</span><span>E. Adrenal cortisol-producing adenoma</span></div></li>
+<li>Which type of Cushing syndrome has a tumour outside the pituitary making ACTH? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> High-dose dexamethasone suppresses a pituitary ACTH-dependent source (Cushing disease), unlike adrenal or ectopic tumours (not in the handout).</p>
+    <p><b>2. B</b> Exogenous glucocorticoid lowers ACTH and endogenous cortisol (not in the handout); an adrenal adenoma lowers ACTH but cortisol is high (s26).</p>
+    <p><b>3.</b> Ectopic ACTH syndrome.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 13 of 16</span><span><b>Slides 28</b> · p. 14</span></div>
+  <h1>Diagnostic testing for Cushing syndrome and conditions that mimic it</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="16-case-4-5-wrap-up-handoutPM-slides/028.jpg" alt=""><figcaption>s28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Testing algorithm <small>s28</small></h2>
+      <ul>
+        <li>First <span class="k">exclude exogenous glucocorticoid exposure</span></li>
+        <li>Then perform one of:<ul><li><span class="k">24-h UFC</span> (≥ 2 tests)</li><li>Overnight <span class="k">1-mg DST</span></li><li>Late night <span class="k">salivary cortisol</span> (≥ 2 tests)</li></ul></li>
+        <li>Consider caveats for each test; use 48-h, 2-mg DST in certain populations</li>
+        <li>Any abnormal result → exclude physiologic causes of hypercortisolism → consult endocrinologist</li>
+        <li>Then 1 or 2 other studies: repeat the abnormal study, or Dex-CRH or midnight serum cortisol in certain populations</li>
+        <li>Abnormal → Cushing's syndrome<br>* whereas a normal result → Cushing's syndrome unlikely, and a discrepant result → additional evaluation</li>
+      </ul>
+      <h2>Hypercortisolism without Cushing's syndrome (Table 2) <small>s28</small></h2>
+      <ul>
+        <li>Some Cushing features may be present: <span class="k">pregnancy</span>, psychiatric conditions, alcohol dependence, glucocorticoid resistance, morbid obesity, poorly controlled diabetes</li>
+        <li>Unlikely to have Cushing features: physical stress, malnutrition or anorexia nervosa, intense chronic exercise, hypothalamic amenorrhea, <span class="k">CBG excess</span> (serum cortisol ↑, urine cortisol not)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case and choices by ChatGPT) A 32-year-old woman with a history of systemic lupus erythematosus (SLE) presents with weight gain, fatigue, facial rounding, and easy bruising. She has been on long-term high-dose prednisone (exogenous corticosteroids) therapy to control her lupus flares. On exam, she has central obesity, a dorsocervical fat pad, and thin skin with purple striae. Her blood pressure is 145/90 mmHg. Laboratory tests are ordered to evaluate her hormone levels. Which of the following best describes the expected laboratory profiles in this patient compared to normal? (Hint: The laboratory technique might detect exogenous corticosteroids as “cortisol”) <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased ACTH, Increased cortisol, Normal aldosterone</span><span>B. Decreased ACTH, Increased cortisol, Increased aldosterone</span><span>C. Decreased ACTH, Decreased cortisol, Decreased aldosterone</span><span>D. Decreased ACTH, Increased cortisol, Decreased aldosterone</span><span>E. Decreased ACTH, Increased cortisol, Normal aldosterone</span></div></li>
+<li>Which condition raises serum cortisol but not urine cortisol? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Exogenous steroid suppresses ACTH yet reads as cortisol; aldosterone is not ACTH-driven (not in the handout). s28 excludes exogenous exposure first.</p>
+    <p><b>2.</b> CBG excess.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 14 of 16</span><span><b>Slides 29</b> · p. 15</span></div>
+  <h1>Treatment algorithm for Cushing syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="16-case-4-5-wrap-up-handoutPM-slides/029.jpg" alt=""><figcaption>s29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Treatment algorithm <small>s29</small></h2>
+      <ul>
+        <li><span class="k">Treat comorbidities</span> first</li>
+        <li>ACTH-dependent CS: presumed EAS (ectopic ACTH secretion) without a tumour on imaging, presumed CD (Cushing disease) by IPSS or a mass over 6 mm, presumed EAS with a tumour</li>
+        <li>Tumor resection → remission → monitor for recurrence</li>
+        <li>Failed surgery, no surgery or recurrence → control hypercortisolism:<ul><li>Steroidogenesis inhibitors, GC receptor antagonist, bilateral Adx</li><li>If CD also: repeat TSS, pituitary-directed medical treatment, RT</li></ul></li>
+        <li>ACTH-independent CS: adrenal imaging → <span class="k">unilateral or bilateral Adx</span> → remission</li>
+        <li>Abbreviations: Adx adrenalectomy, IPSS inferior petrosal sinus sampling, RT radiotherapy, TSS transsphenoidal selective adenomectomy</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which step comes first in the treatment algorithm? <span class="src">Check</span></li>
+<li>Which procedure does the algorithm use for ACTH-independent Cushing syndrome after adrenal imaging? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Treating comorbidities.</p>
+    <p><b>2.</b> Unilateral or bilateral adrenalectomy (Adx).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 15 of 16</span><span><b>Slides 30–31</b> · p. 16</span></div>
+  <h1>Drugs for Cushing syndrome and care after adrenalectomy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="16-case-4-5-wrap-up-handoutPM-slides/030.jpg" alt=""><figcaption>s30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="16-case-4-5-wrap-up-handoutPM-slides/031.jpg" alt=""><figcaption>s31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Medical treatment <small>s30</small></h2>
+      <ul>
+        <li>Steroidogenesis inhibitors: <span class="k">ketoconazole</span>, <span class="k">metyrapone</span></li>
+        <li>Adrenolytic drug: mitotane (for adrenal cancer)</li>
+        <li>GR antagonist: <span class="k">mifepristone</span> (RU486; GR and PR antagonists)</li>
+      </ul>
+      <h2>After adrenalectomy <small>s31</small></h2>
+      <ul>
+        <li><span class="k">Contralateral adrenal suppression</span>, which may take months to years to recover</li>
+        <li>Glucocorticoid replacement: hydrocortisone, prednisolone</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผลของยา prednisolone ดีกว่า hydrocortisone อย่างไร <span class="gloss">(How is prednisolone better than hydrocortisone?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. มี Potency สูงกว่า</span><span>B. ผลต่อ CNS น้อยกว่า</span><span>C. Metabolic effect ต่ำกว่า</span><span>D. ผลของ mineralocorticoid สูงกว่า</span><span>E. Hypothalamo-pituitary-adreno axis ต่ำกว่า</span></div></li>
+<li>Why does a patient need glucocorticoid replacement after adrenalectomy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Prednisolone is more potent than hydrocortisone (not in the handout). Recall note: the key marks A as unsure.</p>
+    <p><b>2.</b> Contralateral adrenal suppression, which may take months to years to recover.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Topic 16 of 16</span><span><b>Slides 32</b> · p. 17</span></div>
+  <h1>Thai-style rhyme for the signs and symptoms of Cushing syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="16-case-4-5-wrap-up-handoutPM-slides/032.jpg" alt=""><figcaption>s32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Rhyme lines 1 to 5 <small>s32</small></h2>
+      <ul>
+        <li><span lang="th">หน้าจันทร์แรม</span>: moon face</li>
+        <li><span lang="th">แถมอ้อยเชื่อม</span>: <span class="k">hyperglycemia</span></li>
+        <li><span lang="th">เอื้อมไม่ไหว</span>: <span class="k">proximal muscle weakness</span></li>
+        <li><span lang="th">ยายมีหนวด</span>: hirsutism</li>
+        <li><span lang="th">ปวดกระดูก</span>: osteoporosis</li>
+      </ul>
+      <h2>Rhyme lines 6 to 10 <small>s32</small></h2>
+      <ul>
+        <li><span lang="th">ลูกทะเล</span>: <span class="k">salt &amp; water retention</span></li>
+        <li><span lang="th">เท่เหมือนควาย</span>: buffalo hump (dorsocervical fat pad)</li>
+        <li><span lang="th">ลายหน้าท้อง</span>: <span class="k">abdominal striae</span></li>
+        <li><span lang="th">หมองสกิน</span>: hyperpigmentation</li>
+        <li><span lang="th">กินจนอ้วน</span>: change in appetite, central obesity</li>
+      </ul>
+      <h2>Rhyme lines 11 to 14 <small>s32</small></h2>
+      <ul>
+        <li><span lang="th">ด่วนมิสเมนส์</span>: menstrual abnormalities</li>
+        <li><span lang="th">เป็น Cushing</span>: names the disease (printed in red), with no sign beside it</li>
+        <li><span lang="th">ซิ่งจีไอ</span>: <span class="k">GI ulcers</span></li>
+        <li><span lang="th">ไปจิตเวช</span>: depression, <span class="k">impaired memory</span>, irritability</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 30-year-old woman visits the doctor due to fatigue and weight gain for 1 year. Laboratory tests have found high morning cortisol, high 24-hr urine free cortisol, normal plasma ACTH. Imaging study also found a pituitary lesion at Lt. side, size 1 cm. What is least likely found in this patient? <span class="src">AC77</span>
+        <div class="opts"><span>A. Purple abdominal striae</span><span>B. Muscle cramp</span><span>C. Hyperglycemia</span><span>D. irregular menstrual period</span><span>E. round face</span></div></li>
+<li>Which sign does the Thai line <span lang="th">ยายมีหนวด</span> stand for? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Cramp is not a Cushing sign; moon face, hyperglycemia, striae and menstrual abnormalities are listed. Recall note: short key says D, detailed key favours B.</p>
+    <p><b>2.</b> Hirsutism.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Summary 1 of 2</span><span><b>Slides 2–15</b> · p. 18</span></div>
+  <h1>Summary 1 of 2: Case 4, thyrotoxicosis with a nodular goiter</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Picture and results <small>s2–5, s8, s12</small></h2>
+      <ul>
+        <li>Weight loss despite a good appetite, palpitations, heat intolerance, tachycardia, moist skin, fine tremor and a goiter with 3 palpable nodules</li>
+        <li>TSH ↓ with FT4 ↑ and FT3 ↑ means <span class="k">primary hyperthyroidism</span></li>
+        <li>Negative anti-TSHR → <span class="k">toxic multinodular goiter</span> (Plummer disease)</li>
+      </ul>
+      <h2>Concepts <small>s7, s9, s11</small></h2>
+      <ul>
+        <li>Thyrotoxicosis is excess thyroid hormone effect from <span class="k">any cause</span>; hyperthyroidism needs gland overproduction</li>
+        <li>T3 and T4 lower TSH by {negative feedback} on <span class="k">TRH receptors</span></li>
+        <li>↑ BMR → ↑ EE → weight loss; ↑ {thermogenesis} → heat intolerance</li>
+      </ul>
+      <h2>Work-up and pathogenesis <small>s13–15</small></h2>
+      <ul>
+        <li>Differential: subacute thyroiditis, Graves' disease (anti-TSHR positive), carcinoma (<span class="k">tissue diagnosis</span>)</li>
+        <li>Thyroid scan when Graves' stigmata are absent; ultrasound and FNA for hot versus cold nodules</li>
+        <li><span class="k">Iodine deficiency</span> with TSH ↑ → hyperplasia, somatic mutations, clones → multinodular goiter</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: TSH is ↓, FT3 and FT4 are ↑, anti-TSHR is negative and several nodules are palpable. Give the interpretation and the label. <span class="src">Check</span></li>
+<li>Think: Why can a patient be thyrotoxic without being hyperthyroid? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Primary hyperthyroidism; toxic multinodular goiter (Plummer disease).</p>
+    <p><b>2.</b> Thyrotoxicosis covers excess thyroid hormone from any cause; hyperthyroidism needs the gland to overproduce hormone (s7).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case 4–5 wrap-up · Summary 2 of 2</span><span><b>Slides 18–32</b> · p. 19</span></div>
+  <h1>Summary 2 of 2: Case 5, Cushing syndrome</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Picture and results <small>s18–25</small></h2>
+      <ul>
+        <li>Cushingoid appearance: central obesity, buffalo hump, moon face, purple striae, easy bruising, hypertension</li>
+        <li>Cortisol 30 µg/dL ↑ and 24h urine free cortisol 374 µg ↑ with <span class="k">ACTH 0.4 pg/mL</span> ↓</li>
+        <li>CT: 2 × 2 cm mass in the right adrenal gland</li>
+      </ul>
+      <h2>Causes and signs <small>s22, s26</small></h2>
+      <ul>
+        <li>Four types: pituitary ACTH-dependent, adrenal adenoma, <span class="k">ectopic ACTH</span>, ectopic CRH</li>
+        <li>Highly specific signs: facial plethora, proximal myopathy, <span class="k">red-purple striae</span>, bruising</li>
+      </ul>
+      <h2>Diagnosis and treatment <small>s28–31</small></h2>
+      <ul>
+        <li>First <span class="k">exclude exogenous glucocorticoid exposure</span>, then 24-h UFC, overnight 1-mg DST or late night salivary cortisol</li>
+        <li>Resection where possible; drugs include ketoconazole, metyrapone, mitotane and mifepristone</li>
+        <li>After adrenalectomy: contralateral suppression → <span class="k">glucocorticoid replacement</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: What must be excluded before the screening tests for Cushing's syndrome? <span class="src">Check</span></li>
+<li>Think: Why is ACTH low while cortisol is high in an adrenal adenoma? <span class="src">Check</span></li>
+<li>Think: Why does a patient need replacement after adrenalectomy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Exogenous glucocorticoid exposure.</p>
+    <p><b>2.</b> The tumour makes cortisol without ACTH (s26), and cortisol feeds back negatively on CRH and ACTH (s24).</p>
+    <p><b>3.</b> Contralateral adrenal suppression can last months to years (s31).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

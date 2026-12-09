@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Body temperature · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Body temperature</h1>
+  <p class="meta">Thachamai Smitasiri, M.D., M.Sc.</p>
+  <p class="meta">Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 170369_Body temperature.pdf (30 pages, PDF page numbering used)</p>
+  <p class="meta">14 topics · 6 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/15-body-temperature-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m3 0h1m1 0h2m3 0h3m2 0h2m2 0h2m2 0h7m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h4m5 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h3m2 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-26 1h5m1 0h1m1 0h5m1 0h2m1 0h1m-29 1h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h2m2 0h2m1 0h3m1 0h1m4 0h1m2 0h1m-36 1h2m2 0h2m1 0h2m1 0h2m2 0h3m1 0h1m2 0h1m2 0h3m1 0h3m2 0h1m2 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m1 0h2m4 0h2m2 0h1m5 0h1m1 0h1m1 0h2m-34 1h3m4 0h2m4 0h6m1 0h6m1 0h1m1 0h2m1 0h1m-35 1h1m1 0h6m1 0h1m1 0h1m2 0h11m1 0h4m4 0h2m-37 1h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h3m1 0h1m3 0h2m2 0h3m5 0h1m-36 1h2m2 0h2m4 0h1m1 0h2m1 0h1m3 0h2m2 0h3m1 0h4m2 0h3m-37 1h1m3 0h1m5 0h3m1 0h4m2 0h2m1 0h3m2 0h2m2 0h1m2 0h1m-36 1h2m2 0h1m1 0h1m1 0h2m1 0h2m4 0h1m1 0h3m2 0h2m1 0h4m2 0h1m1 0h2m-37 1h2m1 0h2m3 0h1m1 0h3m2 0h1m1 0h1m1 0h2m7 0h1m1 0h1m3 0h1m1 0h1m-37 1h1m4 0h3m4 0h2m4 0h1m1 0h2m4 0h1m3 0h1m2 0h1m1 0h2m-33 1h2m4 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h1m1 0h1m-35 1h1m1 0h2m1 0h1m1 0h1m2 0h2m3 0h3m1 0h2m3 0h1m2 0h3m2 0h1m-34 1h3m1 0h2m2 0h3m1 0h1m3 0h1m3 0h2m2 0h3m1 0h4m1 0h1m2 0h1m-34 1h1m1 0h2m1 0h3m1 0h2m2 0h1m9 0h1m4 0h1m2 0h3m-36 1h2m1 0h1m2 0h1m1 0h3m2 0h1m1 0h6m1 0h1m1 0h4m3 0h1m-27 1h2m4 0h1m1 0h4m3 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m-36 1h2m2 0h1m2 0h3m1 0h1m2 0h2m2 0h2m3 0h3m1 0h3m2 0h1m1 0h2m-37 1h1m1 0h1m3 0h1m2 0h4m1 0h3m3 0h1m1 0h1m1 0h1m3 0h2m1 0h6m-36 1h2m5 0h1m1 0h4m2 0h7m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-36 1h1m2 0h2m1 0h1m1 0h1m3 0h1m2 0h3m2 0h2m2 0h3m1 0h6m2 0h1m-29 1h1m1 0h2m1 0h2m1 0h1m3 0h1m3 0h2m2 0h1m3 0h2m2 0h1m-37 1h7m2 0h2m2 0h1m7 0h1m5 0h2m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m2 0h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m2 0h6m1 0h1m-36 1h1m1 0h3m1 0h1m6 0h3m4 0h1m1 0h1m1 0h1m1 0h2m3 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m2 0h1m3 0h1m2 0h2m2 0h5m-37 1h1m5 0h1m2 0h3m2 0h2m1 0h1m1 0h7m2 0h1m1 0h4m1 0h1m-36 1h7m1 0h3m2 0h1m2 0h2m2 0h3m1 0h2m1 0h4m4 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Normal range and the daily rhythm</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Exercise and the menstrual cycle</td><td>5–6</td><td>3</td></tr>
+    <tr><td>3</td><td>Heat balance and where body heat comes from</td><td>7–9</td><td>4</td></tr>
+    <tr><td>4</td><td>Four routes of heat transfer and their shares</td><td>10–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Conduction and convection equations</td><td>13–14</td><td>6</td></tr>
+    <tr><td>6</td><td>Radiation and evaporation equations</td><td>15–16</td><td>7</td></tr>
+    <tr><td>7</td><td>Body compartments and the skin-vessel response to cold</td><td>17–18</td><td>8</td></tr>
+    <tr><td>8</td><td>Responses to cold and to hot exposure</td><td>19–20</td><td>9</td></tr>
+    <tr><td>9</td><td>Thermoreceptors and the hypothalamic circuit</td><td>21–22</td><td>10</td></tr>
+    <tr><td>10</td><td>The thermostat and the temperature scale</td><td>23–24</td><td>11</td></tr>
+    <tr><td>11</td><td>Fever and hyperthermia defined</td><td>25</td><td>12</td></tr>
+    <tr><td>12</td><td>Pathway and course of fever</td><td>26–27</td><td>13</td></tr>
+    <tr><td>13</td><td>Heat stroke and malignant hyperthermia</td><td>28–29</td><td>14</td></tr>
+    <tr><td>14</td><td>Hypothermia and frostbite</td><td>30</td><td>15</td></tr>
+    <tr><td></td><td>Summary 1 of 2: Heat balance and its regulation</td><td>3–24</td><td>16</td></tr>
+    <tr><td></td><td>Summary 2 of 2: Fever, hyperthermia and hypothermia</td><td>25–30</td><td>17</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 1 of 14</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>Normal range and the daily rhythm</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="15-body-temperature-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="15-body-temperature-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Normal range <small>p3</small></h2>
+      <ul>
+        <li>Humans are <span class="k">homeothermic</span> (not poikilothermic), so body temperature stays stable.</li>
+        <li>Average core BT is <span class="k">37</span> °C (98.6 °F).</li>
+        <li>Variation runs 35.5–37.7 °C (96–99.9 °F).</li>
+        <li><span class="k">Rectal</span> temperature reads about 0.5 °C higher than oral temperature.</li>
+      </ul>
+      <h2>Activity and time of day <small>p3–4</small></h2>
+      <ul>
+        <li>Activity dependence (sleep, after a meal, exercise) works through:<ul><li>{diet-induced thermogenesis}</li><li>{muscle contraction-mediated thermogenesis}</li></ul></li>
+        <li>Diurnal fluctuation is about 1 °C: lowest at <span class="k">4–6 a.m.</span>, highest at <span class="k">6–8 p.m.</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following conditions is most likely to decrease body temperature <span class="src">AC81</span>
+        <div class="opts"><span>A. Early morning before awake</span><span>B. Luteal phase</span><span>C. After a meal</span><span>D. After aerobic exercise</span><span>E. Received exogenous thyroid hormone</span></div></li>
+      <li>Within what range does core body temperature normally vary, and which site reads higher? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Temperature is lowest at 4–6 a.m. (p4). The luteal phase, meals and exercise raise it, and thyroid hormone raises basal heat production (p6, p3, p9).</p>
+    <p><b>2.</b> 35.5–37.7 °C; rectal reads about 0.5 °C higher than oral (p3).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 2 of 14</span><span><b>Pages 5–6</b> · p. 3</span></div>
+  <h1>Exercise and the menstrual cycle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="15-body-temperature-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="15-body-temperature-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Exercise <small>p5</small></h2>
+      <ul>
+        <li>In exercise, core temperature rises to a plateau (the <span class="k">thermal steady state</span>).</li>
+        <li>Mean skin temperature stays near 30 °C throughout.</li>
+      </ul>
+      <h2>Menstrual cycle <small>p6</small></h2>
+      <ul>
+        <li>Morning basal body temperature is <span class="k">biphasic</span> across the menstrual cycle.</li>
+        <li>Temperature is higher in the luteal phase than in the follicular phase.</li>
+        <li>The luteal rise accompanies the rise in <span class="k">progesterone</span>.</li>
+        <li>Estradiol peaks earlier in the cycle, before the temperature rise.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยหญิง 36 ปี ปรึกษาแพทย์เรื่องมีบุตรยาก แพทย์แนะนำให้วัด sublingual temperature ทุกเช้า เป็นประจำเป็นเวลาหนึ่งเดือน หญิงคนนั้นสังเกตว่า อุณหภูมิช่วงครึ่งหลังของรอบเดือนสูงขึ้น สาเหตุมาจาก ฮอร์โมนใด <span class="gloss">(A 36-year-old woman consulting about infertility takes her sublingual temperature every morning for a month and notes it is higher in the second half of the cycle; which hormone causes this?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. LH</span><span>B. FSH</span><span>C. Estrogen</span><span>D. Prolactin</span><span>E. Progesterone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Progesterone: basal body temperature is biphasic and higher in the luteal phase as progesterone rises (p6). Estradiol peaks earlier, before the rise.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 3 of 14</span><span><b>Pages 7–9</b> · p. 4</span></div>
+  <h1>Heat balance and where body heat comes from</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="15-body-temperature-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="15-body-temperature-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="15-body-temperature-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Heat balance <small>p7</small></h2>
+      <ul>
+        <li>Storage of heat = heat production − heat loss.</li>
+        <li>Heat production = metabolism + <span class="k">work done on the environment</span>.</li>
+        <li>Heat loss = <span class="k">radiation + convection + evaporation</span>.</li>
+      </ul>
+      <h2>Energy to heat <small>p8</small></h2>
+      <ul>
+        <li>Energy input (carbohydrate, fat, protein) equals energy output.</li>
+        <li>Output covers mechanical work, synthetic reactions, membrane transport, signal generation and conduction, heat production, and detoxification and degradation, plus fuel storage and growth.</li>
+        <li>Heat for temperature regulation comes from <span class="k">inefficient chemical reactions</span>.</li>
+      </ul>
+      <h2>Unregulated and regulated production <small>p9</small></h2>
+      <ul>
+        <li>Unregulated:<ul><li>{Basal metabolism}: <span class="k">thyroid hormone</span></li><li>Voluntary muscle contraction (physical activity)</li><li>{Thermic effect of food} (diet-induced thermogenesis)</li></ul></li>
+        <li>Regulated (cold-induced):<ul><li><span class="k">{shivering}</span>: rhythmic involuntary muscle contractions</li><li>Brown adipose tissue: {mitochondrial uncoupling} by <span class="k">UCP1</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two sources of heat production are regulated (cold-induced)? <span class="src">Check</span></li>
+      <li>Which hormone is linked to basal metabolism, an unregulated source of heat? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Shivering and brown adipose tissue, which makes heat by mitochondrial uncoupling through UCP1 (p9).</p>
+    <p><b>2.</b> Thyroid hormone (p9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 4 of 14</span><span><b>Pages 10–12</b> · p. 5</span></div>
+  <h1>Four routes of heat transfer and their shares</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="15-body-temperature-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="15-body-temperature-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="15-body-temperature-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The four routes <small>p10</small></h2>
+      <ul>
+        <li>Conduction: heat transfer through <span class="k">physical contact</span>.</li>
+        <li>Convection: heat transfer through movement of <span class="k">air or water</span> molecules across skin and blood circulation.</li>
+        <li>Radiation: electromagnetic transfer (for example <span class="k">infrared</span> rays) between two objects.</li>
+        <li>Evaporation: conversion of water to gas.<ul><li>Passive loss (<span class="k">insensible loss</span>): respiratory surfaces and skin</li><li>Active loss: sweating</li></ul></li>
+      </ul>
+      <h2>Core to skin <small>p11</small></h2>
+      <ul>
+        <li>Heat reaches the skin by two paths: passive conduction through tissue (<span class="k">fixed tissue conductance</span>, minimal) and heat <span class="k">convected by blood</span>.</li>
+        <li>Non-thermoregulatory CNS commands act through metabolic control (core), vasomotor control (blood-borne heat) and sweating control (skin).</li>
+      </ul>
+      <h2>Skin to environment <small>p12</small></h2>
+      <ul>
+        <li>Share of heat lost to the environment:<ul><li>Radiation (heat waves): <span class="k">60</span> %</li><li>Evaporation: <span class="k">22</span> %</li><li>Convection (air currents): 15 %</li><li>Conduction to objects: 3 %</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which route carries the largest share of heat lost from the skin, and what is the share? <span class="src">Check</span></li>
+      <li>By which two paths does heat move from core to skin, and which one is minimal? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Radiation, 60 %. Evaporation carries 22 %, convection 15 % and conduction to objects 3 % (p12).</p>
+    <p><b>2.</b> Passive conduction through tissue (fixed tissue conductance, minimal) and heat convected by blood from core to skin (p11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 5 of 14</span><span><b>Pages 13–14</b> · p. 6</span></div>
+  <h1>Conduction and convection equations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="15-body-temperature-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="15-body-temperature-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Conduction <small>p13</small></h2>
+      <ul>
+        <li>H = k × (T<sub>core</sub> − T<sub>skin</sub>) / L × A, with H in kcal/hr.</li>
+        <li>H rises with the <span class="k">core–skin temperature difference</span> and the surface area A, and falls with thickness L.</li>
+        <li>k is the conductive heat-transfer coefficient.</li>
+      </ul>
+      <h2>Convection <small>p14</small></h2>
+      <ul>
+        <li>C = h<sub>convective</sub> × (mean T<sub>skin</sub> − T<sub>ambient</sub>) × A<sub>convective</sub>.</li>
+        <li>Driven by <span class="k">mean skin temperature</span> minus ambient temperature.</li>
+        <li>A<sub>convective</sub> is the body surface area available for convective heat exchange.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which temperature difference drives convective heat loss? <span class="src">Check</span></li>
+      <li>In the conduction equation, what happens to H when thickness L increases? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Mean skin temperature minus ambient temperature, multiplied by the transfer coefficient and the area available (p14).</p>
+    <p><b>2.</b> H falls, because L is in the denominator (p13).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 6 of 14</span><span><b>Pages 15–16</b> · p. 7</span></div>
+  <h1>Radiation and evaporation equations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="15-body-temperature-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="15-body-temperature-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Radiation <small>p15</small></h2>
+      <ul>
+        <li>R = h<sub>radiative</sub> × (mean T<sub>skin</sub> − T<sub>radiant</sub>) × A<sub>radiative</sub>.</li>
+        <li>T<sub>radiant</sub> is the <span class="k">radiant temperature</span> of another object.</li>
+      </ul>
+      <h2>Evaporation <small>p16</small></h2>
+      <ul>
+        <li>E = h<sub>evaporative</sub> × (P<sub>skin</sub> − P<sub>ambient</sub>) × A<sub>evaporative</sub>.</li>
+        <li>Driven by the difference in <span class="k">H<sub>2</sub>O vapor pressure</span> (mm Hg) between skin and environment.</li>
+        <li>Unlike the other routes, it uses no temperature difference.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A marathon runner was running outside at the temperature of 40° C. What type of heat dissipation is most effective? <span class="src">AC80</span>
+        <div class="opts"><span>1. Convection</span><span>2. Conduction</span><span>3. Radiation</span><span>4. Peripheral</span><span>5. Evaporation</span></div></li>
+      <li>Which pressure difference drives evaporative heat loss? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 5</b> Evaporation. Radiation follows skin minus radiant temperature (p15) and stalls in 40 °C surroundings, whereas evaporation follows vapor pressure (p16).</p>
+    <p><b>2.</b> Skin H2O vapor pressure minus environment H2O vapor pressure (p16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 7 of 14</span><span><b>Pages 17–18</b> · p. 8</span></div>
+  <h1>Body compartments and the skin-vessel response to cold</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="15-body-temperature-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="15-body-temperature-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two thermal compartments <small>p17</small></h2>
+      <ul>
+        <li>The <span class="k">core</span> is the internal area at ≥ 37 °C.</li>
+        <li>The <span class="k">shell</span> is the rest of the body, at &lt; 37 °C.</li>
+        <li>At 20 °C ambient this internal area is confined to head and trunk; at 30 °C it reaches into the limbs.</li>
+      </ul>
+      <h2>Cold pathway to the skin vessels <small>p18</small></h2>
+      <ul>
+        <li>Cold ⊕ stimulates the <span class="k">sympathetic nervous system</span> (SNS).</li>
+        <li>SNS activity ↑ <span class="k">norepinephrine</span> (NE).</li>
+        <li>NE ⊕ stimulates <span class="k">α1-adrenergic receptors</span> (α1-ADR) at skin vessels → <span class="k">vasoconstriction</span>.</li>
+        <li>Heat conductance through skin stays lowest while vessels are constricted and rises steeply once they dilate.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In what order does cold exposure lead to skin vasoconstriction? <span class="src">Check</span></li>
+      <li>Is the red internal area larger at 20 °C or at 30 °C ambient temperature? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cold → SNS stimulated → norepinephrine ↑ → α1-adrenergic receptors at skin vessels stimulated → vasoconstriction (p18).</p>
+    <p><b>2.</b> At 30 °C. It is confined to head and trunk at 20 °C and reaches into the limbs at 30 °C (p17).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 8 of 14</span><span><b>Pages 19–20</b> · p. 9</span></div>
+  <h1>Responses to cold and to hot exposure</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="15-body-temperature-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="15-body-temperature-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cold exposure <small>p19</small></h2>
+      <ul>
+        <li>Decrease heat loss:<ul><li><span class="k">Vasoconstriction</span> of skin blood vessels (↑ sympathetic activity)</li><li><span class="k">Piloerection</span> (goosebumps) → ↓ convective heat loss</li><li>Behavioral: adding layers of clothing; curling up to minimize exposed surface</li></ul></li>
+        <li>Increase heat gain:<ul><li>{Shivering thermogenesis}</li><li>{Non-shivering thermogenesis}</li><li>Behavioral: ↑ voluntary physical activity; standing near a heat source → ↑ radiant heat gain</li></ul></li>
+      </ul>
+      <h2>Hot exposure <small>p20</small></h2>
+      <ul>
+        <li>Increase heat loss:<ul><li><span class="k">Vasodilation</span> of skin blood vessels (↓ sympathetic activity)</li><li><span class="k">Sweating</span> (evaporative heat loss)</li><li>Behavioral: removing clothes; fans or immersion in water → ↑ convective heat loss</li></ul></li>
+        <li>Decrease heat gain:<ul><li>Diminished food intake → ↓ obligatory heat production</li><li>Behavioral: ↓ voluntary physical activity; staying out of sun → ↓ radiant heat gain</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which mechanism transfers heat from the body core to the peripheral tissues and then to the environment?” <span class="src">AC81</span>
+        <div class="opts"><span>A. Sweating</span><span>B. vasodilation</span><span>C. Vasoconstriction</span><span>D. Shivering</span><span>E. Increased thyroxine secretion</span></div></li>
+      <li>Name two behavioral responses that decrease heat gain in hot exposure. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Vasodilation of skin vessels raises heat loss (p20). Sweating loses heat at the skin only, while vasoconstriction, shivering and thyroxine retain or add heat.</p>
+    <p><b>2.</b> Decreased voluntary physical activity and staying out of the sun (p20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 9 of 14</span><span><b>Pages 21–22</b> · p. 10</span></div>
+  <h1>Thermoreceptors and the hypothalamic circuit</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="15-body-temperature-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="15-body-temperature-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Thermoreceptors <small>p21</small></h2>
+      <ul>
+        <li>Sites: peripheral (skin) and CNS (<span class="k">brain, spinal cord</span>).</li>
+        <li>Types: cold-pain, cold, warm, heat-pain.</li>
+        <li>TRP (transient receptor potential cation channel) by type:<ul><li>Cold-pain: TRPA1</li><li>Cold receptors: <span class="k">TRPM8</span></li><li>Warm receptors: TRPV4 and TRPV3</li><li>Heat-pain: <span class="k">TRPV1 and TRPV2</span></li></ul></li>
+      </ul>
+      <h2>Central control <small>p22</small></h2>
+      <ul>
+        <li><span class="k">Preoptic hypothalamus</span>: warmth-sensitive neurons sense T<sub>core</sub>.</li>
+        <li>These neurons inhibit (−) the <span class="k">dorsomedial hypothalamus</span> thermogenesis command neurons.</li>
+        <li>The command neurons send a shiver command to skeletal muscle and a BAT command to brown adipose tissue (BAT).</li>
+        <li>A vasomotor command acts on the blood flow that carries heat from core to skin, and a sweat command acts on the skin.</li>
+        <li>Skin thermoreceptors (cold C, warm W) send T<sub>skin</sub> inputs up to the same warmth-sensitive neurons.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which TRP channel is listed for cold receptors, and which for heat-pain receptors? <span class="src">Check</span></li>
+      <li>What do warmth-sensitive neurons do to the thermogenesis command neurons? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> TRPM8 for cold receptors; TRPV1 and TRPV2 for heat-pain receptors (p21).</p>
+    <p><b>2.</b> They inhibit them: the arrow from the warmth-sensitive neurons to the dorsomedial neurons carries a minus sign (p22).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 10 of 14</span><span><b>Pages 23–24</b> · p. 11</span></div>
+  <h1>The thermostat and the temperature scale</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="15-body-temperature-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="15-body-temperature-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Regulation target <small>p23</small></h2>
+      <ul>
+        <li>Temperature control mechanisms continually try to bring BT back to the <span class="k">set point</span>.</li>
+        <li>The <span class="k">hypothalamic thermostat</span> sits at about 37.1 °C.</li>
+        <li>Below that level <span class="k">shivering</span> heat production ↑, more steeply with colder skin.</li>
+        <li>Above that level <span class="k">sweating</span> ↑.</li>
+      </ul>
+      <h2>Temperature scale <small>p24</small></h2>
+      <ul>
+        <li>Temperature regulation is efficient in febrile disease, health and work.</li>
+        <li>Regulation is <span class="k">seriously impaired</span> at the top of the scale, where heatstroke and brain lesions sit.</li>
+        <li>Regulation is <span class="k">lost</span> at the bottom of the scale.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the hypothalamic set point of body temperature? <span class="src">Check</span></li>
+      <li>When internal head temperature rises above the set point, which heat-loss response rises? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> About 37.1 °C (p23).</p>
+    <p><b>2.</b> Sweating (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 11 of 14</span><span><b>Pages 25</b> · p. 12</span></div>
+  <h1>Fever and hyperthermia defined</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="15-body-temperature-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fever <small>p25</small></h2>
+      <ul>
+        <li>Oral temp. &gt; <span class="k">37.8</span> °C; rectal temp. &gt; <span class="k">38.2</span> °C.</li>
+        <li>Hyperpyrexia (extremely high fever): BT &gt; 41.1 °C.</li>
+        <li>Mechanism: <span class="k">elevated hypothalamic set point</span> induced by pyrogens.</li>
+      </ul>
+      <h2>Hyperthermia <small>p25</small></h2>
+      <ul>
+        <li>Mechanism: impaired BT regulation by extreme heat production or a hot environment.</li>
+        <li>The hypothalamic set point is <span class="k">unchanged</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the mechanism of fever, and how does hyperthermia differ? <span class="src">Check</span></li>
+      <li>At what rectal temperature is a fever diagnosed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Pyrogens raise the hypothalamic set point; in hyperthermia regulation is impaired but the set point is unchanged (p25).</p>
+    <p><b>2.</b> Above 38.2 °C; above 37.8 °C by mouth (p25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 12 of 14</span><span><b>Pages 26–27</b> · p. 13</span></div>
+  <h1>Pathway and course of fever</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="15-body-temperature-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="15-body-temperature-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathway of fever <small>p26</small></h2>
+      <ul>
+        <li>Pyrogens are exogenous (microorganism, toxin) or endogenous (<span class="k">cytokine</span>, <span class="k">PGE<sub>2</sub></span>).</li>
+        <li>Fever-producing stimuli (gram-negative bacilli, viruses, fungi, endotoxins, antigen/antibody reactions) act on macrophages and T lymphocytes.</li>
+        <li>Cytokines breach the blood-brain barrier at the <span class="k">OVLT</span> (organum vasculosum of lamina terminalis).</li>
+        <li>Release of <span class="k">PGE<sub>2</sub></span> from the brain then acts on the hypothalamus → fever.</li>
+      </ul>
+      <h2>Course of fever <small>p27</small></h2>
+      <ul>
+        <li>Set point suddenly raised → <span class="k">chills</span>: 1 vasoconstriction, 2 piloerection, 3 epinephrine secretion, 4 shivering.</li>
+        <li>Body temperature climbs to the new set point and holds there.</li>
+        <li>At the crisis the set point is suddenly reduced → <span class="k">vasodilation</span> and sweating bring temperature down.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 8-year-old child is diagnosed with nasopharyngitis and has a fever of 38.5°C. After receiving drug treatment for 3 days, his temperature decreases to 37.5°C. Which of the following is most likely occurring at this time? <span class="src">AC81</span>
+        <div class="opts"><span>A. Feels like he is in cold environment</span><span>B. Warm-sensitive neurons in preoptic nucleus</span><span>C. Vasoconstriction</span><span>D. Activate E2 prostaglandin</span><span>E. Vasodilation</span></div></li>
+      <li>List the four chill responses while the set point is raised. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Falling temperature follows a lowered set point, producing vasodilation and sweating (p27). Cold feeling and vasoconstriction belong to the rising phase; PGE2 drives fever (p26).</p>
+    <p><b>2.</b> Vasoconstriction, piloerection, epinephrine secretion, shivering (p27).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 13 of 14</span><span><b>Pages 28–29</b> · p. 14</span></div>
+  <h1>Heat stroke and malignant hyperthermia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="15-body-temperature-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="15-body-temperature-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Heat stroke <small>p28</small></h2>
+      <ul>
+        <li>Emergency condition: hyperthermia with BT over 40 °C (critical BT = impaired BT regulation) → irreversible tissue damage and protein degradation.</li>
+        <li>Symptoms: dizziness → GI symptoms → loss of consciousness.</li>
+        <li>Causes: exertional (<span class="k">exercise, heavy work</span>) or non-exertional (extremely hot, high humidity).</li>
+        <li>Management: rapidly <span class="k">decrease core temperature</span>.</li>
+      </ul>
+      <h2>Malignant hyperthermia <small>p29</small></h2>
+      <ul>
+        <li>Hereditary skeletal muscle disorder from an <span class="k">RYR1</span> (ryanodine receptor 1) gene mutation.</li>
+        <li>Massive Ca<sup>2+</sup> release from the SR into the sarcoplasm → excessive muscle contraction → excessive heat production → rapid rise in BT.</li>
+        <li>Triggered by an anesthetic agent or <span class="k">succinyl choline</span>.</li>
+        <li>Treatment: <span class="k">dantrolene</span>, which inhibits Ca<sup>2+</sup> release from the SR.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not fever, in which pyrogens raise the hypothalamic set point; in heat stroke the set point is unchanged and regulation fails.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 20-year-old man presents to the hospital with rapid breathing, increased heart rate, and flushed, dry skin after exercises in 40-degree Celsius weather. What is the pathophysiology of his symptoms? <span class="src">AC80</span>
+        <div class="opts"><span>1. Increased heat production</span><span>2. Hyperthermia from inadequate heat dissipation</span><span>3. Hypothermia from decreased set point</span><span>4. Impaired heat dissipation from excessive vasoconstriction</span><span>5. Impaired heat dissipation from lack of NO-mediated vasodilation</span></div></li>
+      <li>Which gene is mutated in malignant hyperthermia, and which drug treats it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Cells at Work! S1E11 “Heat Stress” (heat stroke): The body suffers heat stroke, leading to a heat wave inside and a depleted supply of fluids, and a Bacillus cereus bacterium unbothered by the heat invades.</p>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S8E10 “Suddenly” (malignant hyperthermia): Michael develops malignant hyperthermia during surgery for a liver injury.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 2</b> Exertion in 40 °C weather overwhelms heat loss: hyperthermia from impaired regulation (p28). The set-point, vasoconstriction and NO options have no slide support.</p>
+    <p><b>2.</b> RYR1; dantrolene, which inhibits Ca²⁺ release from the SR (p29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Topic 14 of 14</span><span><b>Pages 30</b> · p. 15</span></div>
+  <h1>Hypothermia and frostbite</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="15-body-temperature-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hypothermia <small>p30</small></h2>
+      <ul>
+        <li>Exposure to extreme cold → very low body temperature.</li>
+        <li>The hypothalamic set point is <span class="k">unaltered</span>.</li>
+        <li>Loss of BT regulation usually occurs when BT &lt; <span class="k">29.5</span> °C (85 °F).</li>
+      </ul>
+      <h2>Frostbite <small>p30</small></h2>
+      <ul>
+        <li>Direct local tissue damage → gangrene.</li>
+        <li><span class="k">Cold-induced vasodilation</span> is the final protection against frostbite.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>At what body temperature is temperature regulation usually lost in hypothermia? <span class="src">Check</span></li>
+      <li>What is the final protection against frostbite? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Below 29.5 °C (85 °F) (p30).</p>
+    <p><b>2.</b> Cold-induced vasodilation (p30).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Summary 1 of 2</span><span><b>Pages 3–24</b> · p. 16</span></div>
+  <h1>Heat balance and its regulation</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Balance and sources <small>p3–9</small></h2>
+      <ul>
+        <li>Core BT averages 37 °C; diurnal swing about 1 °C; luteal phase higher with <span class="k">progesterone</span>.</li>
+        <li>Heat stored = heat production − heat loss.</li>
+        <li>Regulated heat production: <span class="k">shivering</span> and brown adipose tissue (<span class="k">UCP1</span>).</li>
+      </ul>
+      <h2>Heat loss <small>p10–16</small></h2>
+      <ul>
+        <li>Skin loses heat by radiation (<span class="k">60</span> %), evaporation (22 %), convection (15 %) and conduction (3 %).</li>
+        <li>Convective and radiative loss follow the skin minus ambient (or radiant) temperature; evaporative loss follows the vapor-pressure difference.</li>
+      </ul>
+      <h2>Control <small>p17–24</small></h2>
+      <ul>
+        <li>Cold → SNS → NE → α1-ADR → <span class="k">vasoconstriction</span>; heat → vasodilation and sweating.</li>
+        <li>Cold response also includes piloerection (goosebumps).</li>
+        <li>Warmth-sensitive <span class="k">preoptic</span> neurons sense core temperature; the set point is about 37.1 °C.</li>
+        <li>Thermoreceptors sit in skin and CNS; TRPM8 serves cold receptors.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which route carries most of the heat lost from the skin? <span class="src">Check</span></li>
+      <li>Think: Why do vasoconstriction and piloerection both help in the cold? <span class="src">Check</span></li>
+      <li>Think: Why does a runner's core temperature plateau during exercise? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Radiation, 60 % (p12).</p>
+    <p><b>2.</b> Vasoconstriction cuts heat carried by blood to the skin and piloerection cuts convective loss, so heat loss falls (p18–19).</p>
+    <p><b>3.</b> Heat production and heat loss balance in a thermal steady state, so stored heat stops rising (p5, p7).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Body temperature · Summary 2 of 2</span><span><b>Pages 25–30</b> · p. 17</span></div>
+  <h1>Fever, hyperthermia and hypothermia</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Fever <small>p25–27</small></h2>
+      <ul>
+        <li>Pyrogens (cytokine, PGE<sub>2</sub>) raise the <span class="k">hypothalamic set point</span>.</li>
+        <li>Once the set point is suddenly raised, chills (vasoconstriction, piloerection, shivering) build heat; once it suddenly falls, vasodilation and sweating cool the body.</li>
+      </ul>
+      <h2>Hyperthermia <small>p25, p28–29</small></h2>
+      <ul>
+        <li>The set point is unchanged and regulation fails: <span class="k">heat stroke</span> (BT over 40 °C, cool rapidly).</li>
+        <li>Malignant hyperthermia: <span class="k">RYR1</span> mutation, triggered by anesthetic agent or succinyl choline, treated with dantrolene.</li>
+      </ul>
+      <h2>Hypothermia <small>p30</small></h2>
+      <ul>
+        <li>Set point unaltered; regulation usually lost below <span class="k">29.5</span> °C.</li>
+        <li>Frostbite causes gangrene; cold-induced vasodilation is the final protection.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which drug treats malignant hyperthermia, and what does it inhibit? <span class="src">Check</span></li>
+      <li>Think: Why does a patient feel chills while the temperature is still rising in a fever? <span class="src">Check</span></li>
+      <li>Think: What separates heat stroke from fever in the hypothalamic set point? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Dantrolene; it inhibits Ca²⁺ release from the SR (p29).</p>
+    <p><b>2.</b> The set point has jumped up, so the body acts to heat itself: vasoconstriction, piloerection, epinephrine, shivering (p27).</p>
+    <p><b>3.</b> Fever raises the set point; heat stroke leaves it unchanged while regulation is impaired (p25, p28).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

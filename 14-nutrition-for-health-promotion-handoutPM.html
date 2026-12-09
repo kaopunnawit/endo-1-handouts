@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nutrition for health promotion and disease prevention · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Biochemistry</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Nutrition for health promotion and disease prevention</h1>
+  <p class="meta">Asst. Prof. Natthaya Chuaypen, Ph.D. (some part from Prof. Piyaratana Tosukhowong) · Department of Biochemistry, MDCU</p>
+  <p class="meta">Source: 170369 Nutriton for Health promotion_2026_NC.pdf (55 pages, printed slide numbers used)</p>
+  <p class="meta">26 topics · 6 past-paper items from AC80–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/14-nutrition-for-health-promotion-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h1m4 0h8m1 0h1m1 0h2m1 0h4m2 0h7m-41 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h2m6 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h4m2 0h4m2 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m2 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h9m2 0h4m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h5m5 0h1m2 0h2m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h9m1 0h4m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h5m5 0h1m1 0h4m1 0h1m5 0h2m2 0h1m1 0h1m2 0h5m-39 1h3m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h2m2 0h1m4 0h1m1 0h5m1 0h1m1 0h3m-41 1h2m1 0h4m1 0h7m7 0h1m3 0h3m1 0h1m1 0h1m1 0h1m-35 1h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m3 0h3m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-39 1h3m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h5m1 0h3m5 0h4m-40 1h1m1 0h1m5 0h2m1 0h2m2 0h2m4 0h1m5 0h3m1 0h1m1 0h3m1 0h1m1 0h1m-41 1h2m1 0h4m2 0h2m2 0h1m3 0h1m2 0h1m1 0h3m1 0h3m4 0h1m1 0h3m-38 1h2m5 0h4m10 0h3m3 0h2m5 0h4m-38 1h2m1 0h5m7 0h3m4 0h2m1 0h2m2 0h1m2 0h2m1 0h1m2 0h3m-39 1h2m3 0h1m2 0h1m2 0h4m1 0h3m2 0h1m4 0h5m1 0h4m1 0h2m-40 1h1m4 0h1m2 0h1m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h1m-37 1h3m2 0h1m1 0h1m1 0h4m3 0h1m3 0h1m3 0h1m2 0h1m2 0h5m1 0h2m1 0h2m-40 1h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m2 0h2m4 0h1m1 0h1m1 0h1m6 0h1m1 0h1m-41 1h3m1 0h1m3 0h1m4 0h1m5 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h4m2 0h2m-40 1h1m2 0h1m1 0h1m1 0h2m1 0h2m3 0h1m3 0h1m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h2m-38 1h1m2 0h1m1 0h1m3 0h3m1 0h1m6 0h2m5 0h1m3 0h2m2 0h3m1 0h2m-41 1h2m3 0h2m4 0h3m2 0h2m1 0h2m1 0h1m1 0h6m1 0h1m6 0h1m1 0h1m-41 1h1m2 0h3m2 0h3m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h4m1 0h5m1 0h2m-39 1h3m1 0h2m2 0h1m1 0h1m1 0h2m4 0h2m3 0h3m4 0h1m2 0h1m-36 1h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m2 0h3m2 0h2m3 0h2m2 0h1m1 0h1m-38 1h1m3 0h1m1 0h1m5 0h1m2 0h3m1 0h1m5 0h3m1 0h1m1 0h2m4 0h2m1 0h1m-41 1h3m1 0h2m3 0h2m1 0h2m3 0h1m2 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h7m-41 1h1m4 0h2m1 0h1m1 0h3m2 0h3m1 0h1m1 0h2m4 0h1m2 0h1m2 0h3m1 0h2m-39 1h1m1 0h3m2 0h1m1 0h2m3 0h3m1 0h5m1 0h1m2 0h2m1 0h1m1 0h4m3 0h2m-41 1h1m3 0h1m1 0h2m3 0h1m4 0h5m1 0h1m2 0h1m1 0h1m1 0h1m2 0h5m1 0h2m-32 1h1m1 0h1m2 0h1m3 0h5m1 0h1m1 0h1m2 0h3m1 0h1m3 0h1m1 0h3m-41 1h7m2 0h9m2 0h2m3 0h4m1 0h3m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m1 0h1m5 0h9m2 0h1m1 0h2m1 0h3m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h4m1 0h3m4 0h2m2 0h2m1 0h1m1 0h2m-39 1h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h2m3 0h1m4 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-39 1h1m5 0h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h2m4 0h1m3 0h2m1 0h1m-40 1h7m1 0h1m1 0h3m1 0h2m2 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Defining health promotion and the SDGs</td><td>3, 5</td><td>2</td></tr>
+    <tr><td>2</td><td>The WHO 12 tips to be healthy</td><td>8</td><td>3</td></tr>
+    <tr><td>3</td><td>Primary and secondary prevention</td><td>9–10</td><td>4</td></tr>
+    <tr><td>4</td><td>Tertiary prevention and a self-test</td><td>11–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Anthropometry screening and the modifiable risk behaviors</td><td>13, 15</td><td>6</td></tr>
+    <tr><td>6</td><td>Noncommunicable diseases: burden, types and metabolic syndrome criteria</td><td>17–18</td><td>7</td></tr>
+    <tr><td>7</td><td>Diabetes burden and metabolic syndrome</td><td>PDF 15–16</td><td>8</td></tr>
+    <tr><td>8</td><td>Type 2 diabetes and insulin resistance</td><td>22</td><td>9</td></tr>
+    <tr><td>9</td><td>Diabetes diagnostic cut-offs and what happens to food</td><td>23, PDF 19</td><td>10</td></tr>
+    <tr><td>10</td><td>Glycemic index and its effect on insulin and lipids</td><td>PDF 20–21</td><td>11</td></tr>
+    <tr><td>11</td><td>Fruit versus fruit juice and the sugar quiz</td><td>28–29</td><td>12</td></tr>
+    <tr><td>12</td><td>Fructose, salt and hidden sodium</td><td>30–31</td><td>13</td></tr>
+    <tr><td>13</td><td>Sugar-sweetened beverage intake and outcomes</td><td>32–33</td><td>14</td></tr>
+    <tr><td>14</td><td>SSB mechanisms and the sugar in drinks</td><td>34–35</td><td>15</td></tr>
+    <tr><td>15</td><td>Trans fats, their effects and the WHO limit</td><td>37–40</td><td>16</td></tr>
+    <tr><td>16</td><td>Dietary factors in chronic kidney disease</td><td>42–43</td><td>17</td></tr>
+    <tr><td>17</td><td>NOVA food classes and diabetes risk</td><td>50–51</td><td>18</td></tr>
+    <tr><td>18</td><td>Dietary patterns and Mediterranean composition</td><td>60–61</td><td>19</td></tr>
+    <tr><td>19</td><td>Benefits of the Mediterranean diet and olive oil</td><td>62</td><td>20</td></tr>
+    <tr><td>20</td><td>Polyphenol sources in a Mediterranean cohort</td><td>65–66</td><td>21</td></tr>
+    <tr><td>21</td><td>Fruit, vegetables and plant sterols</td><td>67–68</td><td>22</td></tr>
+    <tr><td>22</td><td>IGF-1 signaling, PUFAs and olive oil</td><td>69–70</td><td>23</td></tr>
+    <tr><td>23</td><td>Physical inactivity: the burden</td><td>73–74</td><td>24</td></tr>
+    <tr><td>24</td><td>The WHO activity guideline</td><td>75</td><td>25</td></tr>
+    <tr><td>25</td><td>Sedentary time and daily steps</td><td>76–77</td><td>26</td></tr>
+    <tr><td>26</td><td>Health benefits of physical activity</td><td>83–85</td><td>27</td></tr>
+    <tr><td></td><td>Summary</td><td>3–85</td><td>28</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 1 of 26</span><span><b>Slides 3, 5</b> · p. 2</span></div>
+  <h1>Defining health promotion and the SDGs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="14-nutrition-for-health-promotion-handoutPM-slides/003.jpg" alt=""><figcaption>s3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="14-nutrition-for-health-promotion-handoutPM-slides/004.jpg" alt=""><figcaption>s5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>s3</small></h2>
+      <ul>
+        <li>Health promotion is the process of <span class="k">enabling people</span> to increase control over, and to improve, their health (Health Promotion Glossary, Ottawa, 1998).</li>
+        <li>WHO defines health as a state of complete <span class="k">physical, mental and social</span> well-being, and not merely the absence of disease or infirmity.</li>
+      </ul>
+      <h2>Sustainable development goals <small>s5</small></h2>
+      <ul>
+        <li>The 2030 Agenda for Sustainable Development was adopted by all UN Member States in <span class="k">2015</span>, from 194 countries.</li>
+        <li>At its heart are <span class="k">17</span> Sustainable Development Goals (SDGs), an urgent call for action by all countries, developed and developing, in a global partnership.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which three dimensions of health does the WHO definition name, and what is health not merely? <span class="src">Check</span></li>
+      <li>In which year was the 2030 Agenda adopted, by how many countries, and how many SDGs sit at its heart? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Physical, mental and social well-being; health is not merely the absence of disease or infirmity.</p>
+    <p><b>2.</b> Adopted in 2015 by all UN Member States, from 194 countries; 17 SDGs sit at its heart.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 2 of 26</span><span><b>Slides 8</b> · p. 3</span></div>
+  <h1>The WHO 12 tips to be healthy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="14-nutrition-for-health-promotion-handoutPM-slides/005.jpg" alt=""><figcaption>s8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The #CHOOSEHEALTH tips <small>s8</small></h2>
+      <ul>
+        <li>The tips come from the 9th Global Conference on Health Promotion, Shanghai 2016 (#CHOOSEHEALTH).</li>
+        <li>Diet and activity:<ul><li>Eat a <span class="k">healthy diet</span></li><li>Be <span class="k">physically active</span> every day, your way</li></ul></li>
+        <li>Risk behaviors:<ul><li>Don't use any form of tobacco</li><li>Avoid or minimize use of alcohol</li><li>Manage stress for your physical and mental health</li></ul></li>
+        <li>Protection:<ul><li>Get vaccinated</li><li>Practice good hygiene</li><li>Don't speed, or drink and drive</li><li>Wear a seat-belt when driving and a helmet when cycling</li><li>Practice safe sex</li></ul></li>
+        <li><span class="k">Regularly check</span> your health, and breast feeding is best for babies.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the tips that concern tobacco, alcohol and stress. <span class="src">Check</span></li>
+      <li>Which two tips address diet and physical activity? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Don't use any form of tobacco; avoid or minimize use of alcohol; manage stress for physical and mental health.</p>
+    <p><b>2.</b> Eat a healthy diet, and be physically active every day, your way.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 3 of 26</span><span><b>Slides 9–10</b> · p. 4</span></div>
+  <h1>Primary and secondary prevention</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="14-nutrition-for-health-promotion-handoutPM-slides/006.jpg" alt=""><figcaption>s9</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="14-nutrition-for-health-promotion-handoutPM-slides/007.jpg" alt=""><figcaption>s10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Primary prevention <small>s9</small></h2>
+      <ul>
+        <li><span class="k">Education</span> is the starred (***) core.</li>
+        <li>Its parts:<ul><li><span class="k">Lifestyle modification</span></li><li>Balanced and good nutrition</li><li>Exercise</li><li><span class="k">Relaxation</span></li></ul></li>
+        <li>It requires good support.</li>
+      </ul>
+      <h2>Secondary prevention <small>s10</small></h2>
+      <ul>
+        <li>Early detection by surveillance and screening, plus prompt treatment.</li>
+        <li>The stage aims to reduce suffering and give <span class="k">complete recovery</span>.</li>
+        <li>Disease runs from healthy through subclinical and clinical stages and then disability toward death, with biochemical change first, then physiological, functional and anatomical change.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not tertiary: secondary prevention aims at early detection and cure through screening, whereas tertiary prevention limits disability and complications after disease is established.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is considered as the primary health promotion? <span class="src">AC80</span>
+        <div class="opts"><span>1. Provide and advise healthcare information to public</span><span>2. Measurement of blood pressure to prevent hypertension</span><span>3. Provide palliative care to end-stage lung cancer patients</span><span>4. Assess the lipid profile to prevent dyslipidemia</span><span>5. Increase quality of life to elderly patients</span></div></li>
+      <li>What is primary health promotion? <span class="src">AC81</span>
+        <div class="opts"><span>A. Insulin therapy for diabetes</span><span>B. Smoking cessation consulting</span><span>C. Rehabilitation after stroke</span><span>D. LDL screening</span><span>E. Physical therapy after hip fracture</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Primary means education and lifestyle change, so informing the public fits. BP and lipid checks are secondary; palliative care and quality of life are tertiary.</p>
+    <p><b>2. B</b> Smoking cessation advice is education and lifestyle change (primary). LDL screening is secondary; rehabilitation after stroke or hip fracture is tertiary; insulin treats established disease.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 4 of 26</span><span><b>Slides 11–12</b> · p. 5</span></div>
+  <h1>Tertiary prevention and a self-test</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="14-nutrition-for-health-promotion-handoutPM-slides/008.jpg" alt=""><figcaption>s11</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="14-nutrition-for-health-promotion-handoutPM-slides/009.jpg" alt=""><figcaption>s12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Tertiary prevention <small>s11</small></h2>
+      <ul>
+        <li>Limit <span class="k">disability</span> and complications, where saving life ranks above saving limbs.</li>
+        <li>Increase <span class="k">quality of life</span> (QOL).</li>
+        <li>Return patients to society as soon as possible, with the highest self-respect (physical and mental status).</li>
+        <li>The QoL circle links health, work, financial and material wellbeing, belonging, personal safety, quality of environment, emotional wellbeing and social relationships.</li>
+      </ul>
+      <h2>Self-test <small>s12</small></h2>
+      <ul>
+        <li>Taking care of yourself is the best and most affordable way to maintain health and well-being, and the quiz answers it with <span class="k">primary</span> health promotion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which level of prevention aims to limit disability and complications and to increase quality of life? <span class="src">Check</span></li>
+      <li>Taking care of yourself is the best and most affordable way to maintain health. Which level of health promotion does the lecture's quiz give? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Tertiary prevention: save life over saving limbs, and return patients to society with the highest self-respect.</p>
+    <p><b>2.</b> Primary health promotion.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 5 of 26</span><span><b>Slides 13, 15</b> · p. 6</span></div>
+  <h1>Anthropometry screening and the modifiable risk behaviors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="14-nutrition-for-health-promotion-handoutPM-slides/010.jpg" alt=""><figcaption>s13</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="14-nutrition-for-health-promotion-handoutPM-slides/011.jpg" alt=""><figcaption>s15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anthropometry in children <small>s13</small></h2>
+      <ul>
+        <li>Assessment of nutritional status by anthropometry (measurement of body size) in children is health promotion at the <span class="k">secondary</span> level.</li>
+        <li>Early detection (surveillance and screening) and prompt treatment define this level.</li>
+      </ul>
+      <h2>Modifiable behaviors <small>s15</small></h2>
+      <ul>
+        <li>Health promotion for the prevention and control of diseases targets modifiable behaviors:<ul><li><span class="k">Unhealthy diet</span></li><li><span class="k">Physical inactivity</span></li><li><span class="k">Tobacco use</span></li><li>Alcohol use</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A school measures the height and weight of its pupils to judge their nutritional status. At which level of health promotion does this sit? <span class="src">Check</span></li>
+      <li>Name the four modifiable behaviors that the lecture ties to disease prevention and control. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Secondary: anthropometry in children is the lecture's example of early detection through screening.</p>
+    <p><b>2.</b> Unhealthy diet, physical inactivity, tobacco use and alcohol use.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 6 of 26</span><span><b>Slides 17–18</b> · p. 7</span></div>
+  <h1>Noncommunicable diseases: burden, types and metabolic syndrome criteria</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="14-nutrition-for-health-promotion-handoutPM-slides/013.jpg" alt=""><figcaption>s17</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="14-nutrition-for-health-promotion-handoutPM-slides/014.jpg" alt=""><figcaption>s18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Burden <small>s17</small></h2>
+      <ul>
+        <li>Noncommunicable diseases (NCDs) cause over <span class="k">74%</span> of all deaths worldwide, or 41 million people.</li>
+        <li>17 million people die prematurely, aged between 30 and 69.</li>
+        <li>Of all NCD deaths, <span class="k">77%</span> are in low- and middle-income countries.</li>
+      </ul>
+      <h2>Definition and types <small>s18</small></h2>
+      <ul>
+        <li>An NCD is <span class="k">not infectious</span> and is not passed from one organism to another.</li>
+        <li>It can be inherited (a gene predisposes, for example to some cancers) or caused by lifestyle factors: poor diet, lack of exercise, overexposure to the sun, misuse of drugs.</li>
+        <li>Four major types: cardiovascular diseases, <span class="k">diabetes</span>, chronic respiratory diseases and cancer.</li>
+        <li>Other types: chronic kidney disease, fatty liver, metabolic syndrome, depression, cognitive impairment, neurodegenerative disease.</li>
+        <li>Metabolic syndrome is drawn with insulin resistance, visceral obesity, hypertension, high triglycerides and low HDL cholesterol.</li>
+      </ul>
+      <h2>Metabolic syndrome criteria for Asian Indians <small>s18</small></h2>
+      <ul>
+        <li>Waist: men over <span class="k">90 cm</span> (35.4 inches), women over <span class="k">80 cm</span> (31.5 inches).</li>
+        <li>Triglycerides: <span class="k">150 mg/dL</span> or more.</li>
+        <li>HDL-C: under 40 mg/dL in men, under 50 mg/dL in women.</li>
+        <li>Blood pressure: 130/85 mm Hg or more; fasting glucose: 100 mg/dL or more.</li>
+        <li>For Americans the waist cut-offs are 102 cm for men and 88 cm for women.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 50-year-old Asian Indian man has waist 94 cm, triglycerides 160 mg/dL, HDL-C 45 mg/dL, blood pressure 128/82 mm Hg and fasting glucose 98 mg/dL. How many of the lecture's five criteria does he meet? <span class="src">Check</span></li>
+      <li>What share of all deaths do NCDs cause, and what share of NCD deaths fall in low- and middle-income countries? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Two: waist over 90 cm and triglycerides 150 mg/dL or more. HDL-C is not under 40, BP is under 130/85, glucose is under 100.</p>
+    <p><b>2.</b> Over 74% of all deaths (41 million people); 77% of NCD deaths are in low- and middle-income countries.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 7 of 26</span><span><b>Slides PDF 15–16</b> · p. 8</span></div>
+  <h1>Diabetes burden and metabolic syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="14-nutrition-for-health-promotion-handoutPM-slides/015.jpg" alt=""><figcaption>PDF 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="14-nutrition-for-health-promotion-handoutPM-slides/016.jpg" alt=""><figcaption>PDF 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diabetes burden <small>PDF 15</small></h2>
+      <ul>
+        <li>Diabetes is the most prevalent endocrine disorder.</li>
+        <li>Over half a billion people live with diabetes, and it caused <span class="k">6.7 million</span> deaths in 2021 alone (IDF Diabetes Atlas).</li>
+        <li>Over 537 million adults aged 20 to 79 live with diabetes, 10.5% of that age group.</li>
+        <li>Diabetes incidence is predicted to rise to 643 million (11.3%) by 2030 and <span class="k">783 million</span> (12.2%) by 2045.</li>
+        <li>Thailand has 9.7% of its population aged 20 to 79 with diabetes.</li>
+        <li>The rise in type 2 diabetes (T2D) prevalence goes with a concomitant rise in metabolic disorders.</li>
+      </ul>
+      <h2>Metabolic syndrome as a consequence of obesity <small>PDF 16</small></h2>
+      <ul>
+        <li><span class="k">Abdominal obesity</span> sits at the center of the main and additional conditions.</li>
+        <li>Conditions: impaired kidney function, fatty liver disease, hypertension, heart failure with preserved ejection fraction, obstructive sleep apnoea, pre-diabetes and diabetes, polycystic ovary syndrome, atherogenic dyslipidaemia, sympathetic activation and tachycardia, hyperuricaemia, chronic inflammation (CRP).</li>
+        <li>Any patient with metabolic syndrome should at least be seen as a <span class="k">high cardiovascular risk</span> patient.</li>
+        <li><span class="k">Early intervention</span> can prevent the development, or slow the progression, of individual components.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What does the lecture say about the rise in type 2 diabetes prevalence and metabolic disorders? <span class="src">Check</span></li>
+      <li>Which cardiovascular risk category should any patient with metabolic syndrome at least be placed in? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The increase in T2D prevalence goes with a concomitant rise in the incidence of metabolic disorders.</p>
+    <p><b>2.</b> High cardiovascular risk, with comprehensive assessment and lifestyle modification alongside medical treatment.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 8 of 26</span><span><b>Slides 22</b> · p. 9</span></div>
+  <h1>Type 2 diabetes and insulin resistance</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="14-nutrition-for-health-promotion-handoutPM-slides/017.jpg" alt=""><figcaption>s22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Type 2 diabetes and insulin resistance <small>s22</small></h2>
+      <ul>
+        <li>After a meal the digestive system converts food into glucose, and insulin pulls that glucose into cells.</li>
+        <li>In impaired insulin activity glucose remains in the blood, which can cause or contribute to heart disease, stroke, kidney disease and other problems.</li>
+        <li>Thai flow: glucose that is not used for energy is stored as glycogen, and what is still left becomes fat.</li>
+        <li>In insulin resistance:<ul><li>Muscle: <span class="k">↓ glucose uptake</span></li><li>Adipose tissue: ↑ {lipolysis}, ↑ fat mass (obesity), ↓ glucose uptake</li><li>Liver: ↑ glucose output, ↑ {de novo lipogenesis}, ↑ {glycogen synthesis}</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Under insulin resistance, what happens to glucose uptake in muscle and in adipose tissue, and to glucose output from the liver? <span class="src">Check</span></li>
+      <li>What does the lecture say happens to glucose that is not used for energy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Glucose uptake falls in muscle and in adipose tissue; liver glucose output rises.</p>
+    <p><b>2.</b> It is stored as glycogen, and what is still left becomes fat.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 9 of 26</span><span><b>Slides 23, PDF 19</b> · p. 10</span></div>
+  <h1>Diabetes diagnostic cut-offs and what happens to food</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="14-nutrition-for-health-promotion-handoutPM-slides/018.jpg" alt=""><figcaption>s23</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="14-nutrition-for-health-promotion-handoutPM-slides/019.jpg" alt=""><figcaption>PDF 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnosing diabetes <small>s23</small></h2>
+      <ul>
+        <li>Diabetes: A1C <span class="k">6.5 percent</span> or above.</li>
+        <li>Diabetes: fasting plasma glucose <span class="k">126 mg/dL</span> or above.</li>
+        <li>Diabetes: oral glucose tolerance test <span class="k">200 mg/dL</span> or above.</li>
+        <li>Prediabetes: A1C 5.7 to 6.4, fasting plasma glucose 100 to 125, oral glucose tolerance test 140 to 199 mg/dL.</li>
+        <li>Normal: A1C about 5, fasting plasma glucose 99 or below, oral glucose tolerance test 139 mg/dL or below.</li>
+        <li>High HbA1c means more glucose attached to red blood cells; low HbA1c means less.</li>
+      </ul>
+      <h2>Fate of the food eaten <small>PDF 19</small></h2>
+      <ul>
+        <li>Food splits into proteins, complex carbohydrates and triglycerides.</li>
+        <li>Proteins → amino acids → {protein synthesis}, or energy production.</li>
+        <li>Complex carbohydrates → glucose → energy production (ADP → ATP), or <span class="k">glycogen</span> storage in liver and skeletal muscle.</li>
+        <li>Triglycerides → glycerol and fatty acids → energy production, or {lipid synthesis} and storage.</li>
+        <li>Starvation response: <span class="k">cannibalization of muscle tissue</span>; breakdown of stored fat gives weight loss.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has HbA1c 6.0 percent and fasting plasma glucose 110 mg/dL. How do the lecture's cut-offs classify him? <span class="src">Check</span></li>
+      <li>In which tissues is glucose stored as glycogen according to the lecture's food-fate scheme? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Prediabetes: A1C 5.7 to 6.4 and fasting plasma glucose 100 to 125 mg/dL, below the diabetes values of 6.5 and 126.</p>
+    <p><b>2.</b> Liver and skeletal muscle.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 10 of 26</span><span><b>Slides PDF 20–21</b> · p. 11</span></div>
+  <h1>Glycemic index and its effect on insulin and lipids</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="14-nutrition-for-health-promotion-handoutPM-slides/020.jpg" alt=""><figcaption>PDF 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="14-nutrition-for-health-promotion-handoutPM-slides/021.jpg" alt=""><figcaption>PDF 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Glycemic index (GI) <small>PDF 20</small></h2>
+      <ul>
+        <li>GI measures how much a food can affect blood sugar levels.</li>
+        <li>A low GI is <span class="k">55 or less</span>: the food causes a lower and slower increase in blood glucose and therefore insulin.</li>
+        <li>The printed bands are low, medium (56 to 69) and high (70 and above).</li>
+        <li>Rapidly digested or absorbed carbohydrates give a high, sharp glucose peak, whereas slowly digested ones give a low, flat curve.</li>
+        <li><span class="k">Low-glycemic-index diets</span> are recommended for metabolic syndrome: decreased CVD risk and reduced glycosylated hemoglobin in type 1 and 2 DM.</li>
+      </ul>
+      <h2>Effects of GI on insulin and lipids <small>PDF 21</small></h2>
+      <ul>
+        <li>A diet rich in <span class="k">fiber</span> reduced insulinemia by <span class="k">10%</span> and insulin resistance (by HOMA index) by <span class="k">13%</span>.</li>
+        <li>Diets with low GI give lower fasting triglycerides and LDL-cholesterol.</li>
+        <li>A high intake of high-GI carbohydrates causes insulin resistance directly and contributes to T2DM in persons with metabolic syndrome.</li>
+        <li>After a meal, insulin from the pancreas stimulates uptake and storage of glucose in muscle, liver and fat-storing cells.</li>
+        <li>Several hours later, glucagon stimulates breakdown of glycogen into glucose and synthesis of new glucose.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A food has a glycemic index of 48. Is that low, medium or high, and what does it do to blood glucose? <span class="src">Check</span></li>
+      <li>By what percent did a fiber-rich diet reduce insulinemia, and by what percent insulin resistance measured by HOMA? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Low (55 or less): blood glucose and insulin rise lower and more slowly.</p>
+    <p><b>2.</b> Insulinemia fell by 10% and HOMA insulin resistance by 13%.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 11 of 26</span><span><b>Slides 28–29</b> · p. 12</span></div>
+  <h1>Fruit versus fruit juice and the sugar quiz</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="14-nutrition-for-health-promotion-handoutPM-slides/022.jpg" alt=""><figcaption>s28</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="14-nutrition-for-health-promotion-handoutPM-slides/023.jpg" alt=""><figcaption>s29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fruit versus fruit juice <small>s28</small></h2>
+      <ul>
+        <li>Moderate total fruit intake had <span class="k">36%</span> lower odds of diabetes at 5 years, after adjusting for dietary and lifestyle confounders.</li>
+        <li>Fresh fruits do not spike blood sugar and insulin the way processed fruit and food do.</li>
+        <li>The <span class="k">fiber</span> in fruits slows the absorption of sugar into the blood stream.</li>
+        <li>A healthy diet may include whole fruits but not fruit juice, to mitigate T2DM risk.</li>
+      </ul>
+      <h2>Quiz <small>s29</small></h2>
+      <ul>
+        <li>The most dangerous sugar for patients with diabetes is <span class="k">corn syrup</span>, not honey, maple syrup or table sugar.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the AusDiab cohort, how much lower were the odds of diabetes at 5 years with moderate fruit intake, and does the benefit extend to fruit juice? <span class="src">Check</span></li>
+      <li>Which sugar did the lecture's quiz name as the most dangerous for patients with diabetes? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 36% lower odds; no, the lecture says whole fruits but not fruit juice, since fiber slows sugar absorption.</p>
+    <p><b>2.</b> Corn syrup; high fructose intake is linked to hypertension, diabetes and raised CV risk.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 12 of 26</span><span><b>Slides 30–31</b> · p. 13</span></div>
+  <h1>Fructose, salt and hidden sodium</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="14-nutrition-for-health-promotion-handoutPM-slides/024.jpg" alt=""><figcaption>s30</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="14-nutrition-for-health-promotion-handoutPM-slides/025.jpg" alt=""><figcaption>s31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fructose <small>s30</small></h2>
+      <ul>
+        <li>High-fructose corn syrup is free glucose plus fructose, whereas sucrose has them joined by a <span class="k">glycosidic bond</span>.</li>
+        <li>High fructose intake is associated with <span class="k">hypertension</span>, diabetes mellitus and related metabolic derangements that raise CV risk.</li>
+        <li>On a high-fructose diet:<ul><li>Jejunal absorption of salt and fructose rises</li><li>Leptin and insulin resistance raise sympathetic output</li><li>Kidney salt reabsorption, renin release and plasma volume rise, so blood pressure stays high (positive feedback)</li></ul></li>
+        <li>On a low-fructose diet, negative feedback restores normal blood pressure.</li>
+      </ul>
+      <h2>Hidden sodium in food <small>s31</small></h2>
+      <ul>
+        <li>Sodium is not only in salt and seasoning:<ul><li><span class="k">Sodium nitrite</span>: ham, Chinese sausage, naem</li><li><span class="k">Monosodium glutamate</span> (flavor enhancer): seasoning powder, soup cubes</li><li>Sodium benzoate (preservative): sauces, salad dressing, jam</li><li><span class="k">Sodium bicarbonate</span> (baking powder): cookies, donuts, cake</li><li>Sodium sorbate (preservative in cheese): cheese, margarine</li><li>Sodium alginate (stabilizer): jelly, pearls, ice cream</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which conditions is high fructose intake associated with, according to the lecture? <span class="src">Check</span></li>
+      <li>Name the sodium compound used as a flavor enhancer and the foods that carry it. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Hypertension, diabetes mellitus and related metabolic derangements that raise cardiovascular risk.</p>
+    <p><b>2.</b> Monosodium glutamate, found in seasoning powder and soup cubes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 13 of 26</span><span><b>Slides 32–33</b> · p. 14</span></div>
+  <h1>Sugar-sweetened beverage intake and outcomes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="14-nutrition-for-health-promotion-handoutPM-slides/026.jpg" alt=""><figcaption>s32</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="14-nutrition-for-health-promotion-handoutPM-slides/027.jpg" alt=""><figcaption>s33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Intake and outcomes <small>s32–33</small></h2>
+      <ul>
+        <li>Mean intake of sugar-sweetened beverages (SSBs) in 2015 was mapped by country in bands from 0 to 99 up to 600 or more grams per day.</li>
+        <li>Over 18.5 years of follow-up, 15,486 US adults with type 2 diabetes (average age 61.3 years) were studied.</li>
+        <li>Higher SSB intake (<span class="k">over 1 serving</span> per day) was associated with higher all-cause mortality and CVD incidence and mortality.</li>
+        <li>Coffee, tea, plain water and low-fat milk were <span class="k">inversely associated</span> with all-cause mortality.</li>
+        <li>Significantly more likely to die from atherosclerosis.</li>
+        <li>SSBs include colas, other carbonated SSBs, non-carbonated SSBs (fruit punches, lemonades, other fruit drinks) and energy drinks.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In adults with type 2 diabetes, which drinks were inversely associated with all-cause mortality, unlike SSBs? <span class="src">Check</span></li>
+      <li>What cause of death were SSB drinkers significantly more likely to die from? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Coffee, tea, plain water and low-fat milk.</p>
+    <p><b>2.</b> Atherosclerosis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 14 of 26</span><span><b>Slides 34–35</b> · p. 15</span></div>
+  <h1>SSB mechanisms and the sugar in drinks</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="14-nutrition-for-health-promotion-handoutPM-slides/028.jpg" alt=""><figcaption>s34</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="14-nutrition-for-health-promotion-handoutPM-slides/029.jpg" alt=""><figcaption>s35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Biological mechanisms <small>s34</small></h2>
+      <ul>
+        <li>SSB intake acts on the brain's dopaminergic reward system and adds liquid calories, both leading to obesity.</li>
+        <li>Sucrose or HFCS gives a high glycaemic load and hyperinsulinaemia.</li>
+        <li>In the liver, sucrose or HFCS raises <span class="k">uric acid</span> (→ gout) and <span class="k">{de novo lipogenesis}</span> (→ ↑ triglycerides and/or cholesterol → ↑ VAT and ectopic lipid → non-alcoholic fatty liver disease).</li>
+        <li>Obesity → hypertension, insulin resistance, inflammation, dyslipidaemia → metabolic syndrome, T2DM, cardiovascular disease and obesity-related cancers.</li>
+      </ul>
+      <h2>Sugar in drinks (Thai guide) <small>s35</small></h2>
+      <ul>
+        <li>WHO advises no more than <span class="k">6 teaspoons</span> of sugar per day.</li>
+        <li>Soda (325 to 345 mL) holds 8 to 9 teaspoons, boxed fruit juice (200 mL) holds 6 and canned coffee (180 mL) holds 4.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient drinks one 325 to 345 mL can of soda a day. How much sugar is that by the lecture's Thai guide, and how does it compare with the WHO daily limit? <span class="src">Check</span></li>
+      <li>Which pathway in the liver does SSB-derived sucrose or HFCS raise, leading to higher triglycerides and fatty liver disease? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 8 to 9 teaspoons, above the WHO limit of 6 teaspoons per day.</p>
+    <p><b>2.</b> De novo lipogenesis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 15 of 26</span><span><b>Slides 37–40</b> · p. 16</span></div>
+  <h1>Trans fats, their effects and the WHO limit</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="14-nutrition-for-health-promotion-handoutPM-slides/030.jpg" alt=""><figcaption>s37</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="14-nutrition-for-health-promotion-handoutPM-slides/031.jpg" alt=""><figcaption>s38</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="14-nutrition-for-health-promotion-handoutPM-slides/032.jpg" alt=""><figcaption>s39</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="14-nutrition-for-health-promotion-handoutPM-slides/033.jpg" alt=""><figcaption>s40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Saturated and trans fats <small>s37</small></h2>
+      <ul>
+        <li>Saturated fats are found mainly in animal foods (dairy, meat, poultry) and <span class="k">raise LDL</span> cholesterol, building up plaque in the arteries.</li>
+        <li>Trans fats are "fake fats", rarely found in raw natural foods and produced by manufacturers, who add hydrogen to liquid vegetable oil (partially hydrogenated oils).</li>
+        <li>They prolong shelf-life, <span class="k">raise LDL</span> and <span class="k">lower HDL</span>, increasing heart disease risk.</li>
+        <li>Artificial trans fat in the food supply was banned by the FDA.</li>
+      </ul>
+      <h2>Trans fats and type 2 diabetes <small>s38</small></h2>
+      <ul>
+        <li>Industrial trans fatty acids elevate the incidence of type 2 diabetes.</li>
+        <li>Trans fatty acids inhibit <span class="k">PPAR-γ</span>, which feeds the insulin signal IRS-1 → PI3K → Akt → AS160 → GLUT4.</li>
+        <li>↑ FFA → ↑ fatty acyl-CoA and DAG → ↑ PKC → ↑ IRS-1 serine and ↓ IRS-1 tyrosine phosphorylation, which inhibits that signal.</li>
+      </ul>
+      <h2>Labels and the WHO limit <small>s39–40</small></h2>
+      <ul>
+        <li>Labels of Thai biscuits and cakes highlight margarine and shortening in the ingredient list.</li>
+        <li>WHO advises avoiding trans fat, or at most <span class="k">2.2 g</span> per day.</li>
+        <li>Food should contain at most <span class="k">0.5 g</span> of trans fat per unit of consumption.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Consumption of which of the following could lead to an increased rate of NCDs? <span class="src">AC80</span>
+        <div class="opts"><span>1. Artificial trans fat</span><span>2. MUFA</span><span>3. PUFA</span><span>4. Complex carbohydrates</span><span>5. Fermented food</span></div></li>
+      <li>What daily limit for trans fat does the Thai donut guide give from WHO, and what maximum per unit of consumption? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Artificial trans fat raises LDL, lowers HDL and raises type 2 diabetes incidence. MUFA and PUFA are the protective fats of the Mediterranean diet.</p>
+    <p><b>2.</b> Avoid trans fat, or at most 2.2 g per day; food should hold at most 0.5 g per unit of consumption.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 16 of 26</span><span><b>Slides 42–43</b> · p. 17</span></div>
+  <h1>Dietary factors in chronic kidney disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="14-nutrition-for-health-promotion-handoutPM-slides/034.jpg" alt=""><figcaption>s42</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="14-nutrition-for-health-promotion-handoutPM-slides/035.jpg" alt=""><figcaption>s43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Protein, acid and toxins <small>s42</small></h2>
+      <ul>
+        <li>Recommended protein intake: <span class="k">0.8 g/kg/day</span>.</li>
+        <li>Animal protein ↑ phosphate bioavailability, ↑ acid load and ↑ proteolytic fermentation by gut microbiota, → metabolic acidosis and uremic toxins (indoxyl sulfate, p-cresyl sulfate) → CKD.</li>
+        <li>Plant protein ↑ <span class="k">plasma bicarbonate</span>, which counters metabolic acidosis.</li>
+        <li>Dietary fibre counters uremic toxins.</li>
+      </ul>
+      <h2>Minerals and other factors <small>s42</small></h2>
+      <ul>
+        <li>Phosphate (soda) raises serum phosphate, while vitamin D counters the rise.</li>
+        <li>↑ Serum phosphate → hyperparathyroidism and vascular calcification → CKD.</li>
+        <li>Sodium → hypertension → CKD, and n-3 PUFAs counter CRP and hypertension.</li>
+        <li>Potassium: hyperkalaemia in advanced CKD, whereas in early CKD it counters hypertension.</li>
+        <li>Fructose → CRP, MCP-1 and uric acid → CKD.</li>
+      </ul>
+      <h2>Limit high-phosphorus foods <small>s43</small></h2>
+      <ul>
+        <li>Meat, poultry, fish: cooked portion about 2 to 3 ounces (a deck of cards).</li>
+        <li>Nuts: portions to 1/4 cup; beans and lentils: 1/2 cup.</li>
+        <li>Dairy: 1/2 cup of yogurt or milk, or 1 slice of cheese.</li>
+        <li><span class="k">Cola</span> and packaged iced tea: avoid; bran cereal and oatmeal: replace with non-bran cereals.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What protein intake does the lecture recommend for chronic kidney disease, and which protein source raises plasma bicarbonate? <span class="src">Check</span></li>
+      <li>Which drinks does the lecture tell patients to avoid outright for their phosphorus content? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 0.8 g/kg/day; plant protein, which counters metabolic acidosis.</p>
+    <p><b>2.</b> Cola and packaged iced tea.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 17 of 26</span><span><b>Slides 50–51</b> · p. 18</span></div>
+  <h1>NOVA food classes and diabetes risk</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="14-nutrition-for-health-promotion-handoutPM-slides/036.jpg" alt=""><figcaption>s50</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="14-nutrition-for-health-promotion-handoutPM-slides/037.jpg" alt=""><figcaption>s51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>NOVA food classification <small>s50</small></h2>
+      <ul>
+        <li>Four groups:<ul><li>Unprocessed or minimally processed foods: legumes, vegetables, fruits, grains, nuts, beef, eggs, chicken, milk</li><li>Processed culinary ingredients: salt, sugar, vegetable oils, butter and other fats</li><li>Processed foods: bottled vegetables or meat in salt solution, fruits in syrup, bread, cheeses</li><li><span class="k">Ultra-processed</span> foods: infant formulas, cookies, ice cream, ready-to-eat meals, soft drinks, hamburgers, nuggets</li></ul></li>
+        <li>These products are derived from foods or parts of foods with <span class="k">cosmetic food additives</span> not used in culinary.</li>
+        <li>They are high in fat, sugar, salt and additives, with low-cost ingredients, long shelf-life, powerful branding and ready-to-eat convenience.</li>
+        <li>Healthy diets are unaffordable for the poor in every region, and restricting the marketing of unhealthy food, sugary drinks, tobacco and alcohol can largely improve health statistics.</li>
+      </ul>
+      <h2>Ultra-processed food and diabetes <small>s51</small></h2>
+      <ul>
+        <li>Moderate consumption was associated with a <span class="k">12%</span> higher risk of diabetes.</li>
+        <li>High consumption increased the risk of diabetes by <span class="k">31%</span>.</li>
+        <li>The results were significant in both men and women.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>By how much did moderate and high consumption of ultra-processed food raise the risk of diabetes? <span class="src">Check</span></li>
+      <li>Into which NOVA group do ready-to-eat meals, soft drinks and nuggets fall? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Moderate consumption: 12% higher risk; high consumption: 31% higher risk.</p>
+    <p><b>2.</b> Ultra-processed foods, the fourth NOVA group.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 18 of 26</span><span><b>Slides 60–61</b> · p. 19</span></div>
+  <h1>Dietary patterns and Mediterranean composition</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="14-nutrition-for-health-promotion-handoutPM-slides/038.jpg" alt=""><figcaption>s60</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="14-nutrition-for-health-promotion-handoutPM-slides/039.jpg" alt=""><figcaption>s61</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Patterns that prevent diabetes <small>s60</small></h2>
+      <ul>
+        <li>A meta-analysis of prospective studies found that the Mediterranean diet, <span class="k">DASH</span> and <span class="k">AHEI</span> have a strong potential for preventing diabetes.</li>
+      </ul>
+      <h2>Composition <small>s61</small></h2>
+      <ul>
+        <li>The Mediterranean basin includes Greece, Italy, Morocco and Spain.</li>
+        <li>Plant-based cuisine of vegetables, fruits, cereals, nuts and legumes, cooked with substantial olive oil.</li>
+        <li>Moderate fish, seafood and dairy, with limited meat and alcohol (mostly red wine).</li>
+        <li>Energy split: <span class="k">55–60%</span> carbohydrates, under 10% simple sugar, 10 to 15% proteins and 25 to 30% fat.</li>
+        <li>The fat is mostly MUFAs and PUFAs, with <span class="k">extra virgin olive oil</span> as the main source.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What percentages of carbohydrate, protein and fat does the Mediterranean diet give, and what is its main fat source? <span class="src">Check</span></li>
+      <li>Which three dietary patterns did the lecture's meta-analysis say have strong potential to prevent diabetes? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Carbohydrate 55 to 60%, protein 10 to 15%, fat 25 to 30%, mostly MUFAs and PUFAs from extra virgin olive oil.</p>
+    <p><b>2.</b> The Mediterranean diet, DASH and AHEI.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 19 of 26</span><span><b>Slides 62</b> · p. 20</span></div>
+  <h1>Benefits of the Mediterranean diet and olive oil</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="14-nutrition-for-health-promotion-handoutPM-slides/040.jpg" alt=""><figcaption>s62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Effects <small>s62</small></h2>
+      <ul>
+        <li>Olive oil (EVOO) modifies lipid metabolism: ↓ triglycerides, ↓ total cholesterol, ↓ LDL oxidation, ↑ HDL.</li>
+        <li>The diet reduces body weight with a fall in BMI and visceral obesity (↓ NF-κB, oxidative stress, inflammation, macrophage recruitment).</li>
+        <li>The diet and EVOO optimize glucose metabolism: ↓ glucose, ↓ ⟨DPP4⟩, ↑ insulin, ↑ <span class="k">GLP-1</span>.</li>
+        <li>They improve endothelial function and cut cardiovascular risk (↓ oxidized LDL, ↑ total antioxidant capacity, improved blood pressure).</li>
+        <li>They benefit liver steatosis (↓ IL-6, IL-17A, IL-1β, fatty liver index, alanine aminotransferase).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme and which incretin change in the glucose-metabolism effect of the Mediterranean diet and EVOO? <span class="src">Check</span></li>
+      <li>Name two lipid changes that olive oil (EVOO) produces. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> DPP4 falls and GLP-1 rises, with lower glucose and higher insulin.</p>
+    <p><b>2.</b> Lower triglycerides and lower total cholesterol (also lower LDL oxidation and higher HDL).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 20 of 26</span><span><b>Slides 65–66</b> · p. 21</span></div>
+  <h1>Polyphenol sources in a Mediterranean cohort</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="14-nutrition-for-health-promotion-handoutPM-slides/041.jpg" alt=""><figcaption>s65</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="14-nutrition-for-health-promotion-handoutPM-slides/042.jpg" alt=""><figcaption>s66</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Polyphenol sources <small>s65–66</small></h2>
+      <ul>
+        <li>In a Mediterranean cohort from Catania (Italy) polyphenol intake was high, 663.7 mg/d, mainly from nuts.</li>
+        <li>Tea and coffee supplied flavanols and hydroxycinnamic acids, respectively.</li>
+        <li>Cherries supplied anthocyanins and citrus fruit flavanones.</li>
+        <li>Artichokes and olives supplied flavones, while spinach and beans supplied flavanols.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the Catania cohort, which food group supplied most polyphenols, and which two drinks followed? <span class="src">Check</span></li>
+      <li>Which polyphenol classes did tea and coffee supply, respectively? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Nuts supplied most (663.7 mg/d), followed by tea and coffee.</p>
+    <p><b>2.</b> Flavanols from tea and hydroxycinnamic acids from coffee.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 21 of 26</span><span><b>Slides 67–68</b> · p. 22</span></div>
+  <h1>Fruit, vegetables and plant sterols</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="14-nutrition-for-health-promotion-handoutPM-slides/043.jpg" alt=""><figcaption>s67</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="14-nutrition-for-health-promotion-handoutPM-slides/044.jpg" alt=""><figcaption>s68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fruit, vegetables and phytochemicals <small>s67–68</small></h2>
+      <ul>
+        <li>Higher intakes of fruits and vegetables were associated with lower mortality of CVD and cancer.</li>
+        <li>Phytochemical groups: phytosterols, organosulfur compounds, carotenoids, alkaloids, nitrogen compounds and phenolics.</li>
+        <li>A threshold of about <span class="k">5 servings</span> per day: against 2 servings per day, hazard ratios were 0.88 for CVD, 0.90 for cancer and 0.65 for respiratory disease mortality.</li>
+        <li>The lowest risks came with about 2 servings of fruit and 3 of vegetables daily.</li>
+      </ul>
+      <h2>Plant sterols <small>s68</small></h2>
+      <ul>
+        <li>Plant sterols are naturally occurring molecules structurally similar to cholesterol.</li>
+        <li>They reduce intestinal absorption of cholesterol by decreasing the incorporation of dietary and biliary cholesterol into <span class="k">micelles</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient is advised to consume foods enriched with plant sterols to lower LDL cholesterol. What is the primary mechanism of action? <span class="src">AC81</span>
+        <div class="opts"><span>A. Increased cholesterol secretion via bile</span><span>B. Decreases intestinal cholesterol absorption by interfering with micelle formation</span><span>C. Inhibit HMG-CoA reductase, decreasing cholesterol synthesis</span><span>D. Increase LDL uptake at liver by increasing LDL receptors.</span></div></li>
+      <li>Which daily combination of fruit and vegetable servings showed the lowest cancer, CVD and respiratory mortality risks? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Plant sterols resemble cholesterol and reduce its intestinal absorption by cutting its incorporation into micelles. A, C and D are not taught.</p>
+    <p><b>2.</b> About 2 servings of fruit and 3 servings of vegetables a day.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 22 of 26</span><span><b>Slides 69–70</b> · p. 23</span></div>
+  <h1>IGF-1 signaling, PUFAs and olive oil</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="14-nutrition-for-health-promotion-handoutPM-slides/045.jpg" alt=""><figcaption>s69</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="14-nutrition-for-health-promotion-handoutPM-slides/046.jpg" alt=""><figcaption>s70</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Insulin, IGF-1 and tumours <small>s69</small></h2>
+      <ul>
+        <li>Insulin, estrogens, androgens and IGF-1 are powerful cellular <span class="k">mitogens</span>.</li>
+        <li>They are linked to tumours of the breast, colon, prostate, pancreas and <span class="k">endometrium</span>.</li>
+        <li>IGF binds IGF-1R and drives PI3K/AKT (cell survival, inhibition of apoptosis) and MEK/ERK (proliferation, tumor growth).</li>
+        <li>Mediterranean and plant-based diets ↑ IGFBP-1 and IGFBP-2 (IGF binding proteins), which blocks that signaling.</li>
+      </ul>
+      <h2>Olive oil and PUFAs <small>s70</small></h2>
+      <ul>
+        <li>Polyphenol content of olive oils:<ul><li>Virgin: high, about 150 to 400 mg/kg</li><li>Common: low, about 10 to 100 mg/kg</li><li>Pomace: low, about 10 to 30 mg/kg</li><li>Refined: very low, about 0 to 5 mg/kg</li></ul></li>
+        <li>PUFAs act on PPARγ in adipocytes and inflammatory cells: ↑ TG clearance and ↓ inflammatory mediators.</li>
+        <li>PUFAs act on <span class="k">PPARα</span> in the liver: ↑ FA oxidation and ↓ VLDL secretion.</li>
+        <li>Polyphenols, omega-3 fatty acids, fibers and phytosterols may have anti-atherogenic properties, lowering chronic inflammation, obesity, DM and CHD.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the most common cancer associated with diabetes mellitus, particularly in the context of aldosterone-dependent hypertensive syndrome? <span class="src">AC81</span>
+        <div class="opts"><span>A. Endometrial cancer</span><span>B. Small cell lung cancer</span><span>C. Non-small cell lung cancer</span><span>D. Urothelial cancer</span><span>E. Kaposi sarcoma</span></div></li>
+      <li>In which organ does PUFA act on PPARα, and what two effects follow? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Insulin and IGF-1 are mitogens linked to endometrial cancer, which is on the lecture's list (breast, colon, prostate, pancreatic, endometrial); the other options are not. Recall note: the stem wording is garbled.</p>
+    <p><b>2.</b> The liver: ↑ fatty acid oxidation and ↓ VLDL secretion.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 23 of 26</span><span><b>Slides 73–74</b> · p. 24</span></div>
+  <h1>Physical inactivity: the burden</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="14-nutrition-for-health-promotion-handoutPM-slides/047.jpg" alt=""><figcaption>s73</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="14-nutrition-for-health-promotion-handoutPM-slides/048.jpg" alt=""><figcaption>s74</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>WHO action plan <small>s73</small></h2>
+      <ul>
+        <li>The WHO Global Action Plan on Physical Activity 2018–2030 (GAPPA) gives evidence-based recommendations on interventions that address physical inactivity.</li>
+      </ul>
+      <h2>Risk of inactivity <small>s74</small></h2>
+      <ul>
+        <li>Insufficient physical activity is the <span class="k">4th</span> leading risk factor for mortality.</li>
+        <li>About 3.2 million deaths a year are attributable to it; a second number, 32.1 million, is printed without its unit.</li>
+        <li>Insufficiently active people have a <span class="k">20% to 30%</span> higher risk of all-cause mortality than those doing at least 30 minutes of moderate-intensity activity on most days of the week.</li>
+        <li>Relative risks for inactivity:<ul><li>Coronary heart disease 1.19 and stroke 1.19</li><li>Type 2 diabetes 1.17</li><li>Hypertension 1.06</li><li>Colorectal cancer 1.11 and breast cancer 1.09</li><li>Cardiovascular disease mortality 1.30</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What relative risk of cardiovascular disease mortality does physical inactivity carry, and which listed condition has the lowest relative risk? <span class="src">Check</span></li>
+      <li>Where does insufficient physical activity rank among risk factors for mortality? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 1.30 for CVD mortality; hypertension has the lowest, 1.06.</p>
+    <p><b>2.</b> It is the 4th leading risk factor for mortality.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 24 of 26</span><span><b>Slides 75</b> · p. 25</span></div>
+  <h1>The WHO activity guideline</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="14-nutrition-for-health-promotion-handoutPM-slides/049.jpg" alt=""><figcaption>s75</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>WHO 2020 guideline <small>s75</small></h2>
+      <ul>
+        <li>Adults should do at least <span class="k">150 to 300 minutes</span> of moderate-intensity activity a week,</li>
+        <li>or <span class="k">75 to 150 minutes</span> of vigorous-intensity activity,</li>
+        <li>or an equivalent combination of aerobic activity each week.</li>
+        <li>Moderate examples: brisk walking, water aerobics, ballroom dancing, gardening, doubles tennis, biking slower than 10 miles per hour.</li>
+        <li>Vigorous examples: hiking uphill, running, swimming laps, aerobic dancing, heavy yardwork, singles tennis, cycling 10 miles per hour or faster, jumping rope.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>According to the American Heart Association, what is the least amount of aerobic activity per week required for adults to be healthy? <span class="src">AC80</span>
+        <div class="opts"><span>1. Light-intensity exercise for 180 minutes</span><span>2. Light-intensity exercise for 75 minutes</span><span>3. Vigorous-intensity exercise for 60 minutes</span><span>4. Moderate-intensity exercise for 90 minutes</span><span>5. Moderate-intensity exercise for 150 minutes</span></div></li>
+      <li>What weekly amount of vigorous-intensity activity does the WHO 2020 guideline give as the alternative? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 5</b> WHO asks at least 150 minutes of moderate activity a week (150 to 300), or 75 to 150 vigorous; vigorous needs 75, not 60. Recall note: the stem names the AHA, the lecture the WHO.</p>
+    <p><b>2.</b> 75 to 150 minutes of vigorous-intensity activity.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 25 of 26</span><span><b>Slides 76–77</b> · p. 26</span></div>
+  <h1>Sedentary time and daily steps</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="14-nutrition-for-health-promotion-handoutPM-slides/050.jpg" alt=""><figcaption>s76</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="14-nutrition-for-health-promotion-handoutPM-slides/051.jpg" alt=""><figcaption>s77</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sedentary behaviour <small>s76</small></h2>
+      <ul>
+        <li>Sedentary behaviour over 6 h/day, against 2 h/day or less, was associated with higher risks of <span class="k">12 of 45</span> NCDs.</li>
+        <li>Replacing it with equal light, moderate or vigorous activity cut risk in 4, 6 and 10 types of NCDs, respectively.</li>
+        <li>The 12 NCDs ran from migraine (PAF 22.1%) to ischaemic heart disease (PAF 3.7%), with diabetes at 12.1%.</li>
+      </ul>
+      <h2>Daily steps <small>s77</small></h2>
+      <ul>
+        <li>More steps per day were associated with a progressively lower risk of all-cause mortality (15 international cohorts).</li>
+        <li>Median steps by quartile were 3553, 5801, 7842 and 10,901, with hazard ratios (model 2) of 1.00, 0.60, 0.55 and 0.47.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Sedentary behaviour over 6 h/day was linked to higher risk of how many of the 45 NCDs studied? <span class="src">Check</span></li>
+      <li>Which median steps per day and hazard ratio did the top quartile show, model 2? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 12 of 45.</p>
+    <p><b>2.</b> About 10,901 steps per day, with a hazard ratio of 0.47 against 1.00 for the lowest quartile.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Topic 26 of 26</span><span><b>Slides 83–85</b> · p. 27</span></div>
+  <h1>Health benefits of physical activity</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="14-nutrition-for-health-promotion-handoutPM-slides/052.jpg" alt=""><figcaption>s83</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="14-nutrition-for-health-promotion-handoutPM-slides/053.jpg" alt=""><figcaption>s84</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="14-nutrition-for-health-promotion-handoutPM-slides/054.jpg" alt=""><figcaption>s85</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stress and mood <small>s83</small></h2>
+      <ul>
+        <li>Regular physical activity cuts the risk of depression by <span class="k">20% to 30%</span>, and exercise also reduces stress and anxiety.</li>
+        <li>Stress and recovery balance across the week is better in active people (over 3 hours per week) than in inactive people (under 30 minutes).</li>
+      </ul>
+      <h2>Exercise and insulin resistance <small>s84</small></h2>
+      <ul>
+        <li>Insulin resistant: ↑ liver triglyceride, ↑ {de novo lipogenesis} and ↓ muscle <span class="k">glycogen</span>, with glucose steered to the liver and blocked from muscle.</li>
+        <li>After a single bout of exercise: ↓ liver triglyceride, ↓ {de novo lipogenesis} and ↑ muscle <span class="k">glycogen</span>.</li>
+      </ul>
+      <h2>CDC benefit charts <small>s85</small></h2>
+      <ul>
+        <li>Immediate benefits: better <span class="k">sleep</span> quality, less anxiety and lower blood pressure.</li>
+        <li>Brain health: lower risk of dementia and depression.</li>
+        <li>Heart health: lower risk of heart disease, stroke and type 2 diabetes.</li>
+        <li>Cancer prevention: lower risk of eight cancers (bladder, breast, colon, endometrium, esophagus, kidney, lung, stomach).</li>
+        <li>Also healthy weight, bone strength, and balance and coordination (fewer falls).</li>
+        <li>Emerging research suggests activity may boost immune function (improvements in immunosenescence).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How does a single bout of exercise change liver triglyceride and muscle glycogen in an insulin-resistant person? <span class="src">Check</span></li>
+      <li>By how much does regular physical activity reduce depression risk, according to Public Health England? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Liver triglyceride and de novo lipogenesis fall, and muscle glycogen rises.</p>
+    <p><b>2.</b> By 20% to 30%.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Summary</span><span><b>Slides 3–51</b> · p. 28</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Prevention and NCDs <small>s9–18</small></h2>
+      <ul>
+        <li><span class="k">Primary</span> prevention is education and lifestyle modification; secondary is early detection and prompt treatment; tertiary limits disability and raises quality of life.</li>
+        <li>NCDs cause over 74% of deaths, and <span class="k">77%</span> of NCD deaths are in low- and middle-income countries.</li>
+        <li>Metabolic syndrome for Asian Indians: waist over 90 cm (men) or 80 cm (women), triglycerides 150 mg/dL or more.</li>
+      </ul>
+      <h2>Diabetes, carbohydrates and drinks <small>s23–35</small></h2>
+      <ul>
+        <li>Diabetes: A1C <span class="k">6.5 percent</span>, fasting plasma glucose 126 mg/dL, oral glucose tolerance test 200 mg/dL (or above).</li>
+        <li><span class="k">Low-GI</span> foods (55 or less) raise glucose and insulin lower and slower.</li>
+        <li>Moderate total fruit intake had 36% lower diabetes odds, but fruit juice is not advised.</li>
+        <li>WHO advises at most 6 teaspoons of sugar a day; soda holds 8 to 9.</li>
+      </ul>
+      <h2>Fats, kidney and processed foods <small>s37–51</small></h2>
+      <ul>
+        <li>Artificial trans fat raises LDL, lowers HDL and raises type 2 diabetes incidence; WHO limit <span class="k">2.2 g</span> per day.</li>
+        <li>Chronic kidney disease: recommended protein 0.8 g/kg/day, and avoid cola and packaged iced tea.</li>
+        <li>Ultra-processed food raises diabetes risk by <span class="k">12%</span> (moderate) and 31% (high).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which three tests and cut-offs define diabetes in the lecture? <span class="src">Check</span></li>
+      <li>Think: Why are low-GI diets recommended for patients with metabolic syndrome? <span class="src">Check</span></li>
+      <li>Think: A man eats ham, sausage and packaged snacks daily. Which dietary risks from the lecture fit? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> A1C 6.5 percent or above, fasting plasma glucose 126 mg/dL or above, oral glucose tolerance test 200 mg/dL or above.</p>
+    <p><b>2.</b> They cause a lower, slower rise in glucose and insulin, cutting CVD risk and glycosylated hemoglobin, with lower fasting triglycerides and LDL.</p>
+    <p><b>3.</b> Ultra-processed food (diabetes risk up 12% to 31%), artificial trans fat, and hidden sodium such as nitrite.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Nutrition for health promotion · Summary</span><span><b>Slides 60–85</b> · p. 29</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Dietary patterns <small>s60–70</small></h2>
+      <ul>
+        <li>The Mediterranean diet, DASH and AHEI have strong potential to prevent diabetes; the Mediterranean diet gives <span class="k">55–60%</span> carbohydrate, 10 to 15% protein and 25 to 30% fat.</li>
+        <li>Plant sterols cut intestinal cholesterol absorption by lowering its incorporation into <span class="k">micelles</span>.</li>
+        <li>About 5 servings of fruit and vegetables a day carry the lower mortality risks.</li>
+        <li>Insulin and IGF-1 are mitogens linked to breast, colon, prostate, pancreatic and <span class="k">endometrial</span> cancer.</li>
+      </ul>
+      <h2>Physical activity <small>s73–85</small></h2>
+      <ul>
+        <li>WHO: <span class="k">150 to 300 minutes</span> moderate or 75 to 150 minutes vigorous a week.</li>
+        <li>Inactivity is the 4th leading mortality risk factor, with a 20% to 30% higher all-cause risk.</li>
+        <li>Sedentary time over 6 h/day raises risk in 12 of 45 NCDs; more steps lower all-cause mortality.</li>
+        <li>Exercise steers glucose to muscle <span class="k">glycogen</span> and lowers liver triglyceride.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Give the WHO weekly activity targets for adults. <span class="src">Check</span></li>
+      <li>Think: Why can one bout of exercise lower liver triglyceride in an insulin-resistant person? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> At least 150 to 300 minutes moderate, or 75 to 150 minutes vigorous, or an equivalent combination.</p>
+    <p><b>2.</b> Exercise routes glucose into muscle glycogen, so less glucose feeds liver de novo lipogenesis and liver triglyceride falls.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

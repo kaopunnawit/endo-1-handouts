@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study debriefing · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Laboratory Medicine</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Case study debriefing</h1>
+  <p class="meta">Lecturer: ผศ.ดร.พญ.ภรณี กนกโรจน์; Department: ภาควิชาเวชศาสตร์ชันสูตร คณะแพทยศาสตร์ จุฬาฯ (Laboratory Medicine, Faculty of Medicine, Chulalongkorn University); Endocrine System I, academic year 2568</p>
+  <p class="meta">Source: 200369 Case Endo I_debrief_2569.pdf (61 pages, PDF page numbering used)</p>
+  <p class="meta">24 topics · 8 past-paper items from AC69–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/17-case-study-debriefing-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m1 0h2m1 0h2m1 0h1m4 0h1m2 0h2m3 0h1m3 0h7m-41 1h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h3m2 0h1m1 0h1m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m2 0h1m6 0h2m1 0h1m1 0h3m2 0h4m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m4 0h3m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h1m3 0h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h6m2 0h1m-32 1h1m2 0h6m2 0h3m3 0h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-40 1h5m2 0h2m2 0h1m3 0h1m2 0h1m1 0h3m2 0h2m2 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m2 0h7m1 0h3m1 0h2m1 0h1m1 0h2m3 0h4m3 0h3m1 0h1m-38 1h5m1 0h2m2 0h2m1 0h4m2 0h1m2 0h2m4 0h1m1 0h2m1 0h1m1 0h2m-38 1h3m1 0h5m1 0h1m2 0h3m3 0h2m1 0h1m4 0h2m1 0h1m2 0h3m-36 1h1m2 0h1m4 0h3m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h2m-41 1h1m1 0h1m3 0h3m1 0h2m4 0h1m4 0h2m2 0h1m2 0h9m3 0h1m-40 1h1m6 0h2m3 0h1m4 0h2m4 0h1m2 0h1m2 0h1m1 0h2m1 0h6m-40 1h4m1 0h2m2 0h4m1 0h3m1 0h1m2 0h4m6 0h2m6 0h1m-40 1h1m1 0h3m2 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m-37 1h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h1m1 0h4m2 0h2m3 0h1m-41 1h1m3 0h1m4 0h2m1 0h2m3 0h2m3 0h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-40 1h1m3 0h2m1 0h1m5 0h3m4 0h3m1 0h4m1 0h2m2 0h1m3 0h1m-39 1h2m3 0h1m2 0h6m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h2m2 0h2m-36 1h1m4 0h2m1 0h2m6 0h1m4 0h4m1 0h4m2 0h2m1 0h1m1 0h1m-39 1h6m2 0h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h2m4 0h2m1 0h4m2 0h1m1 0h2m-40 1h1m1 0h1m2 0h2m2 0h1m1 0h2m1 0h2m6 0h2m2 0h1m4 0h4m4 0h1m-41 1h2m2 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m4 0h1m2 0h5m1 0h1m1 0h3m1 0h1m1 0h1m-38 1h1m2 0h2m2 0h4m2 0h7m3 0h3m2 0h7m1 0h2m-40 1h2m5 0h1m2 0h3m2 0h1m3 0h1m2 0h1m4 0h1m2 0h1m2 0h7m-41 1h1m2 0h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m3 0h3m1 0h2m2 0h3m1 0h1m1 0h1m2 0h1m-41 1h1m1 0h2m3 0h1m2 0h1m3 0h1m2 0h2m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h3m-39 1h3m2 0h2m3 0h2m5 0h3m4 0h1m2 0h1m2 0h1m1 0h2m5 0h2m-41 1h4m4 0h2m4 0h3m1 0h3m2 0h1m1 0h2m3 0h1m3 0h2m1 0h3m-40 1h2m2 0h4m2 0h1m2 0h2m1 0h1m2 0h1m3 0h2m1 0h4m2 0h7m1 0h1m-33 1h3m1 0h1m5 0h2m1 0h4m1 0h2m1 0h2m1 0h1m3 0h3m-39 1h7m1 0h2m2 0h2m1 0h4m1 0h1m1 0h2m2 0h3m2 0h2m1 0h1m1 0h1m1 0h2m-40 1h1m5 0h1m1 0h1m5 0h2m1 0h1m2 0h3m3 0h1m1 0h1m1 0h3m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h5m1 0h1m1 0h2m1 0h2m1 0h6m2 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h2m2 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m5 0h1m3 0h5m4 0h1m1 0h3m2 0h2m1 0h3m2 0h1m-41 1h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h2m8 0h1m4 0h2m1 0h3m1 0h1m-41 1h7m1 0h1m2 0h1m8 0h1m1 0h2m1 0h1m2 0h1m2 0h3m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Case 1: a toddler with delayed walking and a waddling gait</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Radiographic and skeletal signs of rickets</td><td>5–6</td><td>3</td></tr>
+    <tr><td>3</td><td>Rickets: laboratory results and problem list</td><td>7–8</td><td>4</td></tr>
+    <tr><td>4</td><td>Rickets: diagnosis, differentials and lab interpretation</td><td>9–10</td><td>5</td></tr>
+    <tr><td>5</td><td>Rickets: management and a severe case</td><td>11–12</td><td>6</td></tr>
+    <tr><td>6</td><td>Case 2: history, examination and laboratory findings</td><td>14–16</td><td>7</td></tr>
+    <tr><td>7</td><td>Type 2 diabetes: diagnostic criteria and complications</td><td>17–18</td><td>8</td></tr>
+    <tr><td>8</td><td>Waist circumference and the glycemic decision cycle</td><td>19–21</td><td>9</td></tr>
+    <tr><td>9</td><td>Case 3: history and examination</td><td>23–24</td><td>10</td></tr>
+    <tr><td>10</td><td>Clinical features of acromegaly</td><td>25–27</td><td>11</td></tr>
+    <tr><td>11</td><td>Visual field testing and bitemporal hemianopia</td><td>28–29</td><td>12</td></tr>
+    <tr><td>12</td><td>Case 3: problem list and first laboratory results</td><td>30–31</td><td>13</td></tr>
+    <tr><td>13</td><td>Case 3: annotated results and final problem list</td><td>32–34</td><td>14</td></tr>
+    <tr><td>14</td><td>Diagnosis and metabolic effects of GH excess</td><td>35–36</td><td>15</td></tr>
+    <tr><td>15</td><td>Case 6: history and examination</td><td>38–39</td><td>16</td></tr>
+    <tr><td>16</td><td>Case 6: laboratory results, ECG and problem list</td><td>40–42</td><td>17</td></tr>
+    <tr><td>17</td><td>Case 6: most likely diagnosis and signs explained</td><td>43–44</td><td>18</td></tr>
+    <tr><td>18</td><td>Hypokalemia and the regulation of aldosterone</td><td>45–46</td><td>19</td></tr>
+    <tr><td>19</td><td>Primary aldosteronism: consequences</td><td>47</td><td>20</td></tr>
+    <tr><td>20</td><td>Primary aldosteronism: work-up, causes and treatment</td><td>48–49</td><td>21</td></tr>
+    <tr><td>21</td><td>Quiz 1: mechanism of nutritional rickets</td><td>50–51</td><td>22</td></tr>
+    <tr><td>22</td><td>Quiz 2: metabolic syndrome and its criteria</td><td>52–54</td><td>23</td></tr>
+    <tr><td>23</td><td>Quiz 3: first-line treatment of acromegaly</td><td>55–56</td><td>24</td></tr>
+    <tr><td>24</td><td>Quiz 4 and 5: primary aldosteronism</td><td>57–60</td><td>25</td></tr>
+    <tr><td></td><td>Summary 1 of 2: rickets and type 2 diabetes</td><td>2–21</td><td>26</td></tr>
+    <tr><td></td><td>Summary 2 of 2: acromegaly, aldosteronism and metabolic syndrome</td><td>23–60</td><td>27</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 1 of 24</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>Case 1: a toddler with delayed walking and a waddling gait</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="17-case-study-debriefing-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="17-case-study-debriefing-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="17-case-study-debriefing-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History <small>p2</small></h2>
+      <ul>
+        <li>Parents report a 2-year-old boy with delayed walking who is reluctant to put weight on his legs.</li>
+        <li>When he does walk, he has a waddling gait.</li>
+        <li>Born premature, without major complications at birth.</li>
+        <li><span class="k">Exclusively breastfed</span> until age 1, a picky eater who avoids dairy.</li>
+        <li>Lives in an urban area and spends most of the time <span class="k">indoors</span>.</li>
+      </ul>
+      <h2>Waddling gait <small>p3</small></h2>
+      <ul>
+        <li>Walking on a wide base, walking on toes and increased lumbar lordosis (swayback).</li>
+        <li>Normal in toddlers and in pregnancy (weight changes and ligament laxity).</li>
+        <li>Pathologic: weakness of the <span class="k">proximal muscles</span> of the pelvic girdle.</li>
+        <li>Listed causes:<ul><li>Muscular dystrophy, hip dysplasia or dislocation</li><li>Myopathies (diseases affecting muscle fibers)</li><li>Neurological conditions such as spinal cord injuries</li><li>Metabolic: osteomalacia (soft bones) from <span class="k">vitamin D deficiency</span></li></ul></li>
+      </ul>
+      <h2>Examination <small>p4</small></h2>
+      <ul>
+        <li>Active Thai boy, BW 11.8 kg (P25–50), height 86.5 cm (P25–50).</li>
+        <li><span class="k">Frontal bossing</span> and open anterior fontanel (3 mm).</li>
+        <li>Prominent knobs of bone at the costochondral junctions on both sides.</li>
+        <li>Widening of the wrists and <span class="k">bowing of the legs</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two features of the history that point to low vitamin D supply. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Exclusive breastfeeding until age 1 and little sunlight (he stays mostly indoors). He also avoids dairy products.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 2 of 24</span><span><b>Pages 5–6</b> · p. 3</span></div>
+  <h1>Radiographic and skeletal signs of rickets</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="17-case-study-debriefing-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="17-case-study-debriefing-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Growth plate and metaphysis <small>p5–6</small></h2>
+      <ul>
+        <li>A growing bone has an epiphysis, a physis (growth plate), a metaphysis and a diaphysis.</li>
+        <li><span class="k">Widening</span>: increased growth plate width from defective mineralization.</li>
+        <li><span class="k">Fraying</span>: irregular, indistinct metaphyseal border.</li>
+        <li><span class="k">Cupping</span>: concave deformity of the metaphysis.</li>
+        <li>Loss of the provisional zone of calcification at the distal metaphyses, with splaying of the metaphyses.</li>
+      </ul>
+      <h2>Skull, chest and legs <small>p6</small></h2>
+      <ul>
+        <li><span class="k">Frontal bossing</span>: osteoid accumulation at cranial sutures.</li>
+        <li>Open anterior fontanel (3 mm): delayed closure from poor mineralization.</li>
+        <li><span class="k">Rachitic rosary</span>: enlarged costochondral junctions from unmineralized cartilage overgrowth.</li>
+        <li>Varus angular deformity (<span class="k">genu varum</span>): bowing of both knees.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which radiographic sign is a concave deformity of the metaphysis? <span class="src">Check</span></li>
+      <li>What produces the rachitic rosary? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cupping. Fraying is the irregular, indistinct border and widening is the thicker growth plate.</p>
+    <p><b>2.</b> Enlargement of the costochondral junctions from overgrowth of unmineralized cartilage.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 3 of 24</span><span><b>Pages 7–8</b> · p. 4</span></div>
+  <h1>Rickets: laboratory results and problem list</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="17-case-study-debriefing-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="17-case-study-debriefing-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Laboratory results <small>p7</small></h2>
+      <ul>
+        <li>Calcium 8.2 mg/dL (9.0–11.0): <span class="k">hypocalcemia</span>.</li>
+        <li>Phosphate 3.1 mg/dL (4.5–6.5): <span class="k">hypophosphatemia</span>.</li>
+        <li><span class="k">⟨ALP⟩</span> 631 U/L (100–320): elevated (hyperphosphatasemia).</li>
+        <li>25-OH vitamin D 17.2 ng/mL (≥30): hypovitaminosis D (vitamin D deficiency).</li>
+        <li>Intact PTH 103 pg/mL (15–65): <span class="k">hyperparathyroidism</span>.</li>
+        <li>Urinary calcium excretion: low.</li>
+      </ul>
+      <h2>Problem list <small>p8</small></h2>
+      <ul>
+        <li>Delayed development: delayed walking, waddling gait, underweight and growth retardation.</li>
+        <li>Abnormal bony structure: frontal bossing, knobs of bone at the costochondral junction, wide wrist, bowed legs.</li>
+        <li>Low calcium and low phosphate.</li>
+        <li>Vitamin D deficiency.</li>
+        <li>Raised PTH, called <span class="k">secondary</span>.</li>
+        <li>Elevated alkaline phosphatase.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A mother brings her 2-year-old daughter to the pediatrician because she has noticed that her daughter’s ribs appear knobby on either side of her midline. The mother says that she and her daughter live in an inner-city apartment and rarely go outside. She also notes that she is still breast-feeding her daughter. Which laboratory result would the pediatrician expect to see in this patient? <span class="src">AC69</span>
+        <div class="opts"><span>A. Calcium ↓ / Phosphate ↓ / PTH ↓</span><span>B. Calcium ↓ / Phosphate ↓ / PTH ↑</span><span>C. Calcium ↓ / Phosphate ↑ / PTH ↑</span><span>D. Calcium ↑ / Phosphate ↓ / PTH ↑</span><span>E. Calcium ↑ / Phosphate ↑ / PTH ↓</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Vitamin D deficiency lowers calcium and phosphate and raises PTH (secondary hyperparathyroidism), as in the case. Option A has low PTH.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 4 of 24</span><span><b>Pages 9–10</b> · p. 5</span></div>
+  <h1>Rickets: diagnosis, differentials and lab interpretation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="17-case-study-debriefing-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="17-case-study-debriefing-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnosis and differentials <small>p9</small></h2>
+      <ul>
+        <li>Most likely diagnosis: <span class="k">nutritional rickets</span>.</li>
+        <li>Calcipenic rickets: <span class="k">VDDR-1</span>, an autosomal recessive disorder with <span class="k">⟨1α-hydroxylase⟩</span> deficiency (CYP27B1 gene mutation).</li>
+        <li>Calcipenic rickets: <span class="k">VDDR-2</span>, an autosomal recessive disorder with a vitamin D receptor mutation (VDR gene).</li>
+        <li>Phosphopenic rickets: <span class="k">XLH</span>, an X-linked disorder with phosphate wasting (PHEX gene mutation).</li>
+      </ul>
+      <h2>Interpreting the labs <small>p10</small></h2>
+      <ul>
+        <li>Low calcium and low phosphate are due to vitamin D deficiency.</li>
+        <li><span class="k">⟨ALP⟩</span> is elevated from increased osteoblastic activity responding to defective mineralization.</li>
+        <li>Elevated PTH reflects <span class="k">secondary hyperparathyroidism</span>.</li>
+        <li>Low urinary calcium helps rule out renal loss, likely due to hypocalcemia.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not XLH, where phosphate wasting from a PHEX mutation, not vitamin D deficiency, drives the rickets.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 6-year-old child who has limited exposure to sunlight presents with bowed legs and bone pain. On examination, there is delayed growth. X-ray of the long bones shows widened growth plates with fraying and cupping of the metaphysis. What is the most likely mechanism responsible for these findings? (Generated both problem and choices by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Defective mineralization of osteoid due to vitamin D deficiency</span><span>B. Increased osteoblast activity causing excessive bone formation</span><span>C. Increased bone turnover due to secondary hyperparathyroidism</span><span>D. Decreased chondrocyte proliferation in the growth plate</span><span>E. Excess calcium deposition in the metaphysis</span></div></li>
+      <li>Which gene mutation causes X-linked hypophosphatemic rickets? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Vitamin D deficiency leaves osteoid poorly mineralized. C is tempting, but raised PTH is a consequence. Raised osteoblast activity (B) is only a response.</p>
+    <p><b>2.</b> PHEX gene mutation, which causes phosphate wasting.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 5 of 24</span><span><b>Pages 11–12</b> · p. 6</span></div>
+  <h1>Rickets: management and a severe case</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="17-case-study-debriefing-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="17-case-study-debriefing-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Management <small>p11</small></h2>
+      <ul>
+        <li>Pharmacologic: vitamin D supplementation, with the goal of 25-OH-D <span class="k">over 30 ng/mL</span>, and calcium supplementation.</li>
+        <li>Diet rich in vitamin D and calcium: dairy, fish (salmon, tuna, sardines) and egg yolks.</li>
+        <li>Vitamin D-fortified foods such as milk and cereals.</li>
+        <li>Sunlight exposure: at least <span class="k">15–30 minutes</span> a day, midday, arms and legs exposed.</li>
+        <li>Prognosis: good response after correction of the metabolic imbalance.</li>
+        <li>Orthopedic surgery is rarely necessary for skeletal deformities.</li>
+        <li>Follow-up at <span class="k">1, 3 and 6 months</span> with blood biochemical and radiologic reassessment.</li>
+      </ul>
+      <h2>A 12-year-old girl with rickets <small>p12</small></h2>
+      <ul>
+        <li>Presented with bone fracture and failure to thrive.</li>
+        <li>Calcium 6.7, vitamin D 5, PTH 435 and <span class="k">normal</span> phosphate.</li>
+        <li>Long-standing rickets: costochondral swelling (rachitic rosary), severe thoracic scoliosis and bilateral tibial-fibular <span class="k">valgus</span> deformities.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What serum 25-OH vitamin D level is the treatment goal? <span class="src">Check</span></li>
+      <li>How much sunlight exposure is advised each day? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Above 30 ng/mL, reached with vitamin D and calcium supplementation.</p>
+    <p><b>2.</b> At least 15–30 minutes of midday sunlight on exposed arms and legs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 6 of 24</span><span><b>Pages 14–16</b> · p. 7</span></div>
+  <h1>Case 2: history, examination and laboratory findings</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="17-case-study-debriefing-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="17-case-study-debriefing-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="17-case-study-debriefing-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History <small>p14</small></h2>
+      <ul>
+        <li>A 45-year-old woman with fatigue, increased thirst (polydipsia) and frequent urination (polyuria) for 6 months.</li>
+        <li>Unintentional weight gain of 10 kg over the past year.</li>
+        <li>Diet mostly processed foods and sugary beverages, with minimal physical activity.</li>
+        <li>Past history of hypertension and hyperlipidemia.</li>
+      </ul>
+      <h2>Examination <small>p15</small></h2>
+      <ul>
+        <li>BW 85 kg, height 160 cm, BMI 33.2 kg/m², waist circumference 102 cm.</li>
+        <li>BP 142/84 mmHg, BT 36.5 °C, PR 82/min, RR 14/min.</li>
+        <li>Mild <span class="k">acanthosis nigricans</span> on the neck.</li>
+        <li>Slightly <span class="k">reduced pinprick sensation</span> in both feet.</li>
+      </ul>
+      <h2>Laboratory results <small>p16</small></h2>
+      <ul>
+        <li>Fasting plasma glucose 160 mg/dL (70–99) and HbA1c 8.2% (4.2–5.6) are <span class="k">high</span>.</li>
+        <li>Total cholesterol 229 (&lt;200), triglyceride 251 (&lt;150) and LDL-C 142 (&lt;130) mg/dL are raised.</li>
+        <li>HDL-C 35 mg/dL (&gt;40) is <span class="k">low</span>.</li>
+        <li>Urinalysis: protein <span class="k">1+</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which lipid values are abnormal in this patient? <span class="src">Check</span></li>
+      <li>Which two findings of the history are modifiable lifestyle factors? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Total cholesterol, triglyceride and LDL-C are high; HDL-C (35 mg/dL, reference over 40) is low.</p>
+    <p><b>2.</b> A diet of processed foods and sugary beverages, and minimal physical activity.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 7 of 24</span><span><b>Pages 17–18</b> · p. 8</span></div>
+  <h1>Type 2 diabetes: diagnostic criteria and complications</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="17-case-study-debriefing-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="17-case-study-debriefing-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnostic criteria <small>p17</small></h2>
+      <ul>
+        <li>Diagnosis in this patient: type 2 diabetes.</li>
+        <li>Fasting plasma glucose <span class="k">≥126</span> mg/dL (7.0 mmol/L); fasting means no caloric intake for at least 8 h.</li>
+        <li>2-h plasma glucose <span class="k">≥200</span> mg/dL (11.1 mmol/L) during an OGTT with 75 g anhydrous glucose.</li>
+        <li>A1C <span class="k">≥6.5%</span> (48 mmol/mol), using an NGSP-certified method standardized to the DCCT assay.</li>
+        <li>Random plasma glucose <span class="k">≥200</span> mg/dL with classic symptoms of hyperglycemia or a hyperglycemic crisis.</li>
+        <li>Without unequivocal hyperglycemia, two abnormal results from the same sample or two separate samples are needed.</li>
+      </ul>
+      <h2>Macrovascular complications <small>p18</small></h2>
+      <ul>
+        <li><span class="k">Coronary artery disease</span></li>
+        <li><span class="k">Cerebrovascular disease</span></li>
+        <li><span class="k">Peripheral arterial disease</span></li>
+      </ul>
+      <h2>Microvascular complications <small>p18</small></h2>
+      <ul>
+        <li><span class="k">Diabetic retinopathy</span></li>
+        <li><span class="k">Nephropathy</span></li>
+        <li><span class="k">Neuropathy</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fasting plasma glucose value reaches the diagnostic threshold for diabetes? <span class="src">Check</span></li>
+      <li>Name the three microvascular complications of diabetes. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 126 mg/dL (7.0 mmol/L) or higher after at least 8 h without caloric intake.</p>
+    <p><b>2.</b> Diabetic retinopathy, nephropathy and neuropathy.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 8 of 24</span><span><b>Pages 19–21</b> · p. 9</span></div>
+  <h1>Waist circumference and the glycemic decision cycle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="17-case-study-debriefing-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="17-case-study-debriefing-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="17-case-study-debriefing-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Measuring waist circumference <small>p19</small></h2>
+      <ul>
+        <li>WHO method: the <span class="k">midpoint</span> lies midway between the lowest palpable rib and the iliac crest (ilium).</li>
+        <li>The measuring tape is wrapped around the waist at the marked level.</li>
+      </ul>
+      <h2>Decision cycle for person-centered glycemic management <small>p20</small></h2>
+      <ul>
+        <li>Goals of care at the centre: <span class="k">prevent complications</span> and <span class="k">optimize quality of life</span>.</li>
+        <li>Seven boxes surround the goals:<ul><li>Assess key person characteristics</li><li>Consider specific factors that impact choice of treatment</li><li>Utilize shared decision-making to create a management plan</li><li>Agree on management plan</li><li>Implement management plan</li><li>Provide ongoing support and monitoring</li><li>Review and agree on management plan</li></ul></li>
+        <li><span class="k">SMART</span> goals: Specific, Measurable, Achievable, Realistic, Time limited.</li>
+        <li>Review: implement agreed changes in a timely fashion to avoid <span class="k">therapeutic inertia</span>, and repeat the cycle at least once or twice a year.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What do the letters of SMART goals stand for in the decision cycle? <span class="src">Check</span></li>
+      <li>Which two goals of care sit at the centre of the decision cycle? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Specific, Measurable, Achievable, Realistic, Time limited.</p>
+    <p><b>2.</b> Prevent complications and optimize quality of life.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 9 of 24</span><span><b>Pages 23–24</b> · p. 10</span></div>
+  <h1>Case 3: history and examination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="17-case-study-debriefing-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="17-case-study-debriefing-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History <small>p23</small></h2>
+      <ul>
+        <li>A 40-year-old man with gradual facial changes over the past year that friends have noticed for a few years.</li>
+        <li>He can no longer fit his <span class="k">wedding ring</span> and has had to increase his <span class="k">shoe size</span>.</li>
+        <li>Pain in multiple joints; shaves less often (every other day to about once a week).</li>
+        <li>Gained about 4–5 kg in the past year; has an 8-year-old daughter.</li>
+      </ul>
+      <h2>Examination <small>p24</small></h2>
+      <ul>
+        <li>BW 90 kg, height 170 cm, BMI 31.1 kg/m², BP 140/90 mmHg.</li>
+        <li>Multiple skin tags and acanthosis nigricans.</li>
+        <li>Frontal bossing, enlarged nose and lips, prominent <span class="k">prognathism</span>.</li>
+        <li>Enlarged thyroid gland with a palpable thyroid nodule.</li>
+        <li><span class="k">Spade-like</span> hands and feet.</li>
+        <li>Abnormal visual field on confrontation testing: <span class="k">bitemporal hemianopia</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two historical details reflect enlarged hands and feet? <span class="src">Check</span></li>
+      <li>Which visual-field defect did the confrontation test show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> He can no longer fit his wedding ring and has had to increase his shoe size.</p>
+    <p><b>2.</b> Bitemporal hemianopia.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 10 of 24</span><span><b>Pages 25–27</b> · p. 11</span></div>
+  <h1>Clinical features of acromegaly</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="17-case-study-debriefing-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="17-case-study-debriefing-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="17-case-study-debriefing-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Physical changes <small>p25–27</small></h2>
+      <ul>
+        <li>Prominence of the brow, <span class="k">prognathism</span>, macroglossia and hyperhidrosis.</li>
+        <li>Enlargement of the nose and lips with soft-tissue hypertrophy.</li>
+        <li><span class="k">Acral overgrowth</span> with spade-like or puffy hands.</li>
+        <li>Skin tags and acanthosis nigricans; coarse facial features; prominent ridges and furrows on the scalp.</li>
+      </ul>
+      <h2>Local tumour effects <small>p25, p27</small></h2>
+      <ul>
+        <li>Headache, visual impairment, hyperprolactinaemia and <span class="k">hypopituitarism</span>.</li>
+        <li>MRI shows a pituitary <span class="k">macroadenoma</span>.</li>
+      </ul>
+      <h2>Complications by system <small>p25</small></h2>
+      <ul>
+        <li>Cardiovascular: hypertension, biventricular hypertrophy, cardiomyopathy, congestive heart failure, arrhythmias and valve disease.</li>
+        <li>Metabolic and endocrine: impaired glucose tolerance, insulin resistance, diabetes mellitus, dyslipidaemia and thyroid goitre.</li>
+        <li>Respiratory: upper airway obstruction, <span class="k">sleep apnoea</span>, excessive snoring and ventilatory dysfunction.</li>
+        <li>Skeletal: arthropathy, <span class="k">carpal tunnel syndrome</span>, paraesthesia and vertebral fractures.</li>
+        <li>Gastrointestinal: colonic polyps and dolichomegacolon; reproductive: menstrual disturbance and erectile dysfunction.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which local effects of a pituitary tumour are listed for acromegaly? <span class="src">Check</span></li>
+      <li>Name two metabolic complications of acromegaly. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Headache, visual impairment, hyperprolactinaemia and hypopituitarism.</p>
+    <p><b>2.</b> Any two of impaired glucose tolerance, insulin resistance, diabetes mellitus, dyslipidaemia or thyroid goitre.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 11 of 24</span><span><b>Pages 28–29</b> · p. 12</span></div>
+  <h1>Visual field testing and bitemporal hemianopia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="17-case-study-debriefing-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="17-case-study-debriefing-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Confrontation test <small>p28</small></h2>
+      <ul>
+        <li>The examiner closes the left eye and compares the field of his right eye with the field of the patient's left eye.</li>
+        <li>Bitemporal hemianopia: the <span class="k">outer (temporal) half</span> of the field is lost in both eyes.</li>
+      </ul>
+      <h2>Lesion sites and field defects <small>p29</small></h2>
+      <ul>
+        <li>Five numbered lesions along the pathway:<ul><li>1, on one optic nerve: total visual loss of that eye (right eye in the drawing)</li><li>2, across the optic chiasm: bitemporal hemianopia</li><li>3, beside the chiasm: left nasal hemianopia</li><li>4, behind the chiasm: right homonymous hemianopia</li><li>5, at the visual cortex: left homonymous hemianopia with <span class="k">macular sparing</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which visual-field defect results from a lesion across the optic chiasm? <span class="src">Check</span></li>
+      <li>Which numbered lesion produces a right homonymous hemianopia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Bitemporal hemianopia, the highlighted defect (lesion 2).</p>
+    <p><b>2.</b> Lesion 4, drawn behind the chiasm. Lesion 5 gives left homonymous hemianopia with macular sparing.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 12 of 24</span><span><b>Pages 30–31</b> · p. 13</span></div>
+  <h1>Case 3: problem list and first laboratory results</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="17-case-study-debriefing-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="17-case-study-debriefing-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Problem list <small>p30</small></h2>
+      <ul>
+        <li>Facial changes: frontal bossing, enlarged nose and lips, prognathism.</li>
+        <li>Less frequent shaving.</li>
+        <li>Enlarged hands and feet, enlarged thyroid gland with a thyroid nodule.</li>
+        <li>Multiple skin tags and acanthosis nigricans.</li>
+        <li>Hypertension and obesity.</li>
+        <li>Abnormal visual field: bitemporal hemianopia.</li>
+      </ul>
+      <h2>Laboratory results <small>p31</small></h2>
+      <ul>
+        <li><span class="k">Above range</span>: IGF-1 550 ng/mL (109–284) and GH 15 ng/mL (0–10).</li>
+        <li><span class="k">Below range</span>: TSH 0.2 mIU/L (0.3–4.1) and FT4 0.6 ng/dL (0.8–1.8).</li>
+        <li>FSH 1.0 IU/L (1.6–9.3), LH 0.9 IU/L (1.0–10.5) and testosterone 6 nmol/L (5.9–24.7) are low or at the lower limit.</li>
+        <li>Within range: prolactin 20 ng/mL (2–25) and 8 a.m. cortisol 15 µg/dL (5–25).</li>
+        <li>Fasting plasma glucose 110 mg/dL, total cholesterol 262, triglyceride 182 and LDL-C 181 mg/dL are high; HDL-C 47 mg/dL (&gt;50) is low.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pituitary-related hormones are within range in the case labs? <span class="src">Check</span></li>
+      <li>Which glucose abnormality does the first laboratory table show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Prolactin (20 ng/mL) and 8 a.m. cortisol (15 µg/dL) are within range.</p>
+    <p><b>2.</b> Fasting plasma glucose 110 mg/dL, above the 70–99 reference range.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 13 of 24</span><span><b>Pages 32–34</b> · p. 14</span></div>
+  <h1>Case 3: annotated results and final problem list</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="17-case-study-debriefing-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="17-case-study-debriefing-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="17-case-study-debriefing-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Second laboratory table <small>p32</small></h2>
+      <ul>
+        <li>IGF-1 550 ng/ml (72–236) and GH 15 ng/ml (0–8) are elevated.</li>
+        <li>Low TSH 0.2 with low FT4 0.6 means <span class="k">secondary hypothyroidism</span>.</li>
+        <li>Low FSH 1.0 and LH 1.2 (2.4–9.3), with testosterone 6 nmol/L, mean <span class="k">secondary hypogonadism</span>.</li>
+        <li>Prolactin 20 and 8 a.m. cortisol 15 µg/dL (7–25) are unflagged.</li>
+      </ul>
+      <h2>Added to the problem list <small>p33–34</small></h2>
+      <ul>
+        <li>Elevated IGF-1 and GH (problem 7).</li>
+        <li><span class="k">Secondary hypothyroidism</span> (8) and <span class="k">secondary hypogonadism</span> (9).</li>
+        <li>Impaired fasting glucose (10) and hyperlipidemia (11).</li>
+        <li>Task: identify the key clinical problems from history and examination and define the relevant terms.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which TSH and FT4 pattern defines secondary hypothyroidism in this case? <span class="src">Check</span></li>
+      <li>Which hormones are low in the secondary hypogonadism of this case? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Low TSH (0.2) together with low FT4 (0.6).</p>
+    <p><b>2.</b> FSH and LH are low, with testosterone at 6 nmol/L, the bottom of its range.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 14 of 24</span><span><b>Pages 35–36</b> · p. 15</span></div>
+  <h1>Diagnosis and metabolic effects of GH excess</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="17-case-study-debriefing-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="17-case-study-debriefing-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnosis <small>p35</small></h2>
+      <ul>
+        <li>Most likely diagnosis: <span class="k">acromegaly</span>.</li>
+        <li>Diagnostic hormone level named: <span class="k">growth hormone</span>.</li>
+      </ul>
+      <h2>Metabolic effects of GH excess <small>p36</small></h2>
+      <ul>
+        <li>Fat metabolism: enhanced <span class="k">{lipolysis}</span>.</li>
+        <li>Glucose metabolism: decreased glucose uptake and utilization in cells.</li>
+        <li>Enhanced hepatic <span class="k">{gluconeogenesis}</span>.</li>
+      </ul>
+      <h2>Other pituitary hormones <small>p36</small></h2>
+      <ul>
+        <li>The enlarged tumor compresses the <span class="k">optic chiasm</span>, causing bitemporal hemianopia.</li>
+        <li>It also compresses pituitary tissue and suppresses thyrotropin, gonadotropin and <span class="k">corticotropin</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยมีอาการ frontal bossing, enlarged nose and lips, prognathism, acanthosis nigricans, blood pressure 150/90 mmHg, fasting plasma glucose 180 mg/dL. Which test is needed for the diagnosis? (modified question) <span class="gloss">(ผู้ป่วยมีอาการ: the patient has)</span> <span class="src">AC78 · AC79</span>
+        <div class="opts"><span>A. GH</span><span>B. IGF-1</span><span>C. Somatostatin</span><span>D. Islet cell antibody</span><span>E. HbA1c</span></div></li>
+      <li>A patient presents with enlargement of hands and feet, increased shoe and ring size, and excessive sweating. Laboratory tests show elevated IGF-1 levels. Which of the following is the best test to confirm the diagnosis? <span class="src">AC81</span>
+        <div class="opts"><span>A. Random growth hormone (GH) level</span><span>B. OGTT with GH measurement</span><span>C. ACTH level</span><span>D. Serum prolactin level</span><span>E. MRI of the pituitary gland</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The official keys give IGF-1 as the test (not in the handout); the lecture itself names GH. Recall note: AC79 offered TSH and free T4 as distractors.</p>
+    <p><b>2. B</b> OGTT with GH measurement confirms the diagnosis when IGF-1 is high (not in the handout). A random GH level can be misleading.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 15 of 24</span><span><b>Pages 38–39</b> · p. 16</span></div>
+  <h1>Case 6: history and examination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="17-case-study-debriefing-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="17-case-study-debriefing-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History <small>p38</small></h2>
+      <ul>
+        <li>A 35-year-old man with frequent headaches and hypertension diagnosed 2 years ago.</li>
+        <li>Headache only partly relieved despite <span class="k">multiple antihypertensive drugs</span>.</li>
+        <li>Difficulty raising his shoulders to reach objects or comb his hair, and discomfort climbing stairs.</li>
+      </ul>
+      <h2>Examination <small>p39</small></h2>
+      <ul>
+        <li>Well-cooperative, slightly agitated; BW 64 kg, height 164 cm, BMI 23.8 kg/m².</li>
+        <li>BP <span class="k">162/86</span> mmHg, BT 36.9 °C, PR 80/min, RR 16/min.</li>
+        <li>Heart, lungs, abdomen and thyroid gland are normal.</li>
+        <li><span class="k">Proximal muscle weakness</span> (grade IV/V) at both upper and lower extremities.</li>
+        <li>Deep tendon reflexes 2+ and equal; peripheral sensation intact.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two everyday tasks in the history suggest proximal muscle weakness? <span class="src">Check</span></li>
+      <li>What grade of muscle weakness was found, and where? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Raising the shoulders to reach objects or comb hair, and climbing stairs.</p>
+    <p><b>2.</b> Grade IV/V proximal weakness in both upper and lower extremities, with normal reflexes and sensation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 16 of 24</span><span><b>Pages 40–42</b> · p. 17</span></div>
+  <h1>Case 6: laboratory results, ECG and problem list</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="17-case-study-debriefing-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="17-case-study-debriefing-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="17-case-study-debriefing-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Laboratory results <small>p40</small></h2>
+      <ul>
+        <li>BUN 15 mg/dL, creatinine 0.9 mg/dL, Na 140 and Cl 95 mEq/L are normal.</li>
+        <li>K 2.8 mEq/L (3.5–5.0) is <span class="k">low</span>.</li>
+        <li>HCO<sub>3</sub> 35 mEq/L (24–31) is <span class="k">high</span>.</li>
+      </ul>
+      <h2>ECG <small>p41</small></h2>
+      <ul>
+        <li>Normal sinus rhythm with <span class="k">left ventricular hypertrophy</span>.</li>
+      </ul>
+      <h2>Problem list <small>p42</small></h2>
+      <ul>
+        <li>Hypertension in the young (before age 40).</li>
+        <li>Proximal muscle weakness and hypertensive retinopathy.</li>
+        <li>Hypokalemia with metabolic alkalosis.</li>
+        <li><span class="k">Left ventricular hypertrophy</span> (cardiomegaly).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two values in the electrolyte panel are abnormal? <span class="src">Check</span></li>
+      <li>Which ECG finding was reported? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Potassium is low (2.8 mEq/L) and bicarbonate is high (35 mEq/L).</p>
+    <p><b>2.</b> Normal sinus rhythm with left ventricular hypertrophy.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 17 of 24</span><span><b>Pages 43–44</b> · p. 18</span></div>
+  <h1>Case 6: most likely diagnosis and signs explained</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="17-case-study-debriefing-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="17-case-study-debriefing-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnosis <small>p43</small></h2>
+      <ul>
+        <li>Diagnostic clue: hypertension with hypokalemia and metabolic alkalosis.</li>
+        <li>Most likely diagnosis: <span class="k">primary aldosteronism</span> (PA).</li>
+      </ul>
+      <h2>Pathophysiology of each sign <small>p44</small></h2>
+      <ul>
+        <li>Headache: <span class="k">toxic vascular headache</span>.</li>
+        <li>Proximal muscle weakness: severe hypokalemia.</li>
+        <li>Hypertension (uncontrolled), hypokalemia and metabolic alkalosis: <span class="k">hyperaldosterone effect</span>.</li>
+        <li>Left ventricular hypertrophy (cardiomegaly): a complication of uncontrolled hypertension.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Hypertension with hypokalemia and metabolic alkalosis in a young patient suggests PA: aldosterone excess with suppressed renin.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which signs of the case are attributed to the hyperaldosterone effect? <span class="src">Check</span></li>
+      <li>Which sign is a complication of uncontrolled hypertension? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Uncontrolled hypertension, hypokalemia and metabolic alkalosis.</p>
+    <p><b>2.</b> Left ventricular hypertrophy (cardiomegaly).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 18 of 24</span><span><b>Pages 45–46</b> · p. 19</span></div>
+  <h1>Hypokalemia and the regulation of aldosterone</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="17-case-study-debriefing-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="17-case-study-debriefing-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Action potential and potassium <small>p45</small></h2>
+      <ul>
+        <li>{Depolarization}: <span class="k">Na enters</span> the cell, so the neuron becomes more positive.</li>
+        <li>{Repolarization}: <span class="k">K leaves</span> the cell, so the neuron returns to negative.</li>
+        <li>Hypokalemia makes the resting potential <span class="k">more negative</span>, which inhibits depolarization.</li>
+      </ul>
+      <h2>Aldosterone secretion <small>p46</small></h2>
+      <ul>
+        <li><span class="k">⟨Renin⟩</span> cleaves angiotensinogen to ANG I; <span class="k">⟨ACE⟩</span> converts ANG I to <span class="k">ANG II</span>, which acts on the angiotensin receptor.</li>
+        <li>Major regulators of aldosterone secretion: <span class="k">ANG II</span> and K<sup>+</sup>.</li>
+        <li>Aldosterone acts on the renal cortical collecting duct: H<sup>+</sup> and K<sup>+</sup> secretion and Na reabsorption.</li>
+        <li>This causes <span class="k">hypokalemic alkalosis</span>.</li>
+        <li>Na reabsorption expands extracellular fluid volume and causes hypertension, which inhibits the angiotensin cascade.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The patient has uncontrolled hypertension. Sodium 142, Potassium 2.8, co2 29 normal chloride. What is the cause of his metabolic alkalosis <span class="src">AC81</span>
+        <div class="opts"><span>A. Decreased ammonium excretion</span><span>B. Increase chloride reabsorption</span><span>C. Increase bicarb reabsorption</span><span>D. Increase activity of na+ k+ ATPase</span><span>E. Increase hydrogen ion excretion from collecting duct</span></div></li>
+      <li>Why does hypokalemia inhibit depolarization? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Aldosterone excess drives H<sup>+</sup> and K<sup>+</sup> secretion in the collecting duct, causing hypokalemic alkalosis. D is tempting, but the alkalosis comes from H<sup>+</sup> loss.</p>
+    <p><b>2.</b> It makes the resting potential more negative, moving the neuron further from threshold.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 19 of 24</span><span><b>Pages 47</b> · p. 20</span></div>
+  <h1>Primary aldosteronism: consequences</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="17-case-study-debriefing-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mechanism <small>p47</small></h2>
+      <ul>
+        <li>Aldosterone ↑↑↑ with Na<sup>+</sup> delivery ↑↑↑ (a vicious cycle), while angiotensin II and <span class="k">renin</span> ↓↓↓.</li>
+        <li>Principal cell: Na<sup>+</sup> enters through ENaC, water enters through AQ2 and K<sup>+</sup> leaves through ROMK.</li>
+        <li>Intercalated cell: H<sup>+</sup> is secreted.</li>
+        <li>Other factors such as increased ACTH (via MC2R) also act on the adrenal gland.</li>
+      </ul>
+      <h2>Risks <small>p47</small></h2>
+      <ul>
+        <li>Cardiovascular: coronary artery disease, congestive heart failure, <span class="k">left ventricular hypertrophy</span>, atrial fibrillation, stroke and cardiovascular mortality.</li>
+        <li>Kidney: <span class="k">glomerular hyperfiltration</span>, accelerated decline in GFR, end-stage kidney disease and proteinuria.</li>
+        <li>Metabolic: type 2 diabetes mellitus, metabolic syndrome or obesity, obstructive sleep apnea and <span class="k">osteoporosis</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What happens to renin and angiotensin II in primary aldosteronism? <span class="src">Check</span></li>
+      <li>Name two kidney risks of primary aldosteronism. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Both fall markedly (renin and angiotensin II suppressed) while aldosterone rises.</p>
+    <p><b>2.</b> Any two of glomerular hyperfiltration, accelerated GFR decline, end-stage kidney disease or proteinuria.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 20 of 24</span><span><b>Pages 48–49</b> · p. 21</span></div>
+  <h1>Primary aldosteronism: work-up, causes and treatment</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="17-case-study-debriefing-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="17-case-study-debriefing-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Work-up <small>p48</small></h2>
+      <ul>
+        <li>Plasma aldosterone level: <span class="k">elevated</span>.</li>
+        <li>Plasma renin activity: <span class="k">decreased</span>.</li>
+        <li>Imaging: <span class="k">CT</span> of the adrenal glands.</li>
+      </ul>
+      <h2>Etiology and treatment <small>p49</small></h2>
+      <ul>
+        <li>Causes:<ul><li><span class="k">Aldosterone producing adenoma</span></li><li>Bilateral adrenal hyperplasia</li><li>Aldosterone producing carcinoma</li></ul></li>
+        <li>Treatment: <span class="k">laparoscopic adrenalectomy</span> or medication.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not secondary hyperaldosteronism, where renin is raised rather than suppressed (not in the handout).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40-year-old woman comes with hypertension, hypokalemia, and metabolic alkalosis. What is least likely to be the cause of her condition? <span class="src">AC75</span>
+        <div class="opts"><span>A. Unilaternal adrenal adenoma</span><span>B. Bilateral arterial stenoma</span><span>C. Bilateral adrenal hemorrhage</span><span>D. Bilateral adrenal htpertrophy</span><span>E. Unilateral adrenocortical carcinoma</span></div></li>
+      <li>Which aldosterone and renin results are expected, and which imaging follows? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Causes are adenoma, bilateral hyperplasia and carcinoma; adrenal hemorrhage is not one. Recall note: option B is garbled, so the key rests on the cause list.</p>
+    <p><b>2.</b> Aldosterone elevated, renin activity decreased, then CT of the adrenal glands.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 21 of 24</span><span><b>Pages 50–51</b> · p. 22</span></div>
+  <h1>Quiz 1: mechanism of nutritional rickets</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="17-case-study-debriefing-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="17-case-study-debriefing-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vignette <small>p50</small></h2>
+      <ul>
+        <li>A 14-month-old boy with delayed walking, exclusively breastfed with <span class="k">minimal sun exposure</span>.</li>
+        <li>Frontal bossing, widening of wrists and bowing of the legs.</li>
+        <li>Calcium low-normal, phosphate low, ALP and PTH elevated.</li>
+      </ul>
+      <h2>Marked answer <small>p51</small></h2>
+      <ul>
+        <li>Most likely mechanism: <span class="k">vitamin D deficiency</span>, decreasing calcium absorption.</li>
+        <li>Options not marked: impaired renal phosphate excretion, defective collagen synthesis, PTH resistance and osteoclast activity from malignancy.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two risk factors in the vignette suggest vitamin D deficiency? <span class="src">Check</span></li>
+      <li>Which laboratory pattern in the vignette fits rickets? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Exclusive breastfeeding and minimal sun exposure.</p>
+    <p><b>2.</b> Low phosphate, with elevated ALP and PTH and low-normal calcium.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 22 of 24</span><span><b>Pages 52–54</b> · p. 23</span></div>
+  <h1>Quiz 2: metabolic syndrome and its criteria</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="17-case-study-debriefing-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="17-case-study-debriefing-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="17-case-study-debriefing-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vignette and marked answer <small>p52–53</small></h2>
+      <ul>
+        <li>A 52-year-old man with a sedentary lifestyle and central obesity: waist 104 cm, BP 138/88 mmHg, fasting glucose 112 mg/dL, triglycerides 210 mg/dL, HDL-C 36 mg/dL.</li>
+        <li>Marked answer: metabolic syndrome.</li>
+      </ul>
+      <h2>Criteria <small>p54</small></h2>
+      <ul>
+        <li>Large waist circumference: ≥80 cm (female) or ≥90 cm (male).</li>
+        <li>Fasting plasma glucose ≥100 mg/dL; plasma triglyceride ≥150 mg/dL.</li>
+        <li>HDL-C below 40 mg/dL (male) or below 50 mg/dL (female).</li>
+        <li>Blood pressure ≥130/80 mmHg.</li>
+        <li>Diagnosis: an individual who meets <span class="k">3 or more</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A woman has waist 84 cm, FPG 104 mg/dL, triglyceride 120 mg/dL, HDL-C 45 mg/dL and BP 128/76 mmHg. Does she meet the criteria? <span class="src">Check</span></li>
+      <li>Which two criteria use different cut-offs for men and women? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Yes. Waist, fasting glucose and HDL-C (female) meet cut-offs, giving three criteria; triglyceride and BP are below cut-offs.</p>
+    <p><b>2.</b> Waist circumference and HDL-C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 23 of 24</span><span><b>Pages 55–56</b> · p. 24</span></div>
+  <h1>Quiz 3: first-line treatment of acromegaly</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="17-case-study-debriefing-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="17-case-study-debriefing-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vignette and marked answer <small>p55–56</small></h2>
+      <ul>
+        <li>A 52-year-old woman has acromegaly from a pituitary macroadenoma on MRI, with hypertension and impaired glucose tolerance.</li>
+        <li>Marked first-line treatment: <span class="k">transsphenoidal surgical resection</span>.</li>
+        <li>Options not marked: long-term somatostatin analog therapy alone, dopamine agonist therapy, radiation therapy and GH receptor antagonist therapy.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which drug is used in patients with Acromegaly? <span class="src">AC75 · AC78</span>
+        <div class="opts"><span>A. Desmopressin</span><span>B. Octreotide</span><span>C. Calcitonin</span><span>D. Growth Hormone</span><span>E. Metformin</span></div></li>
+      <li>ผู้ป่วยอายุเยอะแล้ว มีหน้าผาก จมูกและโหนกแก้มใหญ่ขึ้นเมื่อเทียบกับรูปถ่ายเมื่อก่อนมือและเท้าใหญ่ขึ้นโดยสังเกตจากรองเท้าคู่เดิมที่เคยใส่ได้กลับใส่ไม่ได้แล้ว มาตรวจพบว่ามีการสร้าง growth hormone มากผิดปกติเนื่องจากมี pituitary tumor จึงได้รับการผ่าตัด แต่หลังการผ่าตัด growth hormone ยังไม่ลดลง ผู้ป่วยรายนี้ควรได้รับการรักษาด้วยยาใดต่อไป <span class="gloss">(An older patient's forehead, nose and cheekbones have grown compared with old photographs, and the hands and feet have enlarged so the old shoes no longer fit. Tests show excess growth hormone from a pituitary tumor; after surgery the growth hormone has not fallen. Which drug should this patient receive next?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Desmopressin</span><span>B. Octreotide</span><span>C. Bromocriptine</span><span>D. Somatotropin</span><span>E. Oxytocin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Octreotide, a somatostatin analog, lowers GH (not in the handout); the other options do not. Recall note: AC75 offered bromocriptine, oxytocin and somatotropin as distractors.</p>
+    <p><b>2. B</b> Persistent GH excess after surgery calls for octreotide, a somatostatin analog (not in the handout). Somatotropin and desmopressin would not lower GH.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Topic 24 of 24</span><span><b>Pages 57–60</b> · p. 25</span></div>
+  <h1>Quiz 4 and 5: primary aldosteronism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="17-case-study-debriefing-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="17-case-study-debriefing-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="17-case-study-debriefing-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="17-case-study-debriefing-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Quiz 4: suppressed renin <small>p57–58</small></h2>
+      <ul>
+        <li>Resistant hypertension with confirmed primary aldosteronism.</li>
+        <li>Marked reason for low renin: <span class="k">extracellular fluid expansion</span> with negative feedback.</li>
+      </ul>
+      <h2>Quiz 5: confirming the diagnosis <small>p59–60</small></h2>
+      <ul>
+        <li>Resistant hypertension despite three drugs, muscle weakness, K 2.9 mEq/L, low renin and elevated aldosterone.</li>
+        <li>Marked next step: <span class="k">saline infusion test</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two findings of the quiz 5 vignette point to primary aldosteronism? <span class="src">Check</span></li>
+      <li>Why is plasma renin activity suppressed in primary aldosteronism? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Low potassium (2.9 mEq/L) and low plasma renin activity with elevated aldosterone.</p>
+    <p><b>2.</b> Extracellular fluid volume expansion from Na retention gives negative feedback on renin.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Summary 1 of 2</span><span><b>Pages 2–21</b> · p. 26</span></div>
+  <h1>Summary 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Case 1: rickets <small>p2–12</small></h2>
+      <ul>
+        <li><span class="k">Nutritional rickets</span> from vitamin D deficiency in a premature, breastfed, mostly indoor toddler with a waddling gait.</li>
+        <li>Labs: calcium and phosphate low, <span class="k">⟨ALP⟩</span> raised, 25-OH vitamin D low and <span class="k">PTH</span> raised.</li>
+        <li>Signs: rachitic rosary, frontal bossing, cupping, fraying and widening.</li>
+        <li>Differentials: VDDR-1, VDDR-2 and XLH.</li>
+        <li>Treatment: vitamin D and calcium supplements, diet, fortified foods and sunlight.</li>
+        <li>Goal: 25-OH-D over 30 ng/mL, with follow-up at 1, 3 and 6 months.</li>
+      </ul>
+      <h2>Case 2: type 2 diabetes <small>p14–21</small></h2>
+      <ul>
+        <li>Diabetes criteria: FPG <span class="k">≥126</span> mg/dL, 2-h PG ≥200 mg/dL on OGTT or A1C ≥6.5%.</li>
+        <li>Complications: macrovascular (coronary, cerebrovascular, peripheral arterial disease) and microvascular (retinopathy, nephropathy, neuropathy).</li>
+        <li>Goals of care: <span class="k">prevent complications</span> and optimize quality of life.</li>
+        <li>Management is a person-centered cycle with <span class="k">SMART goals</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which fasting plasma glucose cut-off defines diabetes? <span class="src">Check</span></li>
+      <li>Think: A toddler has low calcium, low phosphate, high ALP and high PTH. Which diagnosis fits, and what is the PTH rise called? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 126 mg/dL or higher after at least 8 h without caloric intake.</p>
+    <p><b>2.</b> Nutritional rickets from vitamin D deficiency; the PTH rise is secondary hyperparathyroidism.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case study debriefing · Summary 2 of 2</span><span><b>Pages 23–60</b> · p. 27</span></div>
+  <h1>Summary 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Case 3: acromegaly <small>p23–36</small></h2>
+      <ul>
+        <li>Acral growth, <span class="k">prognathism</span>, bitemporal hemianopia and high IGF-1 and GH.</li>
+        <li>Tumor compression gives <span class="k">hypopituitarism</span> and suppresses TSH, FSH and LH.</li>
+        <li>GH excess enhances lipolysis and hepatic gluconeogenesis.</li>
+        <li>First-line treatment in the quiz: transsphenoidal surgery.</li>
+        <li>Visual field: a chiasm lesion gives bitemporal hemianopia.</li>
+      </ul>
+      <h2>Case 6: primary aldosteronism <small>p38–60</small></h2>
+      <ul>
+        <li>Hypertension with <span class="k">hypokalemia</span> and metabolic alkalosis, proximal weakness and LVH.</li>
+        <li>Aldosterone high, <span class="k">renin</span> low, CT of the adrenal glands.</li>
+        <li>Causes: adenoma, bilateral hyperplasia and carcinoma.</li>
+        <li>Treatment: laparoscopic adrenalectomy or medication; the quiz confirms with a saline infusion test.</li>
+      </ul>
+      <h2>Metabolic syndrome <small>p54</small></h2>
+      <ul>
+        <li>Meeting <span class="k">3 or more</span> of five criteria: waist, glucose, triglyceride, HDL-C and blood pressure.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: List the five criteria for metabolic syndrome and how many must be met. <span class="src">Check</span></li>
+      <li>Think: Why can a GH-secreting macroadenoma cause both bitemporal hemianopia and low TSH, FSH and LH? <span class="src">Check</span></li>
+      <li>Quiz: Which laboratory and imaging tests are expected in suspected primary aldosteronism? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Large waist, FPG 100 or more, triglyceride 150 or more, low HDL-C, BP 130/80 or more; three or more.</p>
+    <p><b>2.</b> It compresses the optic chiasm and also the surrounding pituitary tissue, suppressing other pituitary hormones.</p>
+    <p><b>3.</b> Plasma aldosterone elevated, plasma renin activity decreased, and CT of the adrenal glands.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

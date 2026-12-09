@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cellular Signaling in Endocrinology · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Cellular Signaling in Endocrinology</h1>
+  <p class="meta">Lecturer: not named on the title slide (contact thananyathongtan@gmail.com); department not printed</p>
+  <p class="meta">Source: 090369_Cell Signaling  Endocrinology (TT 2026).pdf (47 pages, PDF page numbering used)</p>
+  <p class="meta">21 topics · 23 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/03-cell-signaling-in-endocrinology-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h3m1 0h7m-41 1h1m5 0h1m1 0h2m3 0h3m1 0h1m2 0h5m3 0h2m2 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m4 0h1m4 0h1m1 0h6m1 0h2m5 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h6m1 0h2m1 0h2m1 0h2m1 0h3m4 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m3 0h2m3 0h2m5 0h4m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h3m1 0h3m2 0h2m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m1 0h2m2 0h1m1 0h2m5 0h5m-31 1h1m1 0h2m1 0h3m1 0h1m3 0h3m1 0h3m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-41 1h1m2 0h2m2 0h1m2 0h2m2 0h2m3 0h2m2 0h1m4 0h1m1 0h7m1 0h3m-40 1h4m1 0h5m1 0h2m2 0h3m1 0h5m3 0h2m3 0h1m1 0h2m1 0h2m-39 1h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m3 0h3m4 0h1m4 0h1m1 0h1m1 0h3m2 0h2m-41 1h7m2 0h1m1 0h1m5 0h1m5 0h1m1 0h3m1 0h4m4 0h2m1 0h1m-39 1h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m6 0h2m2 0h4m4 0h1m4 0h2m-37 1h1m1 0h2m1 0h1m1 0h3m1 0h4m2 0h2m1 0h3m1 0h4m2 0h2m3 0h2m-40 1h2m1 0h2m6 0h1m1 0h2m3 0h3m2 0h1m1 0h3m3 0h1m1 0h4m-38 1h1m1 0h1m1 0h3m4 0h2m1 0h3m1 0h6m1 0h1m6 0h1m3 0h1m2 0h2m-41 1h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m2 0h1m1 0h3m2 0h3m2 0h2m1 0h1m1 0h1m-37 1h3m2 0h3m4 0h1m1 0h3m2 0h2m4 0h2m4 0h1m1 0h1m1 0h3m-39 1h1m1 0h2m3 0h2m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m-39 1h8m2 0h3m3 0h1m3 0h4m1 0h3m3 0h2m1 0h4m-40 1h1m1 0h1m1 0h1m3 0h5m5 0h3m1 0h2m1 0h1m2 0h1m1 0h2m1 0h4m1 0h3m-41 1h2m3 0h2m1 0h2m1 0h4m2 0h2m2 0h3m1 0h1m2 0h2m5 0h2m1 0h2m-40 1h1m1 0h2m4 0h4m1 0h4m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h5m2 0h1m-40 1h2m1 0h1m1 0h2m3 0h3m1 0h4m1 0h2m1 0h1m1 0h6m1 0h1m6 0h1m1 0h1m-39 1h1m1 0h2m1 0h1m2 0h1m1 0h5m2 0h1m4 0h5m2 0h2m1 0h1m2 0h2m1 0h1m-36 1h2m1 0h4m3 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h3m2 0h1m-41 1h2m1 0h2m2 0h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h1m2 0h2m3 0h2m1 0h4m-38 1h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m2 0h1m-40 1h1m1 0h2m3 0h3m2 0h3m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m-39 1h1m3 0h1m1 0h2m1 0h2m1 0h6m2 0h2m1 0h5m4 0h4m1 0h3m-36 1h2m5 0h1m3 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m-38 1h1m1 0h1m2 0h1m1 0h1m2 0h3m3 0h3m1 0h1m1 0h1m2 0h14m-32 1h2m2 0h2m1 0h1m3 0h2m2 0h1m4 0h3m1 0h1m3 0h1m1 0h3m-41 1h7m1 0h2m1 0h1m3 0h1m1 0h1m2 0h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m2 0h1m1 0h2m1 0h2m6 0h1m2 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h7m3 0h1m1 0h3m3 0h1m3 0h1m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m2 0h3m2 0h2m2 0h3m1 0h1m2 0h1m3 0h2m-41 1h1m5 0h1m2 0h2m2 0h1m3 0h3m1 0h2m3 0h2m4 0h1m3 0h2m1 0h1m-40 1h7m1 0h8m2 0h1m1 0h6m1 0h2m1 0h3m6 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Why cells signal: neural versus endocrine</td><td>4–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Small molecule and neuropeptide neurotransmitters</td><td>7–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Making, storing and releasing neurotransmitters</td><td>10–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Glutamate to GABA and the brain's glutamine supply</td><td>12–13</td><td>5</td></tr>
+    <tr><td>5</td><td>Receptor binding, termination and the GABA–glutamine cycle</td><td>14–16</td><td>6</td></tr>
+    <tr><td>6</td><td>The G protein cycle</td><td>18–19</td><td>7</td></tr>
+    <tr><td>7</td><td>cAMP, protein kinase A and CREB</td><td>20–21</td><td>8</td></tr>
+    <tr><td>8</td><td>Four families of trimeric G proteins</td><td>22</td><td>9</td></tr>
+    <tr><td>9</td><td>The phosphoinositide cascade</td><td>23–24</td><td>10</td></tr>
+    <tr><td>10</td><td>Combining GPCR inputs and the redundancy of epinephrine</td><td>25–26</td><td>11</td></tr>
+    <tr><td>11</td><td>Adrenergic receptors and GPCR mutations</td><td>27–28</td><td>12</td></tr>
+    <tr><td>12</td><td>GH, IGF-I and the GH receptor</td><td>30–31</td><td>13</td></tr>
+    <tr><td>13</td><td>GH receptor defects and the actions of GH</td><td>32–33</td><td>14</td></tr>
+    <tr><td>14</td><td>Hormonal growth stages and related peptide structures</td><td>34–35</td><td>15</td></tr>
+    <tr><td>15</td><td>Insulin and IGF-1 signaling branches</td><td>36–37</td><td>16</td></tr>
+    <tr><td>16</td><td>Ras and tyrosine kinase receptors</td><td>39–40</td><td>17</td></tr>
+    <tr><td>17</td><td>The MAP kinase cascade</td><td>41</td><td>18</td></tr>
+    <tr><td>18</td><td>Pathways from two receptor families</td><td>42</td><td>19</td></tr>
+    <tr><td>19</td><td>Akt, survival and mTOR</td><td>43–44</td><td>20</td></tr>
+    <tr><td>20</td><td>Receptor desensitization and the β-adrenergic example</td><td>45–46</td><td>21</td></tr>
+    <tr><td>21</td><td>What sets the size and duration of a response</td><td>47</td><td>22</td></tr>
+    <tr><td></td><td>Summary 1 of 2</td><td>4–28</td><td>23</td></tr>
+    <tr><td></td><td>Summary 2 of 2</td><td>30–47</td><td>24</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 1 of 21</span><span><b>Pages 4–6</b> · p. 2</span></div>
+  <h1>Why cells signal: neural versus endocrine</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Why signaling is needed <small>p4</small></h2>
+      <ul><li>Multicellular organisms need signaling to function as a whole.</li><li>Signaling controls <span class="k">development</span> and maintains <span class="k">homeostasis</span>.</li></ul>
+      <h2>Endocrine versus neural signaling <small>p5</small></h2>
+      <ul><li>Endocrine signals are released <span class="k">systemically</span><br>* whereas neural signaling reaches target cells directly through axon terminals.</li><li>Hormones are diluted in a huge volume of blood and extracellular fluid, so a mass of cells (an <span class="k">endocrine gland</span>) must secrete together to reach 10<sup>−10</sup> to 10<sup>−7</sup> M.</li><li>The two systems are compared on speed of response and receptor binding affinity.</li></ul>
+      <h2>Neurotransmitters and neurohormones <small>p6</small></h2>
+      <ul><li>Neurotransmitters are endogenous substances released from neurons that act as <span class="k">paracrine</span> signals on postsynaptic cells.</li><li>Their effect should be blocked by <span class="k">competitive antagonists</span> of the receptor.</li><li>A neurotransmitter that diffuses beyond the synaptic cleft and enters the blood can act as a hormone, and is then a <span class="k">neurohormone</span> (catecholamines).</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why must many gland cells secrete together to produce a hormone effect? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Hormones are diluted in blood and extracellular fluid, so a mass of cells (an endocrine gland) must secrete to reach 10<sup>−10</sup> to 10<sup>−7</sup> M.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 2 of 21</span><span><b>Pages 7–8</b> · p. 3</span></div>
+  <h1>Small molecule and neuropeptide neurotransmitters</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Small molecule (classical) neurotransmitters <small>p7</small></h2>
+      <ul><li>Acetylcholine has an excitatory postsynaptic effect.</li><li>Amino acids:<ul><li>GABA and glycine are <span class="k">inhibitory</span></li><li>Glutamate and aspartate are excitatory</li></ul></li><li>Biogenic amines (dopamine, noradrenaline, serotonin, histamine) all have an excitatory effect.</li></ul>
+      <h2>Neuropeptide (non-classical) neurotransmitters <small>p8</small></h2>
+      <ul><li>More than 50 short peptides are found in neurons (neurotensin, β-endorphin, calcitonin gene-related peptide).</li><li>Neuropeptides are made only in the <span class="k">cell body</span>, because synthesis needs peptide bond formation, and are packaged into <span class="k">dense-core vesicles</span> that travel by axonal transport to the synapse<br>* whereas small molecule neurotransmitters can be made locally at the nerve terminal.</li><li>Small molecule vesicles are rapidly refilled by resynthesis at the terminal, so release is rapid and sustained<br>* whereas after neuropeptide release a new supply must arrive from the <span class="k">cell body</span>.</li><li>Peptides and small molecules can <span class="k">coexist</span> in one neuron, be released together and work synergistically on the same target cell.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Receptor อะไรที่จะจับกับยาแก้ depression แล้วทำให้เกิด Cl- ion <span class="gloss">(Which receptor binds an antidepressant drug and gives rise to Cl⁻ ions?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Dopamine</span><span>B. AMPA</span><span>C. NMDA</span><span>D. GABA</span></div></li>
+      <li>Why is sustained neuropeptide release harder to maintain than release of a small molecule transmitter? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> GABA is the inhibitory amino acid transmitter on p. 7; its GABA A receptor is a Cl⁻ channel (not in the handout).</p>
+    <p><b>2.</b> After neuropeptide release a new supply must come from the cell body, whereas small molecule transmitters are resynthesized and refilled at the terminal.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 3 of 21</span><span><b>Pages 10–11</b> · p. 4</span></div>
+  <h1>Making, storing and releasing neurotransmitters</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Steps 1 to 3 <small>p10</small></h2>
+      <ul><li>Step 1 is synthesis in the <span class="k">cytosol</span>:<ul><li>Synthesis is regulated to match the neuron's <span class="k">rate of firing</span></li><li>The <span class="k">blood–brain barrier</span> affects the supply of precursors</li></ul></li><li>Step 2 is storage of the neurotransmitter in vesicles.</li><li>Step 3 is release into the synaptic cleft.</li></ul>
+      <h2>Amino acid transmitters made from glucose <small>p11</small></h2>
+      <ul><li>{Glucose metabolism} supplies the carbon for glycine, aspartate, glutamate and GABA.</li><li>3-Phosphoglycerate → serine → glycine, with <span class="k">FH<sub>4</sub></span>.</li><li>In the mitochondrion the TCA cycle gives <span class="k">oxaloacetate</span> (OAA) → aspartate, and α-ketoglutarate (α-KG) → glutamate → GABA.</li><li>When blood and brain glucose fall, synthesis of these transmitters may be compromised.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The lack of vitamin B12 leads to neuropathy. The synthesis of which of the following neurotransmitters would be reduced if this vitamin is deficient? <span class="src">AC78</span>
+        <div class="opts"><span>A. Nitric Oxide</span><span>B. GABA</span><span>C. Norepinephrine</span><span>D. Serotonin</span><span>E. Glycine</span></div></li>
+      <li>คนไข้ Blood Brain Barrier รั่ว เลยมีบางอย่างที่เข้าออกได้มากกว่าคนปกติ ถามว่าในคนไข้รายนี้จะมีอะไรที่ผ่าน Blood Brain Barrier ที่รั่วนี้ได้ แต่ไม่ผ่าน Blood Brain Barrier ของคนปกติ? <span class="gloss">(A patient has a leaky blood–brain barrier, so some substances cross that cannot cross the normal barrier. Which one?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Pyruvate</span><span>B. Large neutral amino acid</span><span>C. Non-essential fatty acid</span><span>D. Ketone bodies</span><span>E. Ammonia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Glycine comes from serine with FH<sub>4</sub> (p. 11). B12 deficiency impairs folate recycling and so FH<sub>4</sub> supply (not in the handout). Recall note: an earlier key gave no answer and called C and D ambiguous; the revised key says E.</p>
+    <p><b>2. C</b> Pyruvate, large neutral amino acids, ketone bodies and ammonia cross the intact barrier; fatty acids have no carrier and cross poorly (not in the handout). Recall note: the key itself says a question without a definite answer like this is unlikely to be set.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 4 of 21</span><span><b>Pages 12–13</b> · p. 5</span></div>
+  <h1>Glutamate to GABA and the brain's glutamine supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Glutamate to GABA <small>p12</small></h2>
+      <ul><li><span class="k">⟨Glutamic acid decarboxylase⟩</span> (GAD) converts glutamate → GABA and releases CO<sub>2</sub>; its cofactor is <span class="k">PLP</span>.</li><li>Glutamate comes from three routes:<ul><li>Glutamine, by ⟨glutaminase⟩ (releases NH<sub>3</sub>)</li><li>α-KG, by ⟨GDH⟩ (takes up NH<sub>3</sub> and NADH)</li><li>α-KG, by transamination with PLP (an amino acid becomes an α-keto acid)</li></ul></li><li>The <span class="k">{GABA shunt}</span> returns GABA carbon through succinate and the TCA cycle reactions to α-KG.</li></ul>
+      <h2>Glutamine in the brain <small>p13</small></h2>
+      <ul><li>Branched-chain amino acids (BCAAs) cross the blood–brain barrier into the <span class="k">astroglial cell</span> and pass their amino group to α-KG, giving glutamate and branched-chain keto acids (BCKA).</li><li>NH<sub>3</sub> also crosses the barrier, and <span class="k">⟨glutamine synthetase⟩</span> in that cell makes glutamine.</li><li>Glutamine moves to neurons, which convert it to glutamate or GABA.</li><li>Glutamine is a <span class="k">nitrogen transporter</span> that also carries excess NH<sub>4</sub><sup>+</sup> from the brain into the blood.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cellular structure is exclusive to GABAergic neurons? <span class="src">AC61–70 · AC72 · AC74 · AC79</span>
+        <div class="opts"><span>A. Glutamic acid decarboxylase</span><span>B. GABA transaminase</span><span>C. GABA transporter</span><span>D. GABA receptor</span><span>E. Glutamic acid dehydrogenase</span></div></li>
+      <li>Glutamate เปลี่ยนเป็น GABA ต้องใช้วิตามินใด และผ่านกระบวนการใด <span class="gloss">(Which vitamin, and which process, turn glutamate into GABA?)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. B9, deamination</span><span>B. B6, deamination</span><span>C. B6, decarboxylation</span><span>D. B6, dehydrogenation</span><span>E. B3, decarboxylation</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> ⟨Glutamic acid decarboxylase⟩ makes GABA and is virtually exclusive to GABAergic neurons. GDH, GABA-T, transporters and receptors also occur elsewhere. Recall note: the AC61–70 and AC74 recalls print the answer as “GABA decarboxylase”, which the key corrects to glutamate decarboxylase; the older recalls offer glutaminase in place of the GABA receptor.</p>
+    <p><b>2. C</b> {Decarboxylation} by ⟨GAD⟩ removes CO<sub>2</sub> from glutamate, with PLP (the active form of vitamin B6, not in the handout) as cofactor.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 5 of 21</span><span><b>Pages 14–16</b> · p. 6</span></div>
+  <h1>Receptor binding, termination and the GABA–glutamine cycle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Steps 4 and 5 <small>p14–15</small></h2>
+      <ul><li>Step 4 is binding to target receptors on the postsynaptic membrane, either metabotropic or ionotropic.</li><li>Step 5 ends the action in three ways:<ul><li><span class="k">Reuptake</span> by presynaptic neurons, or transport into glial cells</li><li><span class="k">Enzymatic inactivation</span> into an inactive substance</li><li><span class="k">Diffusion</span> out of the synaptic cleft</li></ul></li></ul>
+      <h2>GABA–glutamine cycle <small>p16</small></h2>
+      <ul><li>In the GABAergic neuron glutamine → glutamate (⟨glutaminase⟩) → GABA (<span class="k">GAD 65/67</span>).</li><li>Released GABA acts on postsynaptic GABA A and GABA B receptors; the presynaptic terminal carries a GABA B autoreceptor.</li><li>GABA is inactivated by <span class="k">GABA transporters</span> (GATs) that take it up into presynaptic terminals or into glial cells.</li><li>In the glial cell ⟨GABA-transaminase⟩ (GABA-T) metabolizes GABA into the Krebs cycle; glutamate → glutamine (⟨glutamine synthetase⟩) then returns to the neuron.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three ways in which the action of a released neurotransmitter ends. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Reuptake into presynaptic neurons or glial cells, enzymatic inactivation, and diffusion out of the synaptic cleft.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 6 of 21</span><span><b>Pages 18–19</b> · p. 7</span></div>
+  <h1>The G protein cycle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>G protein cycle <small>p18–19</small></h2>
+      <ul><li>Step 1: the receptor binds the hormone.</li><li>Step 2: the G protein <span class="k">exchanges GDP for GTP</span> and dissociates into Gα–GTP and the βγ subunits.</li><li>Step 3: the target protein, ⟨adenylyl cyclase⟩, binds GTP–Gα<sub>s</sub> and makes cAMP from ATP.</li><li>Step 4: <span class="k">GTP is hydrolyzed</span> (P<sub>i</sub> released) and Gα<sub>s</sub> dissociates from its target.</li><li>Step 5: Gα<sub>s</sub> reassociates with the βγ subunits and the receptor.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the G protein cycle, which nucleotide replaces GDP on the α subunit, and what ends the active state? <span class="src">Check</span></li>
+      <li>Which enzyme does GTP–Gα<sub>s</sub> activate, and what does it make? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> GTP replaces GDP; hydrolysis of the bound GTP ends the active state and Gα<sub>s</sub> reassociates with βγ and the receptor.</p>
+    <p><b>2.</b> ⟨Adenylyl cyclase⟩, which makes cAMP from ATP.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 7 of 21</span><span><b>Pages 20–21</b> · p. 8</span></div>
+  <h1>cAMP, protein kinase A and CREB</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>cAMP and protein kinase A <small>p20</small></h2>
+      <ul><li>In the {cAMP pathway} epinephrine acts through its receptor and a G protein to activate adenylyl cyclase, which makes cAMP and PP<sub>i</sub> from ATP.</li><li>cAMP binds the regulatory (R) subunits of the inactive kinase and frees its <span class="k">catalytic subunits</span> (C) as ⟨protein kinase A⟩.</li><li>The kinase phosphorylates ⟨phosphorylase b kinase⟩ (ATP → ADP), which with Ca<sup>2+</sup> converts ⟨phosphorylase b⟩ → ⟨phosphorylase a⟩.</li><li>⟨Phosphorylase a⟩ splits glycogen to glucose-1-phosphate.</li></ul>
+      <h2>cAMP and gene transcription <small>p21</small></h2>
+      <ul><li>A rise in cAMP activates transcription of target genes that carry a regulatory sequence, the <span class="k">cAMP response element</span> (CRE).</li><li>The catalytic subunit enters the nucleus and phosphorylates the transcription factor <span class="k">CRE-binding protein</span> (CREB).</li><li>Phosphorylated CREB dimers bind CRE → transcription.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How can endocrine signals affect lots of systems even when secreted in a small amount? <span class="src">AC81</span>
+        <div class="opts"><span>A. Abundance of receptor</span><span>B. Messengers help signal amplification</span><span>C. Rapid degradation of the signal</span><span>D. Direct catalysis of intracellular activity</span><span>E. Stored in vesicles and can be released in large bursts</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Second messengers relay the signal through cascades in which one step activates many molecules of the next (amplification is not named in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 8 of 21</span><span><b>Pages 22</b> · p. 9</span></div>
+  <h1>Four families of trimeric G proteins</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four families of trimeric G proteins <small>p22</small></h2>
+      <ul><li><span class="k">Gs</span> activates ⟨adenylyl cyclase⟩ (and Ca<sup>2+</sup> channels).</li><li><span class="k">Gi</span> inhibits ⟨adenylyl cyclase⟩; its βγ subunits activate K<sup>+</sup> channels.</li><li><span class="k">Gq</span> activates ⟨phospholipase C-β⟩.</li><li>G12/13 activates Rho family monomeric GTPases (via Rho-GEF) to regulate the actin cytoskeleton.</li><li>Families are set by amino acid relatedness of the α subunits; humans have about 20 α, at least 6 β and 11 γ subunits.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which G protein family activates adenylyl cyclase, and which family inhibits it? <span class="src">Check</span></li>
+      <li>Which G protein family activates phospholipase C-β? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Gs activates and Gi inhibits ⟨adenylyl cyclase⟩; Gq activates ⟨phospholipase C-β⟩ instead.</p>
+    <p><b>2.</b> Gq.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 9 of 21</span><span><b>Pages 23–24</b> · p. 10</span></div>
+  <h1>The phosphoinositide cascade</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Phosphoinositide cascade <small>p23–24</small></h2>
+      <ul><li>A ligand binds a G protein-linked receptor → activated Gq α subunit (GTP) → activated ⟨phospholipase C-β⟩.</li><li>⟨Phospholipase C⟩ cleaves membrane PI 4,5-bisphosphate [PI(4,5)P<sub>2</sub>] into <span class="k">diacylglycerol</span> (DAG) and inositol 1,4,5-trisphosphate (IP<sub>3</sub>).</li><li>IP<sub>3</sub> opens IP<sub>3</sub>-gated Ca<sup>2+</sup>-release channels of the <span class="k">endoplasmic reticulum</span>.</li><li>DAG and Ca<sup>2+</sup> activate <span class="k">⟨protein kinase C⟩</span>.</li><li>PI is phosphorylated by ⟨PI-4 kinase⟩ to PI 4-phosphate, then by ⟨PIP-5 kinase⟩ to PI 4,5-bisphosphate, each step using ATP.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Second messenger ใดกระตุ้นให้เกิดการหลั่ง Ca2+ จาก ER lumen <span class="src">AC61–70</span>
+        <div class="opts"><span>A. IP3</span><span>B. cAMP</span><span>C. cGMP</span><span>D. Kinase</span><span>E. Nitric oxide</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> IP<sub>3</sub> opens IP<sub>3</sub>-gated Ca<sup>2+</sup>-release channels, so Ca<sup>2+</sup> leaves the ER lumen. cAMP and DAG do not do this.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 10 of 21</span><span><b>Pages 25–26</b> · p. 11</span></div>
+  <h1>Combining GPCR inputs and the redundancy of epinephrine</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Integration at the cellular level <small>p25</small></h2>
+      <ul><li>A cell can receive inputs from hormones A, B and C at the same time.</li><li>Hormone B acts through a G protein-coupled receptor and Gα<sub>s</sub> to activate ⟨adenylyl cyclase⟩ (AC).</li><li>Hormone C acts through a G protein-coupled receptor: <span class="k">Gα<sub>i</sub></span> inhibits AC and Gα<sub>q</sub> activates ⟨phospholipase C⟩ (PLCβ), cleaving PIP<sub>2</sub> into DAG and IP<sub>3</sub>.</li><li>Hormone A acts through a <span class="k">tyrosine kinase receptor</span> to activate cAMP ⟨phosphodiesterase⟩ (PDE), which degrades cAMP to AMP.</li><li>The combined action of the three hormones sets the cAMP concentration.</li></ul>
+      <h2>Redundancy of epinephrine <small>p26</small></h2>
+      <ul><li>Epinephrine activates ⟨glycogen phosphorylase⟩ by two redundant routes, through <span class="k">α1</span> and <span class="k">β</span> receptors.</li><li>The β route:<ul><li>β receptor → ⟨adenylyl cyclase⟩ → cAMP → ⟨protein kinase A⟩ → ⟨phosphorylase kinase⟩</li></ul></li><li>The α1 route:<ul><li>α1 receptor → ⟨phospholipase C⟩ → IP<sub>3</sub> → calcium → phosphorylase kinase</li></ul></li><li>Phosphorylase kinase activates glycogen phosphorylase, which turns glycogen into glucose.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Caffeine เสริมฤทธิ์การทำงานของ adrenaline ด้วยกลไกใดต่อไปนี้ <span class="gloss">(By which mechanism does caffeine potentiate the action of adrenaline?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. ยับยั้งการทำงานของ GI protein</span><span>B. ยับยั้งการทำงานของ phosphodiesterase</span><span>C. กระตุ้นการทำงานของ phospholipase C</span><span>D. กระตุ้นการทำงานของ GTP phosphatase</span><span>E. กระตุ้นการทำงานของ adenylate cyclase</span></div></li>
+      <li>Caffeine ยับยั้งสารในข้อใดต่อไปนี้ <span class="gloss">(Which of the following does caffeine inhibit?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. GTP</span><span>B. DAG</span><span>C. cAMP</span><span>D. Adenylate cyclase</span><span>E. Phosphodiesterase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Epinephrine raises cAMP through β receptors and ⟨adenylyl cyclase⟩; blocking ⟨phosphodiesterase⟩ stops cAMP degradation and so enhances the effect.</p>
+    <p><b>2. E</b> Caffeine inhibits ⟨phosphodiesterase⟩, the enzyme that degrades cAMP to AMP (p. 25); the action of caffeine itself is not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 11 of 21</span><span><b>Pages 27–28</b> · p. 12</span></div>
+  <h1>Adrenergic receptors and GPCR mutations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Adrenergic receptors <small>p27</small></h2>
+      <ul><li>The adrenergic receptor family has nine types: α1A, α1B, α1D, α2A, α2B, α2C, β1, β2, β3.</li><li><span class="k">β1</span> is the major adrenergic receptor of the heart; norepinephrine stimulates cardiac muscle contraction.</li><li><span class="k">β2</span> is present in liver and skeletal muscle ({glycogenolysis}); epinephrine has a predominant effect on it.</li><li>Norepinephrine acting on α1 affects blood pressure (vascular and smooth muscle contraction) through the <span class="k">Gq PIP<sub>2</sub> system</span>.</li></ul>
+      <h2>Mutations of G protein-coupled receptors <small>p28</small></h2>
+      <ul><li>Loss of function:<ul><li>Nephrogenic diabetes insipidus: <span class="k">vasopressin V2</span> receptor</li><li>Familial glucocorticoid deficiency: <span class="k">ACTH receptor</span></li><li>Familial hypercalcemia and neonatal severe parathyroidism: Ca<sup>2+</sup>-sensing receptor</li><li>Retinitis pigmentosa: rhodopsin; color blindness: red/green opsins; Hirschsprung disease: endothelin-B</li></ul></li><li>Gain of function:<ul><li>Familial precocious puberty: <span class="k">LH receptor</span></li><li>Congenital hyperthyroidism and hyperfunctioning thyroid adenoma: TSH receptor</li><li>Dominant form hypocalcemia: Ca<sup>2+</sup>-sensing receptor</li><li>Metaphyseal chondrodysplasia: PTH-PTHrP receptor</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What mechanism does α-1 adrenergic receptor used for stimulating intracellular cascade? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>1. Gs</span><span>2. Gi</span><span>3. Gq</span><span>4. Ser/Thr kinase</span><span>5. JAK/STAT</span></div></li>
+      <li>Which of the following triggers a signaling pathway that is directly stimulated by treatment of the target cell with an inhibitor of cAMP phosphodiesterase? <span class="src">AC61–70 · AC71 · AC74</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Prolactin</span><span>C. Thyroxine</span><span>D. Nerve growth factor</span><span>E. Adenocorticotropic hormone</span></div></li>
+      <li>In Sheehan syndrome, which second messenger system is affected and lead to cortisol def? <span class="src">AC71</span>
+        <div class="opts"><span>A. DAG</span><span>B. IP3</span><span>C. Calcium</span><span>D. cAMP</span><span>E. cGMP</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 3</b> α1 receptors work through Gq → ⟨phospholipase C⟩ (the PIP<sub>2</sub> system), not Gs, Gi, a Ser/Thr kinase or JAK/STAT. Recall note: AC81 asked the same point as “Alpha 1 acts on which pathway?” with the answer PLC (A).</p>
+    <p><b>2. E</b> ACTH acts on a GPCR to raise cAMP, which PDE degrades. Insulin and NGF use tyrosine kinase receptors, prolactin JAK–STAT, thyroxine a nuclear receptor. Recall note: AC71 offered somatocrinin (GHRH) in place of ACTH, and AC74 and AC61–70 list ACTH as option A; the point is the same.</p>
+    <p><b>3. D</b> Pituitary loss removes ACTH; the ACTH receptor is a GPCR (p. 28) that acts through cAMP (Sheehan syndrome is not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 12 of 21</span><span><b>Pages 30–31</b> · p. 13</span></div>
+  <h1>GH, IGF-I and the GH receptor</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>GH axis and IGF-I <small>p30</small></h2>
+      <ul><li>GHRH from the hypothalamus stimulates GH release from the pituitary, and <span class="k">somatostatin</span> inhibits it; release is pulsatile.</li><li>GH acts on the growth plate through its receptor (GHR) → precursor cell differentiation toward chondrocytes and local IGF-I.</li><li>IGF-I acts on its receptor (<span class="k">IGF-IR</span>) → chondrocyte proliferation.</li><li>GH also acts on the liver, whose IGF-I travels bound to IGFBP-3 and ALS to the growth plate.</li><li>IGF-I gives <span class="k">negative feedback</span> to the hypothalamus and pituitary.</li></ul>
+      <h2>Growth hormone receptor signaling <small>p31</small></h2>
+      <ul><li>GH binds a dimer of GH receptors, each carrying a <span class="k">⟨JAK2⟩</span>.</li><li>The two kinases cross-phosphorylate tyrosines on the receptor and on each other.</li><li>STAT proteins dock on the phosphotyrosines through their <span class="k">SH2 domain</span>, are phosphorylated, dissociate and dimerize.</li><li>The dimers move to the nucleus, bind DNA elements (SIE, GAS, ISRE) and ↑ transcription.</li><li>JAK is <span class="k">Janus activated kinase</span>; STAT is the signal transducer and activator of transcription.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has abnormal growth but has normal level of growth hormone and IGF1. Where does the loss-of-function mutation occur? <span class="src">AC78</span>
+        <div class="opts"><span>A. Gene encoding GHRH</span><span>B. Gene encoding GH</span><span>C. Gene encoding GH receptor</span><span>D. Gene encoding IGF1</span><span>E. Gene encoding IGF1 receptor</span></div></li>
+      <li>Which of the following molecules acts as a transcription factor? <span class="src">AC80</span>
+        <div class="opts"><span>1. cAMP</span><span>2. Ras</span><span>3. Raf</span><span>4. RTK</span><span>5. STAT</span></div></li>
+      <li>Which domain binds to activated tyrosine kinase? <span class="src">AC74</span>
+        <div class="opts"><span>A. JAK</span><span>B. …</span><span>C. 2 src</span><span>D. 3 src</span><span>E. Dibasic amino sequence</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Normal GH and IGF-1 with poor growth points to the IGF-1 receptor, through which IGF-I drives chondrocyte proliferation.</p>
+    <p><b>2. 5</b> STAT is the signal transducer and activator of transcription. cAMP is a messenger; Ras, Raf and the RTK are not transcription factors.</p>
+    <p><b>3. C</b> “2 src” is the SH2 domain, which binds phosphorylated tyrosine, as STATs do on the GH receptor. JAK is a kinase, not a binding domain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 13 of 21</span><span><b>Pages 32–33</b> · p. 14</span></div>
+  <h1>GH receptor defects and the actions of GH</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>GH receptor defects <small>p32</small></h2>
+      <ul><li>A mutation in the GH receptor causes <span class="k">Laron dwarfism</span>.</li><li>Altered tissue responses (<span class="k">resistance to hormones</span>) are one category of endocrine disease, besides hormone over or under production.</li></ul>
+      <h2>Actions of GH <small>p33</small></h2>
+      <ul><li>GH acts on four tissues:<ul><li>Liver:<ul><li>Makes IGF-I</li><li>↑ gluconeogenesis</li><li>↑ glycogen synthesis</li></ul></li><li>Growth plate: growth</li><li>Adipose tissue: <span class="k">lipolysis</span></li><li>Muscle:<ul><li>↓ glucose uptake</li><li>↑ <span class="k">protein synthesis</span></li></ul></li></ul></li></ul>
+      <div class="aid">
+        <p>x.) not GH deficiency: with a defective GH receptor, GH is normal or high but IGF-I stays low.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เด็กชายอายุ 5 ปี มีลักษณะตัวเตี้ย (มีภาวะ น้ำตาลในเลือดต่ำ) แพทย์ทำการวินิจฉัยแล้วได้ว่า เป็น Laron type dwarfism เด็กคนนี้ควรได้รับสารใด <span class="gloss">(A 5-year-old boy is short and hypoglycemic and is diagnosed with Laron-type dwarfism. What should he receive?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. IGF</span><span>B. Octreotide</span><span>C. Desmopressin</span><span>D. Bromocriptine</span><span>E. Levothyroxine</span></div></li>
+      <li>Which two effects of GH on muscle are listed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Laron dwarfism is a GH receptor defect, so GH cannot generate IGF-I; giving IGF supplies the missing effector.</p>
+    <p><b>2.</b> Glucose uptake ↓ and protein synthesis ↑.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 14 of 21</span><span><b>Pages 34–35</b> · p. 15</span></div>
+  <h1>Hormonal growth stages and related peptide structures</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hormones across growth stages <small>p34</small></h2>
+      <ul><li>Growth has four stages:<ul><li>Prenatal (9 months until birth)</li><li>Infantile (birth to 1 year)</li><li>Juvenile (1 to 12 years)</li><li>Adolescence (ages 10 to 14 in girls, 12 to 16 in boys)</li></ul></li><li><span class="k">IGFs</span> and insulin are needed from the prenatal stage onward.</li><li>GH and T3 start to matter around the infantile stage.</li><li><span class="k">Sex steroids</span> act only in adolescence.</li></ul>
+      <h2>Insulin, IGF-1 and IGF-2 <small>p35</small></h2>
+      <ul><li>Proinsulin, IGF-1 and IGF-2 are built alike: their A and B chains share about 50% amino acid identity, and IGF-1 and IGF-2 share more than 74% with each other.</li><li>The <span class="k">C chain</span> regions vary most; IGF-1 and IGF-2 also carry a short D chain.</li><li>Of the 29 amino acids in IGF-1, 13 are homologous with the insulin B domain.</li><li>The insulin receptor and IGF-1 receptor have <span class="k">tyrosine kinase domains</span><br>* whereas the IGF-2 receptor (mannose-6-phosphate receptor) has none, suggesting a limited effect.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two hormones of growth are needed from the prenatal stage onward? <span class="src">Check</span></li>
+      <li>Which of the insulin, IGF-1 and IGF-2 receptors has no tyrosine kinase domain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The IGFs and insulin. GH and T3 come later, and sex steroids act only in adolescence.</p>
+    <p><b>2.</b> The IGF-2 receptor (mannose-6-phosphate receptor), which suggests a limited effect.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 15 of 21</span><span><b>Pages 36–37</b> · p. 16</span></div>
+  <h1>Insulin and IGF-1 signaling branches</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two branches from the receptors <small>p36</small></h2>
+      <ul><li>Insulin and IGF1 can each signal through the other's receptor.</li><li>Both receptors act on the IRS proteins (IRS1 to IRS4, Node 1) and on Shc.</li><li>{PI 3-kinase pathway} (metabolic effects):<ul><li>IRS → ⟨PI 3-kinase⟩ (Node 2) → PIP<sub>3</sub> → PDPK1,2 → ⟨Akt⟩ 1–3 (Node 3)</li><li>Akt ↑ glucose uptake and ↑ glycogen synthesis, and inhibits <span class="k">gluconeogenesis</span></li><li>PDPK1,2 → aPKC → <span class="k">lipid synthesis</span> and glucose uptake</li></ul></li><li>{Ras–MAPK pathway} (growth effects):<ul><li>Shc → Ras → Erk1 and Erk2 → cell growth, differentiation</li><li>Akt also leads to cell growth, differentiation</li></ul></li></ul>
+      <h2>Insulin in muscle <small>p37</small></h2>
+      <ul><li>Insulin receptor → IRS → ⟨PI3K⟩ → ⟨Akt⟩.</li><li>Akt has three outputs:<ul><li>It inhibits AS160 and GSK</li><li>It activates <span class="k">⟨mTORC1⟩</span>, giving protein synthesis and growth</li><li>It inhibits <span class="k">FoxOs</span>, giving suppression of atrophy and autophagy</li></ul></li><li>Exercise activates ⟨AMPK⟩, which inhibits TBC1D1; AS160 and TBC1D1 inhibit the Glut4 vesicle cycle behind glucose uptake.</li><li>The insulin receptor also signals through Shc, Grb2 and SOS to ⟨MAPK⟩ for gene regulation.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the consequence of insulin action? <span class="src">AC77</span>
+        <div class="opts"><span>A. activate autophagy via MAPK (ERK) signaling cascade</span><span>B. activate mitogenic pathway via Akt signaling cascade</span><span>C. phosphorylated deactivation of glycogen phosphorylase via Akt signaling cascade</span><span>D. phosphorylated activation of phosphofructokinase-2 via Akt signaling cascade</span><span>E. activate protein synthesis via mTOR signaling cascade</span></div></li>
+      <li>Which of the following is true about insulin signaling cascade? <span class="src">AC78</span>
+        <div class="opts"><span>A. Activates Akt pathway, leading to increased lipogenesis</span><span>B. Activates mTOR pathway, leading to increased lipogenesis</span><span>C. Activates Akt pathway, leading to increase in mitogenic effect</span><span>D. Inhibits MAPK pathway, leading to increase in mitogenic effect</span><span>E. Activates MAPK pathway, leading to increase in apoptosis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Akt → ⟨mTORC1⟩ gives protein synthesis and growth (p. 37). Insulin suppresses autophagy, and MAPK is the Ras branch. Recall note: p. 36 also draws Akt → cell growth, differentiation, which could fit B; the key says E.</p>
+    <p><b>2. B</b> The key: Akt inhibits Tsc2 → mTOR → lipid and protein synthesis, while mitogenic effects run through MAPK; D and E contradict the pathway. Recall note: the recalled key says B, but p. 36 shows Akt → cell growth, differentiation, which fits C; mTOR → lipogenesis is not drawn.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 16 of 21</span><span><b>Pages 39–40</b> · p. 17</span></div>
+  <h1>Ras and tyrosine kinase receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ras as a molecular switch <small>p39</small></h2>
+      <ul><li>Ras is a monomeric G protein anchored to the plasma membrane.</li><li>GDP-bound Ras is <span class="k">inactive</span><br>* whereas GTP-bound Ras is <span class="k">active</span>.</li></ul>
+      <h2>Tyrosine kinase receptor to Ras <small>p40</small></h2>
+      <ul><li>Six steps:<ul><li>Growth factor binds and the receptor <span class="k">dimerizes</span></li><li>The receptor <span class="k">autophosphorylates</span> on tyrosines</li><li>Adaptor proteins such as <span class="k">Grb2</span> bind the phosphorylated receptor</li><li>The complex assembles: SOS, a guanine nucleotide exchange factor (GEF), binds Ras</li><li>SOS exchanges GTP for GDP on Ras, activating it</li><li>Active Ras binds Raf and starts the MAP kinase pathway</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Ras, a small monomeric protein, is comparable to which of the following? <span class="src">AC74 · AC76</span>
+        <div class="opts"><span>A. alpha subunit of trimeric G protein</span><span>B. beta subunit of trimeric G protein</span><span>C. gamma subunit of trimeric G protein</span><span>D. G protein coupled receptor</span><span>E. Cellular guanylyl cyclase</span></div></li>
+      <li>If we invent a new receptor by changing tyrosine in the tyrosine kinase receptor into phenylalanine, which part of the signaling pathway will be the most affected? <span class="src">AC81</span>
+        <div class="opts"><span>A. The binding of the signal to the receptor</span><span>B. Internalization of the receptor</span><span>C. Phosphorylation of the receptor</span><span>D. The binding of internal signal with the SH2 domain to receptor</span></div></li>
+      <li>A researcher characterizes a hormone system and found a protein that had a capability to bind phosphorylated tyrosine on the hormone bound receptor and facilitate the assembly of other proteins. Which of the following domains or mortifs is mostly responsible for the interaction with other proteins. <span class="src">AC73</span>
+        <div class="opts"><span>A. Zinc fingers</span><span>B. Type 2 src homology</span><span>C. Type 3 src homology</span><span>D. Type 1 Bcl-2 homology</span><span>E. Type 2 Bcl-2 homology</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Ras is a monomeric GTP-binding switch (GDP inactive, GTP active), like a trimeric G protein's α subunit; β, γ and the receptor are not. Recall note: the AC74 recall asks the same point in Thai (“Ras เหมือนอะไร”).</p>
+    <p><b>2. C</b> Tyrosine → phenylalanine removes the OH that is phosphorylated, so autophosphorylation (step 2) fails; ligand binding comes earlier and is unaffected.</p>
+    <p><b>3. C</b> Adaptors recognize phosphotyrosine through SH2 domains and link other proteins through SH3 domains (SH3 is not in the handout). Recall note: the stem is ambiguous, since SH2 is the phosphotyrosine binder; the key gives C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 17 of 21</span><span><b>Pages 41</b> · p. 18</span></div>
+  <h1>The MAP kinase cascade</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>MAP kinase cascade <small>p41</small></h2>
+      <ul><li>Active Ras (GTP) → ⟨MAP kinase kinase kinase⟩ (<span class="k">Raf</span>) → ⟨MAP kinase kinase⟩ (<span class="k">Mek</span>) → ⟨MAP kinase⟩ (<span class="k">Erk</span>); each step phosphorylates the next, using ATP.</li><li>Erk phosphorylates protein X and protein Y (changes in protein activity) and gene regulatory proteins A and B (<span class="k">changes in gene expression</span>).</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>To study a signaling pathway scientists use fluorescent probes which are permeable through the cell membrane and bind to phosphorylated ERK. Viral infection activates the ERK pathway. During viral infection which structure will have the highest fluorescent signal. <span class="src">AC80</span>
+        <div class="opts"><span>1. Nucleus</span><span>2. Mitochondria</span><span>3. Lysosome</span><span>4. Cell membrane</span><span>5. ER</span></div></li>
+      <li>Which kinase phosphorylates the gene regulatory proteins at the end of the MAP kinase cascade? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Erk changes gene expression by phosphorylating gene regulatory proteins, which act in the nucleus (nuclear entry is not drawn in the handout).</p>
+    <p><b>2.</b> Erk (the MAP kinase), after Raf and Mek.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 18 of 21</span><span><b>Pages 42</b> · p. 19</span></div>
+  <h1>Pathways from two receptor families</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathways from two receptor families <small>p42</small></h2>
+      <ul><li>GPCR pathways:<ul><li>G protein → ⟨adenylyl cyclase⟩ → cAMP → ⟨PKA⟩</li><li>G protein → ⟨phospholipase C⟩ → IP<sub>3</sub> → Ca<sup>2+</sup> → calmodulin → ⟨CaM-kinase⟩</li><li>Phospholipase C → diacylglycerol → ⟨PKC⟩, which Ca<sup>2+</sup> also activates</li></ul></li><li>Tyrosine kinase receptor (RTK) pathways:<ul><li>→ ⟨phospholipase C⟩</li><li>→ <span class="k">Grb2</span> → Ras-GEF (Sos) → Ras → MAP kinase kinase kinase → MAP kinase kinase → ⟨MAP kinase⟩</li><li>→ ⟨PI 3-kinase⟩ → PI(3,4,5)P<sub>3</sub> → PDK1 → ⟨Akt kinase⟩; Ras also leads to PI 3-kinase</li></ul></li><li>⟨PKA⟩, ⟨CaM-kinase⟩, ⟨PKC⟩ and ⟨MAP kinase⟩ act on gene regulatory proteins and many target proteins<br>* whereas ⟨Akt kinase⟩ and PDK1 act only on many target proteins.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two second messengers arise when phospholipase C cleaves PIP<sub>2</sub> in the GPCR pathway, and which kinases do they activate? <span class="src">Check</span></li>
+      <li>Which RTK branch ends in Akt kinase? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> IP<sub>3</sub> leads via Ca<sup>2+</sup> and calmodulin to CaM-kinase, and diacylglycerol activates PKC.</p>
+    <p><b>2.</b> RTK → PI 3-kinase → PI(3,4,5)P<sub>3</sub> → PDK1 → Akt kinase.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 19 of 21</span><span><b>Pages 43–44</b> · p. 20</span></div>
+  <h1>Akt, survival and mTOR</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Akt and survival <small>p43</small></h2>
+      <ul><li>Activated receptor → ⟨PI 3-kinase⟩, which converts PI(4,5)P<sub>2</sub> to PI(3,4,5)P<sub>3</sub>.</li><li>PDK1 and Akt bind PI(3,4,5)P<sub>3</sub> through <span class="k">PH domains</span>; PDK1 and mTOR phosphorylate and activate Akt.</li><li>Active Akt dissociates and phosphorylates <span class="k">Bad</span>, which a 14-3-3 protein then binds.</li><li>The freed apoptosis-inhibitory protein is active → inhibition of apoptosis.</li><li>⟨mTOR⟩ is an evolutionarily conserved Ser/Thr kinase that modulates cellular autophagy.</li></ul>
+      <h2>mTOR and cell growth <small>p44</small></h2>
+      <ul><li>Without growth factor:<ul><li>Active Tsc2 (a Rheb-GAP) keeps Rheb inactive (Rheb-GDP)</li><li>mTOR in complex 1 stays inactive → no cell growth</li></ul></li><li>With growth factor:<ul><li>Active ⟨PI 3-kinase⟩ → active Akt <span class="k">inhibits</span> Tsc2</li><li>Active Rheb (Rheb-GTP) activates mTOR in complex 1 → <span class="k">cell growth</span></li></ul></li><li>Erk can also phosphorylate and inhibit Tsc2, so the PI 3-kinase–Akt and Ras–MAP kinase pathways converge on mTOR.</li><li>Tsc2 is tuberous sclerosis protein 2, in a heterodimer with Tsc1.</li><li>Ras superfamily of monomeric GTPases:<ul><li>Ras relays signals from RTKs</li><li>Rheb activates mTOR to stimulate cell growth</li><li>Rap1 is activated by a cAMP-dependent GEF and activates integrins</li><li>Rho, Rac and Cdc42 relay signals to the cytoskeleton</li><li>ARF1–ARF6 regulate assembly of protein coats on vesicles</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>During the downstream cascade of a hormone, AKT has the ability to phosphorylate many proteins to promote survival and proliferation of the cell, EXCEPT which of the following? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. p21</span><span>B. p27</span><span>C. PI(4,5)P2</span><span>D. Bad</span><span>E. GSK3</span></div></li>
+      <li>In the presence of growth factor, what does Akt do to Tsc2, and how does mTOR then switch on? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> PI(4,5)P<sub>2</sub> is the lipid that ⟨PI 3-kinase⟩ converts to PI(3,4,5)P<sub>3</sub>, not an Akt target. Akt phosphorylates Bad, Tsc2 and GSK. Recall note: AC80 printed the options 1 to 5 with PI(3,4)P<sub>2</sub> as the answer (option 3) and TSC2 in place of GSK3.</p>
+    <p><b>2.</b> Akt inhibits Tsc2, so Rheb becomes GTP-bound and active, and active Rheb activates mTOR in complex 1 → cell growth.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 20 of 21</span><span><b>Pages 45–46</b> · p. 21</span></div>
+  <h1>Receptor desensitization and the β-adrenergic example</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptor desensitization <small>p45</small></h2>
+      <ul><li>Five ways to dampen a response:<ul><li>Receptor <span class="k">sequestration</span> into an endosome</li><li>Receptor <span class="k">down-regulation</span> by delivery to a lysosome</li><li>Receptor inactivation</li><li>Inactivation of an intracellular signaling protein</li><li>Production of an inhibitory protein</li></ul></li></ul>
+      <h2>β-adrenergic receptor desensitization <small>p46</small></h2>
+      <ul><li>Epinephrine binds the β-adrenergic receptor; Gα–GTP activates adenylate cyclase → cAMP.</li><li>cAMP binds the R subunits of inactive PKA (C–R) and frees active C.</li><li>Active PKA phosphorylates its targets and ⟨BARK⟩ (<span class="k">β-adrenergic receptor kinase</span>).</li><li>BARK then phosphorylates the receptor, and <span class="k">β-arrestin</span> shuts the receptor down.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>After active PKA forms, which kinase phosphorylates the β-adrenergic receptor, and which protein then shuts it down? <span class="src">Check</span></li>
+      <li>Name two of the five ways in which a receptor response is dampened. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨BARK⟩ phosphorylates the receptor, and β-arrestin shuts it down.</p>
+    <p><b>2.</b> Any two of: receptor sequestration, receptor down-regulation, receptor inactivation, inactivation of a signaling protein, production of an inhibitory protein.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Topic 21 of 21</span><span><b>Pages 47</b> · p. 22</span></div>
+  <h1>What sets the size and duration of a response</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="03-cell-signaling-in-endocrinology-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Size and duration of a response <small>p47</small></h2>
+      <ul><li>Six factors set magnitude and duration:<ul><li>Rate of hormone secretion and degradation</li><li>Concentration of hormone at the target cell surface</li><li>Abundance of available effector molecule</li><li>Number of functional receptors per cell</li><li><span class="k">Receptor affinity</span> for the hormone</li><li>Number of functional target cells</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name three factors that affect the magnitude and duration of a hormone response. <span class="src">Check</span></li>
+      <li>Which two factors on the list concern the receptor itself? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Any three of: secretion and degradation rate, hormone concentration at the target cell, effector abundance, receptor number, receptor affinity, number of target cells.</p>
+    <p><b>2.</b> The number of functional receptors per cell and the receptor affinity for the hormone.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Summary 1 of 2</span><span><b>Pages 4–28</b> · p. 23</span></div>
+  <h1>Summary: neural signaling and G protein pathways</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Neural signaling <small>p4–16</small></h2>
+      <ul><li>Endocrine signals are systemic and <span class="k">diluted</span><br>* whereas neural signals reach target cells directly.</li><li>Neuropeptides are made only in the <span class="k">cell body</span><br>* whereas small molecule transmitters are made at the terminal.</li><li>⟨Glutamic acid decarboxylase⟩ makes GABA from glutamate, with PLP.</li><li>A released transmitter is cleared by reuptake, enzymatic inactivation or diffusion.</li></ul>
+      <h2>G protein pathways <small>p18–28</small></h2>
+      <ul><li>Gs → ⟨adenylyl cyclase⟩ → cAMP → ⟨protein kinase A⟩ → <span class="k">CREB</span> → transcription.</li><li>Gq → ⟨phospholipase C-β⟩ → diacylglycerol and <span class="k">IP<sub>3</sub></span>, which releases Ca<sup>2+</sup> from the endoplasmic reticulum.</li><li>Epinephrine reaches glycogen phosphorylase through β receptors (cAMP) and α1 receptors (IP<sub>3</sub> and calcium).</li><li>⟨Phosphodiesterase⟩ degrades cAMP to AMP.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which G protein family activates phospholipase C-β, and which two second messengers result? <span class="src">Check</span></li>
+      <li>Quiz: Which enzyme makes GABA from glutamate, and which cofactor does it need? <span class="src">Check</span></li>
+      <li>Think: Why can epinephrine still activate glycogen phosphorylase if the β route is blocked? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Gq; diacylglycerol and IP<sub>3</sub>.</p>
+    <p><b>2.</b> ⟨Glutamic acid decarboxylase⟩ (GAD), with PLP.</p>
+    <p><b>3.</b> The α1 route works through phospholipase C → IP<sub>3</sub> → calcium → phosphorylase kinase, so glycogen phosphorylase is still activated.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cellular Signaling in Endocrinology · Summary 2 of 2</span><span><b>Pages 30–47</b> · p. 24</span></div>
+  <h1>Summary: growth, Ras, Akt and switching off</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Growth and insulin signaling <small>p30–37</small></h2>
+      <ul><li>GH receptor → ⟨JAK2⟩ → <span class="k">STAT</span> dimers → transcription; a mutation in the GH receptor causes Laron dwarfism.</li><li>IGF-I acts on its receptor to drive chondrocyte proliferation.</li><li>Insulin and IGF1 receptors signal through IRS → ⟨PI 3-kinase⟩ → Akt (metabolic) and Shc → Ras → Erk (growth).</li></ul>
+      <h2>Ras, Akt and mTOR <small>p39–44</small></h2>
+      <ul><li>SOS, a <span class="k">GEF</span>, swaps GDP for GTP on Ras; active Ras → Raf → Mek → Erk.</li><li>Akt phosphorylates Bad and inhibits Tsc2 → active Rheb → ⟨mTOR⟩ → <span class="k">cell growth</span>.</li></ul>
+      <h2>Switching off <small>p45–47</small></h2>
+      <ul><li>Desensitization uses sequestration, down-regulation, receptor inactivation, signaling protein inactivation or an inhibitory protein.</li><li>PKA → ⟨BARK⟩ → receptor phosphorylation, then <span class="k">β-arrestin</span> shuts the receptor down.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: In which order do the three kinases of the MAP kinase cascade act after active Ras? <span class="src">Check</span></li>
+      <li>Think: A receptor tyrosine kinase cannot autophosphorylate. Why does Ras stay inactive? <span class="src">Check</span></li>
+      <li>Quiz: Which protein shuts down the β-adrenergic receptor after BARK acts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Raf (MAP kinase kinase kinase) → Mek (MAP kinase kinase) → Erk (MAP kinase).</p>
+    <p><b>2.</b> Adaptors such as Grb2 and SOS cannot bind the unphosphorylated receptor, so no GEF exchanges GTP for GDP on Ras.</p>
+    <p><b>3.</b> β-arrestin.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metabolisms of Adrenal Hormones · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Biochemistry</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Metabolisms of Adrenal hormones</h1>
+  <p class="meta">Asst. Prof. Natthaya Chuaypen, PhD, Department of Biochemistry, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 160369 Metabolisms of Adrenal hormones_2026.pdf (35 pages, PDF page numbering used)</p>
+  <p class="meta">20 topics · 43 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/12-metabolism-of-adrenal-hormones-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m4 0h2m3 0h4m2 0h2m1 0h3m1 0h4m1 0h7m-41 1h1m5 0h1m2 0h2m2 0h1m4 0h1m2 0h3m2 0h2m1 0h2m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m4 0h3m1 0h1m2 0h3m2 0h2m4 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h2m2 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m2 0h2m3 0h2m3 0h3m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h3m2 0h4m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m1 0h4m1 0h2m2 0h3m6 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h3m1 0h1m1 0h2m3 0h1m1 0h3m1 0h4m2 0h1m1 0h1m1 0h1m-35 1h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m1 0h1m3 0h2m2 0h2m2 0h3m2 0h4m-41 1h1m1 0h5m2 0h1m1 0h2m1 0h2m3 0h4m2 0h1m2 0h1m1 0h2m1 0h3m1 0h3m-39 1h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2m2 0h4m1 0h1m3 0h1m3 0h2m-39 1h4m1 0h3m1 0h1m1 0h1m1 0h4m3 0h5m2 0h7m2 0h1m-38 1h2m1 0h3m2 0h1m2 0h1m1 0h2m2 0h2m4 0h3m6 0h1m5 0h2m-40 1h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m2 0h3m2 0h1m4 0h1m1 0h2m1 0h2m-39 1h2m1 0h1m1 0h7m3 0h3m1 0h2m1 0h2m1 0h5m2 0h1m4 0h2m-41 1h1m1 0h1m1 0h3m1 0h3m2 0h1m3 0h1m1 0h6m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-38 1h2m1 0h2m3 0h1m2 0h1m2 0h3m1 0h1m3 0h5m1 0h2m4 0h2m3 0h2m-40 1h3m2 0h1m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m4 0h1m1 0h2m3 0h1m2 0h2m1 0h2m-41 1h1m1 0h1m1 0h2m1 0h1m1 0h1m7 0h4m1 0h3m3 0h2m1 0h3m1 0h1m1 0h1m1 0h1m-40 1h2m2 0h3m1 0h5m1 0h1m2 0h3m8 0h1m2 0h1m1 0h3m2 0h2m-40 1h3m1 0h2m1 0h2m7 0h3m1 0h1m3 0h1m3 0h2m3 0h2m2 0h1m1 0h2m-40 1h3m1 0h3m3 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h2m-40 1h1m1 0h4m1 0h6m1 0h2m2 0h2m1 0h1m2 0h4m2 0h1m4 0h1m2 0h3m-40 1h3m1 0h2m2 0h6m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h2m3 0h1m-37 1h1m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h4m1 0h2m5 0h1m1 0h1m3 0h1m1 0h1m-35 1h3m2 0h4m2 0h2m2 0h1m1 0h2m1 0h2m1 0h2m2 0h3m1 0h1m2 0h2m-40 1h2m1 0h1m3 0h2m5 0h3m1 0h1m1 0h2m1 0h4m1 0h2m1 0h1m2 0h2m-37 1h5m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m7 0h1m3 0h1m5 0h2m-38 1h3m7 0h1m5 0h1m1 0h2m2 0h1m2 0h1m2 0h1m2 0h2m3 0h2m-41 1h1m1 0h6m1 0h1m1 0h2m4 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m-39 1h1m2 0h1m1 0h1m2 0h4m1 0h1m1 0h7m2 0h2m1 0h2m1 0h2m2 0h1m3 0h1m-41 1h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h4m5 0h5m1 0h1m1 0h1m-33 1h1m2 0h2m1 0h1m1 0h1m3 0h2m6 0h1m2 0h2m3 0h1m1 0h3m-41 1h7m3 0h2m4 0h2m1 0h1m4 0h1m5 0h1m1 0h1m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h1m3 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m3 0h1m3 0h1m1 0h3m-41 1h1m1 0h3m1 0h1m3 0h1m3 0h2m3 0h2m1 0h2m4 0h2m2 0h5m3 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m3 0h2m3 0h1m1 0h1m2 0h1m5 0h2m1 0h2m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h3m6 0h1m2 0h1m1 0h1m4 0h1m2 0h2m3 0h1m1 0h3m-41 1h1m5 0h1m3 0h3m3 0h1m1 0h1m2 0h7m1 0h4m2 0h1m3 0h1m-40 1h7m1 0h3m1 0h2m4 0h5m4 0h3m2 0h1m2 0h3m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Adrenal gland zones and hormone classes</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>The first step of steroidogenesis</td><td>7</td><td>3</td></tr>
+    <tr><td>3</td><td>The adrenal steroidogenic pathway by zone</td><td>8</td><td>4</td></tr>
+    <tr><td>4</td><td>Steroidogenic enzymes and their zones</td><td>9</td><td>6</td></tr>
+    <tr><td>5</td><td>Congenital adrenal hyperplasia</td><td>10</td><td>8</td></tr>
+    <tr><td>6</td><td>Angiotensin II and the zona glomerulosa</td><td>11–12</td><td>9</td></tr>
+    <tr><td>7</td><td>ACTH signalling in zona fasciculata cells</td><td>13</td><td>10</td></tr>
+    <tr><td>8</td><td>Cortisol in the blood and the HPA axis</td><td>14–15</td><td>11</td></tr>
+    <tr><td>9</td><td>Receptors for the adrenal corticoid hormones</td><td>17</td><td>12</td></tr>
+    <tr><td>10</td><td>11β-HSD2 and apparent mineralocorticoid excess</td><td>18–19</td><td>13</td></tr>
+    <tr><td>11</td><td>Dietary inhibitors and mineralocorticoid receptor blockade</td><td>20–21</td><td>14</td></tr>
+    <tr><td>12</td><td>The adrenal medulla</td><td>23–24</td><td>15</td></tr>
+    <tr><td>13</td><td>Catecholamine biosynthesis</td><td>25</td><td>16</td></tr>
+    <tr><td>14</td><td>Adrenaline release and actions</td><td>26</td><td>18</td></tr>
+    <tr><td>15</td><td>Catecholamine and dopamine bell curve</td><td>27</td><td>19</td></tr>
+    <tr><td>16</td><td>Catecholamine degradation</td><td>28</td><td>20</td></tr>
+    <tr><td>17</td><td>Pheochromocytoma</td><td>29</td><td>21</td></tr>
+    <tr><td>18</td><td>Adrenergic receptors and blockers</td><td>30–32</td><td>22</td></tr>
+    <tr><td>19</td><td>Short-term and long-term stress responses</td><td>33</td><td>23</td></tr>
+    <tr><td>20</td><td>Summary of adrenal gland structure and function</td><td>34</td><td>24</td></tr>
+    <tr><td></td><td>Summary: adrenal cortex steroids</td><td>3–21</td><td>25</td></tr>
+    <tr><td></td><td>Summary: adrenal medulla catecholamines</td><td>23–34</td><td>26</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 1 of 20</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Adrenal gland zones and hormone classes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Location and layers <small>p3–4</small></h2>
+      <ul>
+        <li>Small triangular glands on <span class="k">top of each kidney</span></li>
+        <li>Their hormones regulate the <span class="k">stress response</span>, sexual development and function, metabolism, immune system and blood pressure</li>
+        <li>Cortex layers, outside to inside:<ul><li>zona glomerulosa (ZG)</li><li>zona fasciculata (ZF)</li><li>zona reticularis (ZR)</li></ul></li>
+        <li>The medulla lies innermost, below the zona reticularis</li>
+      </ul>
+      <h2>Cortex hormones by zone <small>p4, p6</small></h2>
+      <ul>
+        <li>ZG makes <span class="k">mineralocorticoids</span> (aldosterone, 11-deoxycorticosterone)<ul><li>Regulate mineral metabolism and water</li></ul></li>
+        <li>ZF makes <span class="k">glucocorticoids</span> (cortisol, corticosterone)<br>* whereas p4 puts corticosterone in ZG, cortisone in ZF<ul><li>Regulate glucose metabolism</li><li>Counter-regulatory hormone of insulin</li></ul></li>
+        <li>ZR makes <span class="k">androgens</span> (DHEA, androstenedione)<ul><li>Sex steroid precursors</li><li>Extra-gonadal precursors of sex hormones</li></ul></li>
+        <li>The medulla makes catecholamines (epinephrine, norepinephrine)</li>
+      </ul>
+      <div class="aid">
+        <p>m.) Salt, Sugar, Sex — zones ZG, ZF and ZR from outside in (coined).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of adrenal glands mainly secretes glucocorticoids? <span class="src">AC75</span>
+        <div class="opts"><span>A. Zona Glomerulosa</span><span>B. Zona Fasiculata</span><span>C. Zona Reticularis</span><span>D. Adrenal Medulla</span><span>E. Whole part of adrenal cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The zona fasciculata makes glucocorticoids such as cortisol; the glomerulosa makes mineralocorticoids and the reticularis makes androgens.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 2 of 20</span><span><b>Pages 7</b> · p. 3</span></div>
+  <h1>The first step of steroidogenesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Basic rules <small>p7</small></h2>
+      <ul>
+        <li>All steroid hormones derive from cholesterol</li>
+        <li>Different enzyme levels in each tissue give each tissue its own steroid profile</li>
+        <li>Many enzymes belong to the <span class="k">cytochrome P450</span> superfamily</li>
+        <li>One enzyme may catalyze more than one sequential reaction</li>
+        <li>The same reaction may be catalyzed by more than one enzyme</li>
+      </ul>
+      <h2>Entry into the mitochondrion <small>p7</small></h2>
+      <ul>
+        <li><span class="k">StAR</span> (STARD1, steroidogenic acute regulatory protein) is a transport protein that regulates cholesterol transfer within the mitochondria</li>
+        <li>That transfer is the <span class="k">rate-limiting step</span> of steroid hormone production</li>
+        <li>⟨CYP11A1⟩ then cleaves cholesterol to <span class="k">pregnenolone</span></li>
+        <li>ACTH (cAMP) drives this side-chain cleavage by ⟨P450scc⟩</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดคือจุดควบคุมการสร้าง steroid hormone ที่ adrenal cortex <span class="gloss">(Which is the control point of steroid hormone synthesis in the adrenal cortex?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Enzyme ใน SER</span><span>B. การสร้าง cholesterol</span><span>C. การนำ cholesterol เข้าเซลล์</span><span>D. การเปลี่ยน cholesterol เป็น pregnenolone</span><span>E. การขนย้าย pregnenolone ออกจาก mitochondria</span></div></li>
+      <li>An one-month-old female infant is diagnosed as lipoid congenital adrenal hyperplasia. Laboratory result shows very low level of all adrenal steroid and high level of adrenocorticotropic hormone. Which hormone is most likely deficit in this patient? <span class="src">AC70 · AC74 · AC75</span>
+        <div class="opts"><span>A. 11beta-hydroxylase</span><span>B. Aldosterone synthase</span><span>C. Steroid acute regulatory protein</span><span>D. 3beta-hydroxysteroiddehydrogenase</span><span>E. 11beta-hydroxysteroiddehydrogenase type II</span></div></li>
+      <li>What is the first intermediate in the steroidogenesis pathway? <span class="src">AC80</span>
+        <div class="opts"><span>1. DHEA</span><span>2. Pregnenolone</span><span>3. 11β-hydroxylase</span><span>4. 17α-hydroxylase</span><span>5. cytochrome p450 scc</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Cholesterol to pregnenolone, with StAR delivering the cholesterol, is the rate-limiting step for all steroid hormones; later steps only choose the hormone.</p>
+    <p><b>2. C</b> StAR moves cholesterol into the mitochondrion, so without it every adrenal steroid is low and ACTH rises. Recall note: the AC74 option list offers the side chain cleavage enzyme, keyed D, instead of StAR; the MDCU70 key says 3β-HSD, which spares DHEA.</p>
+    <p><b>3. 2</b> Pregnenolone, made from cholesterol by cleavage, is the first steroid; the other options are enzymes or a later product (DHEA).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 3 of 20</span><span><b>Pages 8</b> · p. 4</span></div>
+  <h1>The adrenal steroidogenic pathway by zone</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Start of the pathway <small>p8</small></h2>
+      <ul>
+        <li>ACTH from the anterior pituitary drives {steroidogenesis}</li>
+        <li>⟨P450scc⟩ with StAR turns cholesterol into pregnenolone, the <span class="k">rate-limiting enzyme</span> in adrenal cortex mitochondria</li>
+        <li>Mitochondrial steps: ⟨P450scc⟩, ⟨11β-hydroxylase⟩, ⟨18-hydroxylase⟩, ⟨18-oxidase⟩<br>* whereas other enzymes sit in the <span class="k">ER</span></li>
+      </ul>
+      <h2>Zona glomerulosa route <small>p8</small></h2>
+      <ul>
+        <li>Pregnenolone → progesterone by ⟨3β-HSD⟩</li>
+        <li>Progesterone → deoxycorticosterone by ⟨21-hydroxylase⟩</li>
+        <li>Deoxycorticosterone → corticosterone by ⟨11β-hydroxylase⟩</li>
+        <li>Corticosterone → 18-OH corticosterone by ⟨18-hydroxylase⟩</li>
+        <li>18-OH corticosterone → <span class="k">aldosterone</span> by ⟨18-oxidase⟩</li>
+      </ul>
+      <h2>Zona fasciculata route <small>p8</small></h2>
+      <ul>
+        <li>Pregnenolone and progesterone enter via ⟨17α-hydroxylase⟩ as 17-OH products</li>
+        <li>17-OH pregnenolone → 17-OH progesterone by ⟨3β-HSD⟩</li>
+        <li>17-OH progesterone → 11-deoxycortisol by ⟨21-hydroxylase⟩</li>
+        <li>11-Deoxycortisol → <span class="k">cortisol</span> by ⟨11β-hydroxylase⟩</li>
+      </ul>
+      <h2>Zona reticularis route <small>p8</small></h2>
+      <ul>
+        <li>17-OH pregnenolone → DHEA and 17-OH progesterone → androstenedione, both by <span class="k">⟨17,20-lyase⟩</span></li>
+        <li>DHEA → androstenedione by ⟨3β-HSD⟩; androstenedione → testosterone by ⟨17β-HSD⟩ (testis)</li>
+        <li>Androstenedione → estrone and testosterone → estradiol by <span class="k">⟨aromatase⟩</span> (ovary)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ส่วนใดของเซลล์ที่มีบทบาทในการสังเคราะห์ corticosteroid hormone <span class="gloss">(Which part of the cell plays a role in synthesizing corticosteroid hormones?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. RER</span><span>B. Nucleus</span><span>C. Cytoplasm</span><span>D. Golgi body</span><span>E. Mitochondria</span></div></li>
+      <li>Steroid hormones are synthesized within which organelles? (6 choices) <span class="src">AC79</span>
+        <div class="opts"><span>A. Mitochondria and RER</span><span>B. Mitochondria and SER</span><span>C. Mitochondria and Peroxisome</span><span>D. Peroxisome and RER</span><span>E. Peroxisome and SER</span><span>F. RER and SER</span></div></li>
+      <li>ถ้ายับยั้งวิถีการสร้าง progesterone จะมีผลให้ ระดับฮอร์โมนใดลดลง <span class="gloss">(If the pathway that makes progesterone is inhibited, which hormone level falls?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Cortisol</span><span>B. Estrogen</span><span>C. Aldosterone</span><span>D. Testosterone</span><span>E. Dehydroepiandrosterone</span></div></li>
+      <li>Which step in steroid hormone biosynthesis, if inhibited, blocks the production of all androgenic compounds but does not block the production of glucocorticoids? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Testosterone o Estradiol</span><span>B. Cholesterol o Pregnenolone</span><span>C. Testosterone o Dihydrotestosterone</span><span>D. Progesterone o 11-deoxycorticosterone</span><span>E. 17-hydroxypregnenolone o Dehydroepiandrosterone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Cholesterol cleavage and the 11β-hydroxylase, 18-hydroxylase and 18-oxidase steps are mitochondrial; the other enzymes sit in the ER, not in the nucleus, Golgi or cytoplasm.</p>
+    <p><b>2. B</b> Mitochondria hold the cleavage and late steps; the other enzymes sit in the ER, specifically smooth ER (not in the handout).</p>
+    <p><b>3. C</b> Aldosterone is made only through progesterone in the zona glomerulosa; cortisol and androgens can also arise via 17-OH pregnenolone.</p>
+    <p><b>4. E</b> The 17,20-lyase step (17-OH pregnenolone to DHEA, and 17-OH progesterone to androstenedione) feeds every androgen but not cortisol. Recall note: the recalled key says D, but that 21-hydroxylation step leads to aldosterone, not androgens.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 3 of 20 (continued)</span><span><b>Pages 8</b> · p. 5</span></div>
+  <h1>The adrenal steroidogenic pathway by zone (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient presents with hypernatremia, hypokalemia, and metabolic alkalosis. He also presents with low aldosterone but high 11-deoxycorticosterone. What enzyme deficit causes this? <span class="src">AC80</span>
+        <div class="opts"><span>1. 11-beta hydroxylase</span><span>2. 21-hydroxylase</span><span>3. Cytochrome p450ssc</span><span>4. 3β-hydroxysteroid dehydrogenase</span><span>5. 17α-hydroxylase</span></div></li>
+      <li>An 18-year-old woman is referred to a specialist, because she never began menstruating. She reports generalized weakness and occasional bouts of nausea and vomiting. Her blood pressure is 160/99 mm Hg. Laboratory studies show a serum potassium level of 2.2 mEq/L. She is diagnosed with a condition that affects the production of two of the three major adrenal hormones, leaving only one functioning hormone. In which area of the adrenal gland is this one functioning hormone produced? <span class="src">AC69</span>
+        <div class="opts"><span>A. Capsule</span><span>B. Medulla</span><span>C. Zona reticularis</span><span>D. Zona fasciculata</span><span>E. Zona glomerulosa</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Deoxycorticosterone builds up before the 11β-hydroxylation step; its mineralocorticoid action (not in the handout) explains sodium retention and potassium loss.</p>
+    <p><b>2. E</b> Without ⟨17α-hydroxylase⟩ cortisol and sex steroids fall, but the zona glomerulosa route to aldosterone needs no 17α step, so that hormone is still made there.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 4 of 20</span><span><b>Pages 9</b> · p. 6</span></div>
+  <h1>Steroidogenic enzymes and their zones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Enzymes at the start <small>p9</small></h2>
+      <ul>
+        <li>⟨CYP11A1⟩ (cholesterol side-chain cleavage enzyme, ⟨P450scc⟩, desmolase) cleaves between C20 and C22</li>
+        <li>It controls the <span class="k">rate-limiting step</span> of synthesis of all steroids</li>
+        <li>⟨CYP17A1⟩ (⟨17α-hydroxylase⟩ / ⟨17,20-lyase⟩, P450c17) catalyzes <span class="k">2 sequential reactions</span></li>
+        <li>⟨17,20-lyase⟩ activity requires <span class="k">cytochrome b5</span> (CytB5)</li>
+        <li>⟨CYP17A1⟩ is expressed only in ZF and ZR, not ZG, so these zones go toward cortisol and sex steroid precursors</li>
+      </ul>
+      <h2>Enzymes of the cortisol and aldosterone routes <small>p9</small></h2>
+      <ul>
+        <li>⟨3β-hydroxysteroid dehydrogenase type 2⟩ (HSD3B2) directs the pathway toward aldosterone in ZG and cortisol in ZF</li>
+        <li>⟨21-hydroxylase⟩ (⟨CYP21A2⟩) is expressed only in adrenal cortex, not gonad cells, so only these tissues make <span class="k">aldosterone and cortisol</span></li>
+        <li>⟨11β-hydroxylase⟩ (⟨CYP11B1⟩) is expressed in ZF: it uses deoxycortisol to make cortisol and deoxycorticosterone to make corticosterone</li>
+        <li>⟨Aldosterone synthase⟩ (⟨CYP11B2⟩; ⟨11β-hydroxylase⟩, ⟨18-hydroxylase⟩ and 18-methyloxidation) catalyzes <span class="k">3 sequential reactions</span><br>* expressed only in ZG, so ZG alone goes all the way to aldosterone</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Cortisol deficiency ถามว่าขาด enzyme ตัวไหน(ข้อนี้แต่งโจทย์เองจ้า) <span class="gloss">(Which enzyme is missing in cortisol deficiency? The recaller wrote this item themselves.)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. CYP11A1</span><span>B. HSD3B2</span><span>C. CYP11B1</span><span>D. CYP11B2</span><span>E. CYP19A1</span></div></li>
+      <li>What converts cholesterol to pregnenolone, a crucial step in steroidogenesis <span class="src">AC81</span>
+        <div class="opts"><span>A. 11-beta hydroxylase</span><span>B. 21-hydroxylase</span><span>C. Cytochrome p450ssc</span><span>D. 3β-hydroxysteroid dehydrogenase</span><span>E. 17α-hydroxylase</span></div></li>
+      <li>เด็กชายถูกหามส่งโรงพยาบาล พบสมดุลเกลือแร่ ผิดปกติ เกิด hyponatremia เด็กคนนี้ขาดเอนไซม์อะไร <span class="gloss">(A boy is rushed to hospital with a mineral imbalance and hyponatremia. Which enzyme does he lack?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. HSD3B</span><span>B. 17, 20-lyase</span><span>C. 17-hydroxylase</span><span>D. 21-hydroxylase</span><span>E. Aldosterone synthase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> ⟨11β-hydroxylase⟩ (CYP11B1) in the zona fasciculata turns 11-deoxycortisol into cortisol. Recall note: the recaller wrote this item; A and B also lower cortisol, but the key is C.</p>
+    <p><b>2. C</b> Cytochrome P450scc (CYP11A1) cleaves cholesterol to pregnenolone; the other options act later in the pathway.</p>
+    <p><b>3. E</b> ⟨Aldosterone synthase⟩ works only in the zona glomerulosa, so its loss drops aldosterone and sodium. Recall note: 3β-HSD or 21-hydroxylase loss also lowers aldosterone; the key chooses E.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 4 of 20 (continued)</span><span><b>Pages 9</b> · p. 7</span></div>
+  <h1>Steroidogenic enzymes and their zones (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A boy has very high level of corticosterone but low level of aldosterone. Which of the following is most likely deficient in him? <span class="src">AC78</span>
+        <div class="opts"><span>A. 17 alpha-hydroxylase</span><span>B. 11 beta-hydroxylase</span><span>C. 3 beta-hydroxysteroid dehydrogenase</span><span>D. StAR protein</span><span>E. 18-methyloxidase</span></div></li>
+      <li>Which factor contribute to low sex steroid synthesis in zona fasciculata <span class="src">AC72</span>
+        <div class="opts"><span>A. Low Cytb5</span><span>B. Low 17a hydroxylase</span></div></li>
+      <li>(Some choices by ChatGPT) In the adrenal gland, both the zona fasciculata and zona reticularis have the enzymes to produce both cortisol and adrenal androgens. However, the zona reticularis tends to produce more adrenal androgens than the prior. What is the mechanism behind this phenomenon? <span class="src">AC79</span>
+        <div class="opts"><span>A. Differences of cytochrome b5 in each zone</span><span>B. Differences of cytochrome P450 in each zone</span><span>C. Greater ACTH sensitivity in the zona reticularis</span><span>D. Selective expression of 11β-hydroxylase in the zona fasciculata</span><span>E. Increased 17,20-lyase activity in the zona fasciculata</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The 18-hydroxylation then 18-methyloxidation steps of ⟨aldosterone synthase⟩ turn corticosterone into aldosterone, so losing the last step leaves corticosterone high and aldosterone low.</p>
+    <p><b>2. A</b> 17,20-lyase activity needs cytochrome b5, so a low level limits sex steroid precursors; ZF still has 17α-hydroxylase for cortisol. Recall note: options C to E are blank in the recall.</p>
+    <p><b>3. A</b> The 17,20-lyase step needs cytochrome b5; higher b5 in the reticularis favours androgens (zone difference not in the handout). Recall note: the long key says this item was taught in the 2566 course; some choices are ChatGPT's.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 5 of 20</span><span><b>Pages 10</b> · p. 8</span></div>
+  <h1>Congenital adrenal hyperplasia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cause and frequency <small>p10</small></h2>
+      <ul>
+        <li>Congenital adrenal hyperplasia (CAH) is most commonly caused by <span class="k">⟨21-hydroxylase⟩</span> deficiency (21OHD)</li>
+        <li>The cause is mutation of the <span class="k">⟨CYP21A2⟩</span> gene</li>
+        <li>The classic form occurs in about 1 in 16 000 births</li>
+      </ul>
+      <h2>Presentation and laboratory pattern <small>p10</small></h2>
+      <ul>
+        <li>Severe <span class="k">salt-wasting</span> cases present in the neonatal period with cortisol and aldosterone deficiencies</li>
+        <li><span class="k">Virilization</span> of the external female genitalia</li>
+        <li>Androgen, progesterone and 17-hydroxyprogesterone ↑ with cortisol ↓ points to 21OHD</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] A newborn girl with ambiguous genitalia, hypotension and salt wasting; a raised 17-hydroxyprogesterone level is the classic marker of this enzyme deficiency.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is the symptom of patient with 21-hydroxylase deficiency (แต่งช้อยเพิ่มเอง) <span class="gloss">(The recaller added the choices themselves.)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Lower level of aldosterone</span><span>B. Higher level of cortisol</span><span>C. Lower level of cortisol</span><span>D. Lower level of progesterone</span><span>E. Lower level of every adrenal cortex hormone</span></div></li>
+      <li>ambiguous genitalia hypotension Defect of 21-hydroxylase <span class="src">AC81</span>
+        <div class="opts"><span>A. Decreased cortisol, increased androgen</span><span>B. decreased cortisol, increased aldosterone</span><span>C. Increased cortisol, decreased aldosterone</span><span>D. Increased cortisol, increased androgen</span><span>E. Increased cortisol, decreased androgen</span></div></li>
+      <li>(Case &amp; some choices by ChatGPT) A 24-year-old women presents with progressive facial hair growth and deepening of the voice. Physical examination reveals clitoromegaly and hirsutism. Laboratory investigations show elevated dehydroepiandrosterone (DHEA) and low estrogen levels. Which of the following best explains the underlying pathophysiology of her condition? <span class="src">AC79</span>
+        <div class="opts"><span>A. Elevated levels of sex-hormone binding globulin</span><span>B. Congenital ovarian aplasia</span><span>C. Increased activity to 11β-hydroxylase</span><span>D. Cannot convert androgen into estrogen in peripheral tissue</span><span>E. Increased 17α-hydroxyprogesterone due to enzymatic block</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A, C</b> Without ⟨21-hydroxylase⟩ both aldosterone and cortisol fall, while progesterone and androgens rise. Recall note: the key gives A and C; choose A if one answer is allowed.</p>
+    <p><b>2. A</b> A 21-hydroxylase defect lowers cortisol and raises androgen, giving ambiguous genitalia; low aldosterone explains the hypotension. Recall note: the stem is a fragment as recalled.</p>
+    <p><b>3. E</b> Virilization with raised androgen fits CAH, where 17α-hydroxyprogesterone piles up behind the enzyme block; the other options do not explain it.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 6 of 20</span><span><b>Pages 11–12</b> · p. 9</span></div>
+  <h1>Angiotensin II and the zona glomerulosa</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stimulants <small>p11–12</small></h2>
+      <ul>
+        <li>Angiotensin II (⟨renin⟩-angiotensin) stimulates synthesis of aldosterone, the <span class="k">major natural mineralocorticoid</span> in humans, in the zona glomerulosa</li>
+        <li><span class="k">Low Na⁺</span> stimulates it</li>
+        <li><span class="k">High K⁺</span> stimulates it</li>
+        <li>ACTH stimulates it to a lesser extent</li>
+      </ul>
+      <h2>Angiotensin II signalling <small>p12</small></h2>
+      <ul>
+        <li>Angiotensin II binds a <span class="k">Gq-type receptor</span></li>
+        <li>⟨PLC⟩ is activated → IP₃ and DAG; ER and membrane Ca²⁺ channels open</li>
+        <li>Ca²⁺ ↑ → ⟨CAM kinase II⟩ → CREB in the nucleus → <span class="k">StAR mRNA</span> ↑ → StAR protein ↑</li>
+        <li>Angiotensin II speeds cholesterol → pregnenolone (StAR, ⟨P450scc⟩) and 11-deoxycorticosterone → aldosterone</li>
+      </ul>
+      <h2>Depolarization route <small>p12</small></h2>
+      <ul>
+        <li>Angiotensin II binding also <span class="k">closes K⁺ channels</span></li>
+        <li>K⁺ rises in the cell → membrane depolarization → voltage-gated Ca²⁺ channels open</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which adrenal hormone do angiotensin II, low Na⁺ and high K⁺ stimulate, and in which zone is it made? <span class="src">Check</span></li>
+      <li>Angiotensin II binds a Gq-type receptor. Which enzyme does it activate first, and which two second messengers follow? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Aldosterone, made in the zona glomerulosa.</p>
+    <p><b>2.</b> ⟨PLC⟩ (phospholipase C), which gives IP₃ and DAG.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 7 of 20</span><span><b>Pages 13</b> · p. 10</span></div>
+  <h1>ACTH signalling in zona fasciculata cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptor and second messenger <small>p13</small></h2>
+      <ul>
+        <li>ACTH binds <span class="k">melanocortin receptor 2</span> (MC2R, MR2)</li>
+        <li>The stimulatory G protein (αs) activates ⟨adenylyl cyclase⟩ → <span class="k">cAMP</span> ↑ → ⟨protein kinase A⟩ (⟨PKA⟩) is activated</li>
+      </ul>
+      <h2>What PKA sets in motion <small>p13</small></h2>
+      <ul>
+        <li>The <span class="k">LDL receptor</span> is induced, so more cholesterol comes in</li>
+        <li>Cholesterol is released from cholesteryl esters (activation)</li>
+        <li><span class="k">CREB</span> is activated in the nucleus → StAR mRNA ↑ → StAR protein ↑</li>
+        <li>StAR is also activated by phosphorylation (PO₄)</li>
+        <li>Synthesis of enzymes for steps from pregnenolone to cortisol is induced</li>
+      </ul>
+      <h2>Possible extra effect <small>p13</small></h2>
+      <ul>
+        <li>ACTH possibly induces synthesis of <span class="k">⟨HMG CoA reductase⟩</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which receptor does ACTH bind on zona fasciculata cells, and which second messenger does it raise? <span class="src">Check</span></li>
+      <li>Which mitochondrial transport protein is both induced through CREB and activated by phosphorylation after ACTH binds? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Melanocortin receptor 2 (MC2R); cAMP.</p>
+    <p><b>2.</b> StAR: ACTH induces its mRNA through CREB and activates it by phosphorylation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 8 of 20</span><span><b>Pages 14–15</b> · p. 11</span></div>
+  <h1>Cortisol in the blood and the HPA axis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Transport and measurement <small>p14</small></h2>
+      <ul>
+        <li>Cortisol (10–20 mg/day) is more than 90% bound to <span class="k">cortisol-binding globulin</span> (CBG)</li>
+        <li>It is assayed as total serum cortisol, about 1000-fold higher than aldosterone (100–150 μg/day)</li>
+        <li>Anything that alters CBG, such as <span class="k">oral contraceptive use</span> or critical illness, alters total cortisol measurement</li>
+      </ul>
+      <h2>Active and inactive forms <small>p14</small></h2>
+      <ul>
+        <li>⟨11β-HSD2⟩ converts cortisol to cortisone, the <span class="k">inactive form</span></li>
+        <li>⟨11β-HSD1⟩ converts cortisone back to cortisol</li>
+        <li>Cushing's syndrome (excess cortisol metabolism) is due to <span class="k">⟨CYP11B1⟩ overactivity</span> or ⟨11β-HSD1⟩ excess</li>
+      </ul>
+      <h2>HPA axis <small>p15</small></h2>
+      <ul>
+        <li>Stress → hypothalamus releases <span class="k">CRH</span> → anterior pituitary releases ACTH → adrenal cortex releases cortisol</li>
+        <li>Cortisol raises glucose levels and gives <span class="k">negative feedback</span> to hypothalamus and pituitary</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme turns cortisol into inactive cortisone, and which enzyme turns it back? <span class="src">Check</span></li>
+      <li>Why does oral contraceptive use change a total serum cortisol result? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨11β-HSD2⟩ makes cortisone; ⟨11β-HSD1⟩ regenerates cortisol.</p>
+    <p><b>2.</b> It alters the amount of CBG, and over 90% of cortisol is bound to CBG.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 9 of 20</span><span><b>Pages 17</b> · p. 12</span></div>
+  <h1>Receptors for the adrenal corticoid hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Where the receptors sit <small>p17</small></h2>
+      <ul>
+        <li>Receptors lie in the <span class="k">cytoplasm</span>, normally bound to other proteins (associated proteins)</li>
+        <li>The activated receptor then acts on DNA in the nucleus</li>
+        <li>A membrane G protein-coupled receptor with second messenger cascades is also drawn for corticosteroids</li>
+      </ul>
+      <h2>Type I: mineralocorticoid receptor <small>p17</small></h2>
+      <ul>
+        <li>High and nearly equal binding affinity for <span class="k">both aldosterone and cortisol</span></li>
+        <li>Expression is confined largely to aldosterone target tissues and brain</li>
+      </ul>
+      <h2>Type II: glucocorticoid receptor <small>p17</small></h2>
+      <ul>
+        <li>Considerably <span class="k">higher affinity for cortisol</span> than for aldosterone</li>
+        <li>Expression is widely disseminated</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ถามเกี่ยวกับ Hormone ประเภทหนึ่ง ที่เวลา synthesis ต้องอาศัย Star protein ถามว่า ข้อใดถูกต้องเกี่ยวกับ Receptor (จำช้อยไม่ได้ แต่งเอง) <span class="gloss">(Which statement about the receptor is correct for a hormone whose synthesis needs StAR protein? The recaller could not remember the item and wrote it.)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Cytosolic receptor</span><span>B. Tyrosine kinase</span><span>C. Cytokine receptor</span><span>D. G protein receptor</span><span>E. Growth factor receptor</span></div></li>
+      <li>Hormone A synthesis has the StAR protein as a rate limiting step. Where is this hormone receptor located? <span class="src">AC77</span>
+        <div class="opts"><span>A. On Cell membrane</span><span>B. Between cell membrane</span><span>C. Cytosol</span><span>D. Nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> StAR serves steroid hormone synthesis, and steroid receptors are cytoplasmic, bound to other proteins; the other choices are membrane receptor types.</p>
+    <p><b>2. C</b> Steroid hormones, whose synthesis starts with StAR, bind receptors in the cytoplasm that are normally bound to other proteins.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 10 of 20</span><span><b>Pages 18–19</b> · p. 13</span></div>
+  <h1>11β-HSD2 and apparent mineralocorticoid excess</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Protecting the mineralocorticoid receptor <small>p18</small></h2>
+      <ul>
+        <li>Cortisol and aldosterone bind the mineralocorticoid receptor (MR) with <span class="k">equal affinity</span></li>
+        <li>⟨11β-HSD2⟩ converts cortisol to cortisone, which <span class="k">cannot bind the MR</span></li>
+        <li>That leaves the available receptors for aldosterone</li>
+        <li>⟨11β-HSD1⟩ converts cortisone back to cortisol (active form)</li>
+      </ul>
+      <h2>Apparent mineralocorticoid excess <small>p18</small></h2>
+      <ul>
+        <li>Pseudo-hyperaldosteronism, a rare inherited condition: mutations in ⟨11β-HSD2⟩, or ⟨11β-HSD2⟩ deficiency</li>
+        <li>Cortisol occupies the MR, a "fake aldosterone excess"</li>
+        <li>⟨Renin⟩ and aldosterone levels are <span class="k">low</span></li>
+      </ul>
+      <h2>Black licorice case <small>p19</small></h2>
+      <ul>
+        <li>A 54-year-old man had sudden cardiac arrest after eating bags of black licorice candy every day</li>
+        <li>Licorice inhibits ⟨11β-HSD2⟩ and leads to:<ul><li><span class="k">↑ Na⁺ reabsorption</span></li><li>↑ K⁺ excretion with electrical instability</li><li>↓ nitric oxide and ↑ endothelin, giving vasoconstriction</li></ul></li>
+      </ul>
+      <div class="aid">
+        <p>x.) not primary hyperaldosteronism, where aldosterone is high; here renin and aldosterone are both low.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 35-year-old woman presents with signs &amp; symptoms of hyperaldosteronism. She has been drinking a beverage containing glycyrrhizin. It is known that glycyrrhizin inhibits 11 beta- hydroxysteroid dehydrogenase type 2 enzyme. Which of the following might be the result of this inhibition on mineralocorticoid target tissues and hence leads to such signs &amp; symptoms? <span class="src">AC70</span>
+        <div class="opts"><span>A. The ratio of cortisone to cortisol is higher</span><span>B. The ratio of cortisol to cortisone is higher</span><span>C. The degradation of aldosterone is reduced</span><span>D. Cortisone binds to mineralocorticoid receptor more efficiently</span><span>E. Aldosterone binds to mineralocorticoid receptor more efficiently</span></div></li>
+      <li>A 35-year-old man presents with hypertension, muscle weakness, and intermittent muscle cramps. Laboratory studies show low ACTH levels ,low aldosterone levels .He reports regularly consuming large amounts of herbal candy .Which of the following best explains the mechanism of his condition? (modified by ChatGPT) <span class="src">AC81</span>
+        <div class="opts"><span>A. Increased aldosterone secretion from adrenal cortex</span><span>B. Increased aldosterone secretion from adrenal cortex</span><span>C. impaired conversion of cortisol to cortisone</span><span>D. Increased renin release from the juxtaglomerular cells</span><span>E. Autoimmune destruction of the adrenal cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Blocking ⟨11β-HSD2⟩ stops cortisol becoming cortisone, so the cortisol to cortisone ratio rises and cortisol occupies the mineralocorticoid receptor.</p>
+    <p><b>2. C</b> Licorice blocks ⟨11β-HSD2⟩, so cortisol is not converted to cortisone and over-activates the receptor, with low renin and aldosterone. Recall note: options A and B are printed identically.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 11 of 20</span><span><b>Pages 20–21</b> · p. 14</span></div>
+  <h1>Dietary inhibitors and mineralocorticoid receptor blockade</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What inhibits 11β-HSD2 <small>p20</small></h2>
+      <ul>
+        <li>The active metabolite in <span class="k">licorice</span> (glycyrrhizic acid or glycyrrhetic acid)</li>
+        <li><span class="k">Grapefruit juice</span> (naringenin, a flavonoid)</li>
+      </ul>
+      <h2>Syndrome of apparent mineralocorticoid excess <small>p20</small></h2>
+      <ul>
+        <li>Hypermineralocorticoidism with:<ul><li>sodium retention (hypernatremia)</li><li>potassium loss (hypokalemia)</li><li>edema (hypervolemia)</li><li>increased blood pressure (hypertension)</li><li>depression of the {⟨renin⟩-angiotensin-aldosterone system}</li><li>ventricular arrhythmia → cardiac arrest</li></ul></li>
+        <li>Cushing's syndrome: high cortisol production and metabolism</li>
+        <li>Addison disease: <span class="k">low cortisol</span> level</li>
+      </ul>
+      <h2>Mineralocorticoid receptor antagonist <small>p21</small></h2>
+      <ul>
+        <li><span class="k">Finerenone</span> treats CKD associated with type 2 diabetes</li>
+        <li>Hyperglycaemia, high salt and oxidative stress raise ligand (aldosterone, cortisol) and receptor levels → MR overactivation → inflammation, fibrosis and sodium retention</li>
+        <li>It blocks MR overactivation: lower risk of CKD progression and cardiovascular events than placebo</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>กิน grapefruit เยอะแล้ว Hypertension ถามว่าเกี่ยวกับกลไกลอะไร? <span class="gloss">(Eating a lot of grapefruit and then hypertension: which mechanism is involved?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Increased cortisone/aldosterone ratio</span><span>B. Increased cortisone binding to mineralocorticoid receptor</span><span>C. Increased aldosterone binding to mineralocorticoid receptor</span><span>D. Reduced function of hydroxysteroid dehydrogenase type 2</span><span>E. Reduced function of hydroxysteroid dehydrogenase type 1</span></div></li>
+      <li>(โจทย์ภาษาอังกฤษ ยาว) ผู้ป่วยหญิงรับประทาน glycyrrhizin จะเกิดอะไรขึ้น <span class="gloss">(A long English stem: a woman who takes glycyrrhizin, what happens?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Increase Metabolism of Cortisol to Cortisone</span><span>B. เกิด Cortisol-induced mineralocorticoid effect</span><span>C. 11β-hydroxysteroid dehydrogenase type 2 is activated</span><span>D. Mineralocorticoid แย่งจับ Catecholamine receptor</span><span>E. Hyperkalemia</span></div></li>
+      <li>A 10-year-old boy กิน glycyrrhizin <span class="gloss">(A 10-year-old boy eats glycyrrhizin.)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. The ratio of cortisone to cortisol is higher</span><span>B. ..........monoamine oxidase</span><span>C. The ratio of norepinephrine to epinephrine is higher</span><span>D. Inhibited binding of aldosterone to receptor</span><span>E. ....11β-hydroxysteroid dehydrogenase type I</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Grapefruit's naringenin inhibits ⟨11β-HSD2⟩, so cortisol floods the mineralocorticoid receptor; that mimics aldosterone excess with sodium retention and hypertension.</p>
+    <p><b>2. B</b> Glycyrrhizin inhibits ⟨11β-HSD2⟩, so cortisol acts on the mineralocorticoid receptor; the enzyme is inhibited, not activated, and potassium falls. Recall note: the key annotator rewrites options A, C, D and E.</p>
+    <p><b>3. D</b> With ⟨11β-HSD2⟩ inhibited, cortisol occupies the receptor and blocks aldosterone binding; the cortisone to cortisol ratio falls, not rises. Recall note: options B and E are partly blank.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 12 of 20</span><span><b>Pages 23–24</b> · p. 15</span></div>
+  <h1>The adrenal medulla</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cells of the medulla <small>p23</small></h2>
+      <ul>
+        <li>Cells are pheochromocytes (<span class="k">chromaffin cells</span>), stained brown with chromium salts or chromic acid</li>
+        <li>They are like <span class="k">post-ganglionic neurons</span> but have no distant nerve terminals</li>
+        <li>They respond to synaptic activation by releasing catecholamine hormones into the blood</li>
+        <li>Catecholamines are <span class="k">water soluble</span> hormones</li>
+      </ul>
+      <h2>Fight-or-flight activation <small>p24</small></h2>
+      <ul>
+        <li>The primary adrenal hormone for the "fight-or-flight" response is <span class="k">adrenaline</span> (epinephrine)</li>
+        <li>Activation occurs in stress: exercise, heart failure, hemorrhage, emotional stress or excitement, and pain</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the autonomic nervous system is comparable with adrenal medulla? <span class="src">AC75 · AC78</span>
+        <div class="opts"><span>A. Target organ</span><span>B. Postganglionic of sympathetic</span><span>C. Preganglionic of sympathetic</span><span>D. Postganglionic of parasympathetic</span><span>E. Preganglionic of parasympathetic</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Chromaffin cells are like post-ganglionic neurons but release catecholamines into blood instead of having distant nerve terminals.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 13 of 20</span><span><b>Pages 25</b> · p. 16</span></div>
+  <h1>Catecholamine biosynthesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Steps and cofactors <small>p25</small></h2>
+      <ul>
+        <li>Tyrosine (from food, or made from phenylalanine in the liver) → L-DOPA by <span class="k">⟨tyrosine hydroxylase⟩</span> (TH, cytoplasm), with tetrahydrobiopterin, Fe²⁺ and O₂</li>
+        <li>L-DOPA → dopamine by ⟨L-aromatic amino acid decarboxylase⟩ (AAAD, cytoplasm), with pyridoxal phosphate (vitamin B6)</li>
+        <li>Dopamine → norepinephrine (noradrenaline) by ⟨dopamine β-hydroxylase⟩ (DBH, in storage granule), with ascorbate (<span class="k">vitamin C</span>), Cu²⁺ and O₂</li>
+        <li>Norepinephrine → epinephrine (adrenaline) by ⟨PNMT⟩, with the methyl donor <span class="k">SAM</span> (S-adenosylmethionine)</li>
+      </ul>
+      <h2>Precursor and regulation <small>p25</small></h2>
+      <ul>
+        <li>Dopamine is the precursor of norepinephrine and is highly concentrated in brain</li>
+        <li><span class="k">Cortisol</span> stimulates ⟨PNMT⟩</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following enzyme determines the biosynthesis of catecholamine? <span class="src">AC71 · AC77</span>
+        <div class="opts"><span>A. Sulfo-transferase</span><span>B. Tyrosine hydroxylase</span><span>C. Dopamine hydroxylase</span><span>D. Tryptophan hydroxylase</span><span>E. Phenylethanolamine-N-methyltransferase</span></div></li>
+      <li>Which enzyme catalyzes limiting step of catecholamine synthesis? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Sulfo transferase</span><span>B. Tyrosine hydroxylase</span><span>C. Phenylalanine hydroxylase</span><span>D. Cholesterol side chain cleavage enzyme</span><span>E. Phenylethanolamine-N-methyltransferase</span></div></li>
+      <li>Which substrate has a role in the synthesis of catecholamines? <span class="src">AC76</span>
+        <div class="opts"><span>A. Methylcobalamin</span><span>B. Folate</span><span>C. 3’-Phosphoadenosine-5'-phosphosulfate</span><span>D. Ascorbic acid</span></div></li>
+      <li>อันไหนใช้สร้าง epinephrine เท่านั้น <span class="gloss">(Which is used to make epinephrine only?)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Tyrosine</span><span>B. Biopterin</span><span>C. Vitamin c</span><span>D. Pyridoxal phosphate</span><span>E. SAM</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> ⟨Tyrosine hydroxylase⟩ makes DOPA from tyrosine, the first step; its rate-limiting role is textbook (not in the handout).</p>
+    <p><b>2. B</b> ⟨Tyrosine hydroxylase⟩ catalyzes the first, limiting step of catecholamine synthesis (limiting role not in the handout); PNMT acts last.</p>
+    <p><b>3. D</b> ⟨Dopamine β-hydroxylase⟩ needs ascorbate (vitamin C) to make norepinephrine; methylcobalamin, folate and PAPS are not cofactors on this pathway.</p>
+    <p><b>4. E</b> SAM is the methyl donor of ⟨PNMT⟩, the step that makes epinephrine; tyrosine, biopterin, vitamin C and pyridoxal phosphate serve earlier steps.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 13 of 20 (continued)</span><span><b>Pages 25</b> · p. 17</span></div>
+  <h1>Catecholamine biosynthesis (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following enzyme determines the biosynthesis of epinephrine? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Sulfo-transferase</span><span>B. Tyrosine hydroxylase</span><span>C. Dopamine hydroxylase</span><span>D. Tryptophan hydroxylase</span><span>E. Phenylethanolamine-N-methyltransferase</span></div></li>
+      <li>Folate and cobalamin are related to the synthesis of which hormone? <span class="src">AC79</span>
+        <div class="opts"><span>A. Dopamine</span><span>B. Serotonin</span><span>C. Melatonin</span><span>D. Epinephrine</span><span>E. Norepinephrine</span></div></li>
+      <li>What is the mechanism of cortisol-induced catecholamines? <span class="src">AC72</span>
+        <div class="opts"><span>A. Induction of LDL receptor</span><span>B. Inhibition of tyrosine hydroxylase</span><span>C. Induction of StAR</span><span>D. Induction of PNMT</span><span>E. Inhibition HSD-II</span></div></li>
+      <li>สารตั้งต้นของฮอร์โมน norepinephrine และ epinephrine และ steroid hormone คือข้อใด ตามลำดับ <span class="gloss">(What are the precursors of norepinephrine and epinephrine, and of steroid hormones, respectively?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Glycine/ Acetyl CoA</span><span>B. Choline/ Acetoacetate</span><span>C. Tyrosine/ Pregnenolone</span><span>D. Dopamine/ Prostaglandins</span><span>E. Cholesterol/ Arachidonic acid</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> ⟨PNMT⟩ adds the methyl group that turns norepinephrine into epinephrine. Recall note: the MDCU70 key picks tyrosine hydroxylase, which is the first step for all catecholamines.</p>
+    <p><b>2. D</b> Epinephrine is the product that needs ⟨PNMT⟩ with SAM as methyl donor; folate and cobalamin support SAM regeneration (not in the handout).</p>
+    <p><b>3. D</b> Cortisol stimulates ⟨PNMT⟩, which converts norepinephrine to epinephrine; the other options are not shown for cortisol on this pathway.</p>
+    <p><b>4. C</b> Catecholamines come from tyrosine; the first steroid made is pregnenolone (p8). Recall note: steroids derive from cholesterol (p7); option E pairs cholesterol with arachidonic acid, so C is the keyed answer.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 14 of 20</span><span><b>Pages 26</b> · p. 18</span></div>
+  <h1>Adrenaline release and actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Release from the chromaffin cell <small>p26</small></h2>
+      <ul>
+        <li>Trauma, hypovolemia, hypoglycemia, hypothermia, pain and anxiety act through hypothalamus, medulla and pons → spinal cord → <span class="k">sympathetic nerve</span></li>
+        <li>Acetylcholine binds <span class="k">nicotinic receptors</span> (nAChR) → Ca²⁺ enters through voltage-operated channels → exocytosis</li>
+        <li>Output is epinephrine <span class="k">80%</span> and norepinephrine 20%</li>
+        <li>Epinephrine acts on distant target cells; norepinephrine acts on target cells at its point of release</li>
+      </ul>
+      <h2>Actions of epinephrine <small>p26</small></h2>
+      <ul>
+        <li>Liver: {glycogenolysis} and {gluconeogenesis}, so blood glucose ↑</li>
+        <li>Adipose tissue (β₃ receptor): cAMP → ⟨PKA⟩ → phosphorylated ⟨HSL⟩ → {lipolysis}, TG → FFA and glycerol</li>
+        <li>Heart (β₁, Gs, cAMP ↑): heart rate ↑, contractility ↑ and <span class="k">cardiac output</span> ↑</li>
+        <li>Airway and skeletal muscle (β₂, Gs, cAMP ↑): bronchodilation and vasodilation</li>
+        <li>α₁ receptor: Gq, IP₃/DAG and Ca²⁺ signal</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which one is correct? <span class="src">AC74 · AC77</span>
+        <div class="opts"><span>A. COMT convert epinephrine to norepinephrine</span><span>B. High norepinephrine can reduce cardiac output by baroreceptor reflex</span><span>C. Catecholamines from adrenal medulla have more widespread effects than those from autonomic nervous system</span><span>D. Adrenal medulla response to hypotension by produce norepinephrine more than epinephrine</span><span>E. Adrenal medulla response to hypoglycemia by produce epinephrine more than norepinephrine</span></div></li>
+      <li>ข้อใดถูกต้องเกี่ยวกับ adrenal gland <span class="gloss">(Which is correct about the adrenal gland?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. hypoglycemia ร่างกายจะหลั่ง NE มากกว่า epinephrine</span><span>B. epinephrine อาจะมีผลลด cardiac output เนื่องจาก เพิ่มความดัน ทำให้เกิดการกระตุน baroreceptor</span><span>C. medulla สร้าง epi 75% ne25%</span><span>D. epi มีผลต่อความดันมากกว่า NE</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> ⟨COMT⟩ degrades catecholamines and ⟨PNMT⟩ converts norepinephrine to epinephrine, so A is the false statement. Recall note: the stem as recalled asks for the correct one, but the key A is the false statement.</p>
+    <p><b>2. C</b> The medulla secretes mostly epinephrine, about 80%, and 20% norepinephrine; the other options are not supported. Recall note: option C prints 75% and 25%, while the lecture says 80% and 20%; the recalled key still picks C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 15 of 20</span><span><b>Pages 27</b> · p. 19</span></div>
+  <h1>Catecholamine and dopamine bell curve</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Balance <small>p27</small></h2>
+      <ul>
+        <li>Optimum levels of neurotransmitter and receptor mean <span class="k">optimum health</span></li>
+        <li>Health is not found at the extremes</li>
+      </ul>
+      <h2>Low and high catecholamine <small>p27</small></h2>
+      <ul>
+        <li>Low catecholamine (deficiency of neurotransmitter or receptor):<ul><li>food cravings, addictions, substance abuse</li><li>anger, impulsivity, high-risk behavior</li></ul></li>
+        <li>High catecholamine (excess of neurotransmitter or receptor):<ul><li>schizophrenia, aggression and violence, delirium</li><li>anxiety and panic, <span class="k">tachycardia</span>, high BP</li><li>insomnia, paranoia, chronic pain</li></ul></li>
+        <li>Dopamine deficiency can be relative: low dopamine, or normal dopamine with <span class="k">elevated serotonin</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two features of low catecholamine levels and two of high catecholamine levels. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Low: for example food cravings, addictions, anger, impulsivity. High: for example tachycardia, high BP, anxiety and panic, insomnia, paranoia.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 16 of 20</span><span><b>Pages 28</b> · p. 20</span></div>
+  <h1>Catecholamine degradation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Enzymes <small>p28</small></h2>
+      <ul>
+        <li>⟨MAO⟩ (monoamine oxidase) and ⟨COMT⟩ (catechol-O-methyl-transferase) degrade catecholamines</li>
+        <li>⟨PNMT⟩ is induced by cortisol, whereas ⟨COMT⟩ is <span class="k">inhibited by cortisol</span></li>
+      </ul>
+      <h2>Breakdown routes <small>p28</small></h2>
+      <ul>
+        <li>Norepinephrine → normetanephrine by ⟨COMT⟩, or → DOMA by ⟨MAO⟩</li>
+        <li>Epinephrine → metanephrine by ⟨COMT⟩, or → DOMA by ⟨MAO⟩</li>
+        <li>DOMA → VMA by ⟨COMT⟩; normetanephrine and metanephrine → VMA by ⟨MAO⟩</li>
+        <li>VMA (<span class="k">vanillylmandelic acid</span>) goes to urine and accounts for about <span class="k">85%</span> of urinary excretion of these catecholamines</li>
+        <li>Norepinephrine, epinephrine, normetanephrine and metanephrine are the components measured clinically in urine</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดไม่ใช่เอนไซม์สลาย catecholamine <span class="gloss">(Which is not a catecholamine-degrading enzyme?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. AO</span><span>B. AD</span><span>C. MAO</span><span>D. COMT</span><span>E. Aminotransferase</span></div></li>
+      <li>สารใดเป็นตัวบ่งชี้ว่ามีการสร้างและสลาย epinephrine มากกว่าปกติ <span class="gloss">(Which substance indicates higher than normal production and breakdown of epinephrine?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Tyrosine</span><span>B. 17-ketosteroid</span><span>C. Glucuronic acid</span><span>D. Androstenedione</span><span>E. Vanillylmandilic acid</span></div></li>
+      <li>The patient has symptoms of sympathetic overactivity and intermittent hypertension. Lab reveals elevated metanephrines. Which hormone is elevated? <span class="src">AC80</span>
+        <div class="opts"><span>1. Thyroid hormone</span><span>2. Growth hormone</span><span>3. Aldosterone</span><span>4. Epinephrine</span><span>5. Cortisol</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Only MAO and COMT are named as degrading enzymes; aminotransferase takes no part. Recall note: the key also treats AO and AD as degrading enzymes (not in the handout).</p>
+    <p><b>2. E</b> VMA is the end product of epinephrine and norepinephrine breakdown, about 85% of their urinary excretion, so it marks increased turnover.</p>
+    <p><b>3. 4</b> Metanephrine is the ⟨COMT⟩ product of epinephrine, so raised metanephrines with sympathetic overactivity point to excess epinephrine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 17 of 20</span><span><b>Pages 29</b> · p. 21</span></div>
+  <h1>Pheochromocytoma</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The tumour <small>p29</small></h2>
+      <ul>
+        <li>A rare neuroendocrine tumour of the adrenal glands</li>
+        <li>It arises from catecholamine-producing <span class="k">chromaffin cells</span> of the adrenal medulla</li>
+        <li>Classic presentation: headaches, diaphoresis and palpitations in <span class="k">paroxysmal hypertension</span></li>
+      </ul>
+      <h2>Diagnosis <small>p29</small></h2>
+      <ul>
+        <li>Levels of <span class="k">metanephrines</span> and normetanephrines are increased</li>
+        <li>Vanillylmandelic acid (VMA), an important catecholamine metabolite, is commonly used to aid diagnosis</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Episodic headache, sweating and palpitations with hypertension; biochemical confirmation measures catecholamine breakdown products in plasma or urine.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case &amp; some choices by ChatGPT) A 42-year-old woman presents to the clinic with episodes of palpitations, headaches, and profuse sweating that occur several times a week. These episodes last about 20 minutes and resolve spontaneously. She also reports recent episodes of high blood pressure, especially during these spells. Physical examination is unremarkable except for intermittent hypertension. ECG and echocardiogram are normal. What is the most appropriate next laboratory investigation to confirm the provisional diagnosis? <span class="src">AC79</span>
+        <div class="opts"><span>A. Serum catecholamines</span><span>B. Insulin test</span><span>C. Urine homovanillic acid</span><span>D. Urine metanephrine</span><span>E. Lipid profile</span></div></li>
+      <li>เป็น tumor ที่ chromaffin จะพบอะไรใน urine <span class="gloss">(A chromaffin-cell tumour: what is found in the urine?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. Pregnenolone</span><span>B. Tetrahydrocortisone</span><span>C. VMA</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S2E1 “Acceptance” (Pheochromocytoma): House is brought in to consult on a Death Row inmate (LL Cool J) with mysterious symptoms, while Cameron argues the hospital's resources suit a young cancer patient better.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Diagnosis rests on raised metanephrines and normetanephrines; serum catecholamines, insulin, urine HVA and lipids are not the test taught.</p>
+    <p><b>2. C</b> A chromaffin-cell tumour makes excess catecholamines, whose metabolite VMA appears in urine; pregnenolone and tetrahydrocortisone are steroid products.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 18 of 20</span><span><b>Pages 30–32</b> · p. 22</span></div>
+  <h1>Adrenergic receptors and blockers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptor types and tissues <small>p30</small></h2>
+      <ul>
+        <li>α₁: arterioles (coronary, visceral, cutaneous), veins, internal sphincters, iris dilator muscle</li>
+        <li>α₂: presynaptic membrane, pancreas, veins, adipose tissue, GIT sphincters, salivary glands</li>
+        <li><span class="k">β₁</span>: heart (SA node, atria, AV node, ventricles), kidney (JG apparatus), adipose tissue</li>
+        <li>β₂: muscular arterioles, veins, bronchi, liver, pancreas, uterus, iris constrictor muscle</li>
+        <li>β₃: adipose tissue, urinary bladder</li>
+        <li>β receptor signalling: Gα → ⟨adenylyl cyclase⟩ → cAMP → ⟨PKA⟩ and EPAC → CREB, Ets and AP1 → genes for gluconeogenesis and stress response</li>
+      </ul>
+      <h2>Beta blockers <small>p31</small></h2>
+      <ul>
+        <li>β-blockers treat <span class="k">hypertension</span>, angina pectoris and cardiac arrhythmias</li>
+        <li>Other uses: migraine prophylaxis, anxiety, essential tremor, hyperthyroidism side effects</li>
+        <li>β₁ blockade in heart: heart rate, contractility and conduction ↓; at JG cells: ⟨renin⟩ release ↓ → RAAS ↓</li>
+      </ul>
+      <h2>Classification of antagonists <small>p32</small></h2>
+      <ul>
+        <li>α antagonists: nonselective (phenoxybenzamine, phentolamine); α₁-selective (prazosin); α₂-selective (<span class="k">yohimbine</span>)</li>
+        <li>β antagonists: nonselective first generation (propranolol, timolol); β₁-selective second generation (atenolol, metoprolol)</li>
+        <li>Third generation: nonselective (carvedilol, labetalol, which also block α₁) and β₁-selective (nebivolol)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which adrenergic receptor type is found in the heart (SA node, AV node, ventricles) and in the kidney juxtaglomerular apparatus? <span class="src">Check</span></li>
+      <li>Name two nonselective third-generation β-blockers that also block α₁ receptors. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The β₁ receptor.</p>
+    <p><b>2.</b> Carvedilol and labetalol (marked with an asterisk).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 19 of 20</span><span><b>Pages 33</b> · p. 23</span></div>
+  <h1>Short-term and long-term stress responses</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Short-term response (medulla) <small>p33</small></h2>
+      <ul>
+        <li>Stress → hypothalamus → nerve signals via the spinal cord to the adrenal medulla → <span class="k">epinephrine and norepinephrine</span></li>
+        <li>Glycogen is broken down to glucose, so blood glucose ↑</li>
+        <li>Blood pressure, breathing rate and metabolic rate ↑</li>
+        <li>Blood flow changes: alertness ↑, digestive and kidney activity ↓</li>
+      </ul>
+      <h2>Long-term response (cortex) <small>p33</small></h2>
+      <ul>
+        <li>Releasing hormone → anterior pituitary → ACTH → adrenal cortex → mineralocorticoids and glucocorticoids</li>
+        <li>Mineralocorticoids: kidneys retain <span class="k">sodium ions and water</span>, so blood volume and pressure ↑</li>
+        <li>Glucocorticoids: <span class="k">proteins and fats</span> are broken down and converted to glucose, so blood glucose ↑</li>
+        <li>The <span class="k">immune system</span> may be suppressed</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hormones drive the short-term stress response, and which drive the long-term response? <span class="src">Check</span></li>
+      <li>Name two effects of glucocorticoids in the long-term stress response. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Short term: epinephrine and norepinephrine from the medulla. Long term: mineralocorticoids and glucocorticoids from the cortex, after ACTH.</p>
+    <p><b>2.</b> Proteins and fats are converted to glucose, raising blood glucose; the immune system may be suppressed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Topic 20 of 20</span><span><b>Pages 34</b> · p. 24</span></div>
+  <h1>Summary of adrenal gland structure and function</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="12-metabolism-of-adrenal-hormones-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Regions, hormones and regulation <small>p34</small></h2>
+      <ul>
+        <li>ZG: mineralocorticoids (aldosterone), stimulated by angiotensin II; ↑ Na⁺ and H₂O absorption and K⁺ secretion in the distal convoluted tubules</li>
+        <li>ZF: glucocorticoids (cortisol) and weak androgens, stimulated by ACTH; <span class="k">suppress the immune response</span> and regulate carbohydrate metabolism</li>
+        <li>ZR: weak androgens (DHEA), stimulated by ACTH; <span class="k">a precursor for testosterone production</span></li>
+        <li>Medulla (chromaffin cells): catecholamines, stimulated by <span class="k">preganglionic sympathetic neurons</span>; heart rate, respiration and blood pressure ↑, and vessels to the GI tract constrict</li>
+      </ul>
+      <h2>Axes drawn in the summary <small>p34</small></h2>
+      <ul>
+        <li>⟨Renin⟩-angiotensin-aldosterone axis: low renal perfusion → ⟨renin⟩ → angiotensin I → ⟨ACE⟩ → angiotensin II → aldosterone → MR in kidney</li>
+        <li>That axis causes Na retention, K wasting and <span class="k">metabolic alkalosis</span></li>
+        <li>HPA axis: ACTH → zona fasciculata and reticularis → androgens and cortisol, with cortisol giving <span class="k">negative feedback</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which statement is correct about sex steroid from adrenal gland? <span class="src">AC72</span>
+        <div class="opts"><span>A. Sex steroid is not regulated by ACTH</span><span>B. Sex steroid is synthesized in outermost of adrenal gland</span><span>C. The sex steroid from the adrenal cortex is the major female sex hormones.</span><span>D. Female hormone from male adrenal gland ..... มากกว่า Male hormone from female adrenal gland</span><span>E. Male hormone from female adrenal gland play more important role than Female hm from male adrenal gland</span></div></li>
+      <li>Which cortical zone is stimulated by angiotensin II rather than ACTH, and what does it make? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Adrenal androgens matter most in women (not in the handout); the reticularis is ACTH-stimulated, so A is wrong. Recall note: the key annotator edits options A and C; D is partly blank.</p>
+    <p><b>2.</b> The zona glomerulosa, which makes aldosterone.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Summary</span><span><b>Pages 3–21</b> · p. 25</span></div>
+  <h1>Summary: adrenal cortex steroids</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Zones and their hormones <small>p6, p12–13</small></h2>
+      <ul>
+        <li>ZG makes aldosterone, stimulated by <span class="k">angiotensin II</span>, low Na⁺ and high K⁺</li>
+        <li>ZF makes cortisol, stimulated by ACTH through <span class="k">melanocortin receptor 2</span> and cAMP</li>
+        <li>ZR makes DHEA and androstenedione, the sex steroid precursors</li>
+      </ul>
+      <h2>Steroidogenesis and CAH <small>p7–10</small></h2>
+      <ul>
+        <li>All steroids derive from cholesterol; StAR transfer and <span class="k">⟨CYP11A1⟩</span> cleavage to pregnenolone are rate-limiting</li>
+        <li>⟨CYP17A1⟩ acts only in ZF and ZR; <span class="k">⟨aldosterone synthase⟩</span> acts only in ZG</li>
+        <li>⟨21-hydroxylase⟩ deficiency is the commonest CAH: cortisol and aldosterone ↓, androgen ↑, with virilized female genitalia</li>
+      </ul>
+      <h2>Receptors and 11β-HSD2 <small>p17–21</small></h2>
+      <ul>
+        <li>The mineralocorticoid receptor binds aldosterone and cortisol equally; the glucocorticoid receptor prefers cortisol</li>
+        <li>⟨11β-HSD2⟩ turns cortisol into cortisone, which protects the receptor</li>
+        <li>Licorice or grapefruit inhibition causes <span class="k">apparent mineralocorticoid excess</span>: Na⁺ retention, hypokalemia, hypertension, low ⟨renin⟩ and aldosterone</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme catalyzes the rate-limiting step of steroid synthesis, and which protein delivers its substrate? <span class="src">Check</span></li>
+      <li>Think: A newborn girl has virilized external genitalia and salt wasting. Which enzyme is deficient, and why do both cortisol and aldosterone fall? <span class="src">Check</span></li>
+      <li>Think: Why can eating black licorice cause hypertension and hypokalemia with low renin? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨CYP11A1⟩ (P450scc) cleaves cholesterol to pregnenolone; StAR moves cholesterol into the mitochondrion.</p>
+    <p><b>2.</b> ⟨21-hydroxylase⟩ is deficient; both the aldosterone and cortisol routes need it, so both hormones fall while androgen rises.</p>
+    <p><b>3.</b> Licorice inhibits ⟨11β-HSD2⟩, so cortisol occupies the mineralocorticoid receptor: Na⁺ reabsorption and K⁺ excretion ↑, with the renin-angiotensin-aldosterone system depressed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Metabolisms of Adrenal Hormones · Summary</span><span><b>Pages 23–34</b> · p. 26</span></div>
+  <h1>Summary: adrenal medulla catecholamines</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Synthesis <small>p25</small></h2>
+      <ul>
+        <li>Order: tyrosine, DOPA, dopamine, norepinephrine, epinephrine</li>
+        <li><span class="k">⟨Tyrosine hydroxylase⟩</span> catalyzes the first step</li>
+        <li><span class="k">⟨PNMT⟩</span> uses SAM and is stimulated by cortisol</li>
+      </ul>
+      <h2>Release and actions <small>p23–27</small></h2>
+      <ul>
+        <li>Chromaffin cells act like post-ganglionic neurons and release catecholamines into the blood</li>
+        <li>The medulla releases epinephrine <span class="k">80%</span> and norepinephrine 20%</li>
+        <li>Epinephrine drives {glycogenolysis}, {gluconeogenesis} and {lipolysis}, and raises heart rate and output</li>
+      </ul>
+      <h2>Degradation and pheochromocytoma <small>p28–29</small></h2>
+      <ul>
+        <li>⟨MAO⟩ and ⟨COMT⟩ degrade catecholamines to <span class="k">VMA</span>, about 85% of urinary excretion</li>
+        <li>Pheochromocytoma gives paroxysmal hypertension with raised <span class="k">metanephrines</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme does cortisol stimulate in the medulla, and which methyl donor does it use? <span class="src">Check</span></li>
+      <li>Quiz: What share of medullary output is epinephrine? <span class="src">Check</span></li>
+      <li>Think: Why do urinary metanephrines help diagnose a pheochromocytoma? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨PNMT⟩; S-adenosylmethionine (SAM).</p>
+    <p><b>2.</b> About 80%; norepinephrine makes up the other 20%.</p>
+    <p><b>3.</b> A chromaffin tumour overproduces catecholamines, and metanephrines are the ⟨COMT⟩ products of epinephrine and norepinephrine, so they rise.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

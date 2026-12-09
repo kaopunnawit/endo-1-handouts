@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Biochemistry of Hormones I · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<!-- built from gen.py -->
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Biochemistry</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Biochemistry of Hormones I</h1>
+  <p class="meta">Chaiyaboot Ariyachet, Ph.D., Department of Biochemistry, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 090369_Biochemistry of hormones I.pdf (54 pages, PDF page numbering used)</p>
+  <p class="meta">19 topics · 25 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/01-biochemistry-of-hormones-1-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m4 0h2m1 0h10m1 0h2m1 0h5m1 0h7m-41 1h1m5 0h1m2 0h1m1 0h1m2 0h4m3 0h1m3 0h4m3 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m2 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h10m2 0h4m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h3m1 0h5m1 0h1m2 0h2m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h5m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h5m4 0h1m1 0h5m7 0h2m2 0h1m1 0h1m2 0h5m-39 1h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m4 0h1m1 0h3m1 0h3m1 0h1m1 0h1m-40 1h2m2 0h10m3 0h1m3 0h1m3 0h3m1 0h1m1 0h1m1 0h2m-35 1h1m5 0h8m5 0h3m1 0h1m2 0h2m2 0h2m3 0h2m2 0h1m-40 1h1m1 0h7m1 0h2m1 0h1m1 0h2m2 0h1m2 0h9m1 0h1m3 0h2m1 0h1m-39 1h3m2 0h4m2 0h2m3 0h1m2 0h2m4 0h1m1 0h8m1 0h3m-41 1h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m1 0h3m3 0h1m1 0h3m-38 1h5m4 0h8m4 0h3m3 0h1m4 0h1m1 0h4m1 0h1m-39 1h6m3 0h1m1 0h4m1 0h1m5 0h5m1 0h1m3 0h1m1 0h1m2 0h3m-41 1h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h1m2 0h3m2 0h1m4 0h4m2 0h4m1 0h2m-41 1h1m5 0h1m1 0h3m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h1m1 0h2m-37 1h4m3 0h2m1 0h2m3 0h1m3 0h1m2 0h1m2 0h2m2 0h1m2 0h2m1 0h2m1 0h2m-41 1h3m1 0h3m4 0h1m1 0h1m4 0h2m1 0h3m6 0h2m4 0h1m1 0h1m1 0h1m-41 1h1m1 0h1m1 0h1m4 0h1m2 0h1m3 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h5m1 0h2m-41 1h1m1 0h1m1 0h3m1 0h3m3 0h2m4 0h1m1 0h1m1 0h5m1 0h1m1 0h1m3 0h2m-37 1h1m8 0h2m1 0h1m1 0h1m4 0h2m5 0h1m3 0h3m2 0h2m1 0h2m-41 1h5m1 0h1m2 0h1m1 0h1m5 0h1m1 0h2m1 0h1m1 0h6m1 0h1m3 0h1m1 0h4m-40 1h1m1 0h2m5 0h2m1 0h1m1 0h1m1 0h5m1 0h1m1 0h1m2 0h4m2 0h4m1 0h2m-41 1h4m2 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m4 0h1m1 0h3m-36 1h1m2 0h2m1 0h1m3 0h6m4 0h1m1 0h1m2 0h2m3 0h4m2 0h1m1 0h1m-39 1h1m4 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m5 0h3m1 0h1m1 0h2m4 0h2m-39 1h1m2 0h1m5 0h1m1 0h2m2 0h4m1 0h1m1 0h1m1 0h5m1 0h11m-41 1h1m3 0h3m6 0h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m3 0h3m1 0h2m-39 1h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h3m2 0h5m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m4 0h1m-41 1h1m2 0h1m1 0h2m1 0h3m2 0h5m1 0h1m4 0h3m2 0h8m1 0h2m-32 1h3m5 0h4m1 0h3m1 0h1m2 0h1m1 0h3m3 0h5m-41 1h7m5 0h1m1 0h1m1 0h2m2 0h2m3 0h4m1 0h3m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m5 0h1m1 0h1m2 0h1m3 0h1m1 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h2m1 0h3m4 0h3m1 0h2m1 0h1m1 0h1m-38 1h1m1 0h3m1 0h1m1 0h2m2 0h1m7 0h1m1 0h1m4 0h1m1 0h1m3 0h4m-37 1h1m5 0h1m2 0h1m4 0h4m3 0h2m3 0h2m4 0h1m3 0h2m1 0h1m-40 1h7m1 0h1m1 0h3m4 0h2m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>What chemical signaling is and how it works</td><td>4–5</td><td>2</td></tr>
+    <tr><td>2</td><td>The five types of chemical signaling</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Applying the types: wound repair, T cells, muscle and sweat</td><td>9–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Applying the types: thyroid, synapse, cancer and retinoic acid</td><td>13–16</td><td>5</td></tr>
+    <tr><td>5</td><td>Clinical uses of each signaling type</td><td>17–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Gap junction signaling (bonus)</td><td>20–21</td><td>7</td></tr>
+    <tr><td>7</td><td>Three hormone classes and the amine hormones</td><td>23–24</td><td>8</td></tr>
+    <tr><td>8</td><td>PKU, pigment synthesis and tryptophan</td><td>25–27</td><td>9</td></tr>
+    <tr><td>9</td><td>Peptide hormones: structure, shortest and longest</td><td>28–30</td><td>10</td></tr>
+    <tr><td>10</td><td>Steroid hormones and their examples</td><td>31–32</td><td>11</td></tr>
+    <tr><td>11</td><td>Hormone class quiz</td><td>33–35</td><td>12</td></tr>
+    <tr><td>12</td><td>Catecholamine biosynthesis and storage</td><td>37–39</td><td>14</td></tr>
+    <tr><td>13</td><td>Catecholamine release and breakdown</td><td>40–41</td><td>15</td></tr>
+    <tr><td>14</td><td>Peptide hormone synthesis and storage</td><td>42–43</td><td>16</td></tr>
+    <tr><td>15</td><td>Peptide hormone release, C-peptide and metabolism</td><td>44–45</td><td>17</td></tr>
+    <tr><td>16</td><td>Steroid hormone biosynthesis</td><td>46</td><td>18</td></tr>
+    <tr><td>17</td><td>Steroid hormone storage, release and inactivation</td><td>47–48</td><td>19</td></tr>
+    <tr><td>18</td><td>Lecture quiz: peptide versus steroid, storage and release</td><td>49–51</td><td>20</td></tr>
+    <tr><td>19</td><td>Lecture quiz: excretion and peptide storage</td><td>52–53</td><td>21</td></tr>
+    <tr><td></td><td>Summary 1: chemical signaling</td><td>4–21</td><td>22</td></tr>
+    <tr><td></td><td>Summary 2: hormone classes and life cycle</td><td>23–53</td><td>23</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 1 of 19</span><span><b>Pages 4–5</b> · p. 2</span></div>
+  <h1>What chemical signaling is and how it works</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p4</small></h2>
+      <ul>
+        <li>Uses <span class="k">chemical messengers</span> to coordinate cell behavior and communication between cells or within cells.</li>
+        <li>Communication between cells is <span class="k">intercellular signaling</span> (inter- = between).</li>
+        <li>Communication within a cell is <span class="k">intracellular signaling</span> (intra- = inside).</li>
+      </ul>
+      <h2>The four steps <small>p5</small></h2>
+      <ul>
+        <li>Release: signaling cells send their messengers, called <span class="k">ligands</span>, into the extracellular space.</li>
+        <li>Reception: neighboring cells with the <span class="k">right receptors</span> detect the signal.</li>
+        <li>Binding: the ligand binds the receptor and changes its shape or activity.</li>
+        <li>Response: the receptor change triggers a cell response, such as <span class="k">altering gene activity</span> or inducing cell division.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>List the four steps of chemical signaling in order. <span class="src">Check</span></li>
+      <li>What is communication between cells called, and what is communication within one cell called? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Release, reception, binding, response (p5).</p>
+    <p><b>2.</b> Intercellular signaling between cells; intracellular signaling within a cell (p4).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 2 of 19</span><span><b>Pages 6–8</b> · p. 3</span></div>
+  <h1>The five types of chemical signaling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Signals that stay with the producing cell <small>p6</small></h2>
+      <ul>
+        <li><span class="k">Intracrine</span>: acts within the same cell that produced it, never secreted (= intracellular).</li>
+        <li><span class="k">Autocrine</span>: the signaling cell targets itself with secretion.</li>
+      </ul>
+      <h2>Signals sent to other cells <small>p6</small></h2>
+      <ul>
+        <li><span class="k">Paracrine</span>: targets nearby cells.</li>
+        <li><span class="k">Endocrine</span>: uses the circulatory system to reach distant cells.</li>
+        <li><span class="k">Exocrine</span>: uses the ductal system to reach distant cells.</li>
+        <li>Only the first type is intracellular; the other four are intercellular.</li>
+      </ul>
+      <h2>Applying the types <small>p7–8</small></h2>
+      <ul>
+        <li>Digestive enzymes (trypsin, amylase) reach the small intestine through the pancreatic duct: <span class="k">exocrine</span>.</li>
+        <li>Insulin enters the bloodstream after a meal and acts on liver, muscle and fat cells: <span class="k">endocrine</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Follicular cells of the thyroid gland can secrete molecules that stimulate nearby cells to proliferate and become hypertrophy. Which type of chemical signaling is used in this stimulation? <span class="src">AC80</span>
+        <div class="opts"><span>1. Autocrine</span><span>2. Paracrine</span><span>3. Endocrine</span><span>4. Exocrine</span><span>5. Intracrine</span></div></li>
+      <li>Which of the following is determined by hormone acting on neighbor target cell without entering blood circulation? <span class="src">AC72</span>
+        <div class="opts"><span>A. Exocrine</span><span>B. Autocrine</span><span>C. Intracrine</span><span>D. Paracrine</span><span>E. Endocrine</span></div></li>
+      <li>What is an example of paracrine regulation <span class="src">AC71 · AC72</span>
+        <div class="opts"><span>A. CRH - ATCH secrete</span><span>B. TSH - thyroxin secrete</span><span>C. ACTH-GH</span><span>D. Somatostatin – glucagon</span><span>E. Somatostatin - GH secrete</span></div></li>
+      <li>ฮอร์โมนใดจัดเป็น autocrine hormone <span class="gloss">(Which hormone is classed as an autocrine hormone?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Vasopressin</span><span>C. Epinephrine</span><span>D. Prostaglandin</span><span>E. Mineralocorticoid</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 2</b> Paracrine: the secretion acts on nearby cells, not through the bloodstream (p6). Autocrine would act on the secreting cell itself.</p>
+    <p><b>2. D</b> Paracrine acts on nearby target cells (p6). Endocrine travels in the circulatory system, exocrine uses ducts, autocrine acts on the secreting cell.</p>
+    <p><b>3. D</b> Somatostatin from islet D cells acting on neighboring glucagon cells is the paracrine pair (not in the handout). Recall note: AC72 also asked this as 'What is the receptor of paracrine regulation?' with the same options.</p>
+    <p><b>4. D</b> Prostaglandin acts locally on the cell that makes it or its neighbors, so it is autocrine (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 3 of 19</span><span><b>Pages 9–12</b> · p. 4</span></div>
+  <h1>Applying the types: wound repair, T cells, muscle and sweat</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Scenarios 3 and 4 <small>p9–10</small></h2>
+      <ul>
+        <li>Damaged cells release growth factors that stimulate nearby cells to proliferate and migrate, repairing the wound: <span class="k">paracrine</span>.</li>
+        <li>An activated T cell releases interleukin-2, which binds receptors on its own surface and drives its own proliferation: <span class="k">autocrine</span>.</li>
+      </ul>
+      <h2>Scenarios 5 and 6 <small>p11–12</small></h2>
+      <ul>
+        <li>Testosterone made by a muscle cell binds its receptor inside that cell, and the complex acts in the nucleus to regulate gene expression: <span class="k">intracrine</span>.</li>
+        <li>Sweat released through ducts onto the skin surface cools the body: <span class="k">exocrine</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What distinguishes intracrine from autocrine signaling? <span class="src">Check</span></li>
+      <li>Why is sweat release exocrine rather than endocrine? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Intracrine signals are never secreted and act inside the producing cell; autocrine signals are secreted, then bind the same cell (p6, p10).</p>
+    <p><b>2.</b> Sweat leaves through ducts onto the skin, whereas endocrine signals travel through the circulatory system (p6, p12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 4 of 19</span><span><b>Pages 13–16</b> · p. 5</span></div>
+  <h1>Applying the types: thyroid, synapse, cancer and retinoic acid</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Scenarios 7 and 8 <small>p13–14</small></h2>
+      <ul>
+        <li>Thyroid hormones (T3, T4) enter the bloodstream and set the metabolic rate of cells throughout the body: <span class="k">endocrine</span>.</li>
+        <li>A neuron releases neurotransmitters that diffuse across the synaptic cleft to the adjacent neuron: <span class="k">paracrine</span>.</li>
+      </ul>
+      <h2>Scenarios 9 and 10 <small>p15–16</small></h2>
+      <ul>
+        <li>Cancer cells make growth factors that stimulate their own proliferation: <span class="k">autocrine</span>.</li>
+        <li>Embryonic retinoic acid binds its receptor inside the cell, and the receptor acts in the nucleus on gene expression to guide differentiation: <span class="k">intracrine</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the neuromuscular junction, the nerve must communicate with the muscle for the muscle to contract. This communication is facilitated by which type of cell signaling? <span class="src">AC79</span>
+        <div class="opts"><span>A. Autocrine</span><span>B. Paracrine</span><span>C. Endocrine</span><span>D. Exocrine</span><span>E. Holocrine</span></div></li>
+      <li>Cancer cells have the ability to stimulate themselves to proliferate and to promote angiogenesis to create new blood vessels. Which type of chemical signaling is used to stimulate self-proliferation ? <span class="src">AC80</span>
+        <div class="opts"><span>1. Paracrine</span><span>2. Autocrine</span><span>3. Endocrine</span><span>4. Exocrine</span><span>5. Autocrine and paracrine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Paracrine: the neurotransmitter crosses the synaptic cleft to the adjacent cell, as in the neuron scenario (p14). Holocrine is not in the handout.</p>
+    <p><b>2. 2</b> Autocrine: cancer cells making growth factors that stimulate themselves (p15). The angiogenesis part is paracrine (p18), so option 5 does not answer self-proliferation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 5 of 19</span><span><b>Pages 17–19</b> · p. 6</span></div>
+  <h1>Clinical uses of each signaling type</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hormone replacement <small>p17</small></h2>
+      <ul>
+        <li>Hormone replacement therapy gives the missing hormone to restore normal endocrine signaling.</li>
+        <li>Hypothyroidism: oral <span class="k">synthetic thyroid hormone</span> mimics the natural hormone's effects on metabolism and energy.</li>
+        <li>Type 1 diabetes: <span class="k">insulin</span> by injection or pump regulates blood sugar, mimicking the pancreas.</li>
+      </ul>
+      <h2>Cancer treatment <small>p18</small></h2>
+      <ul>
+        <li>Cancer cells make growth factors that stimulate their own growth (autocrine) and the growth of nearby blood vessels (paracrine).</li>
+        <li><span class="k">Monoclonal antibodies</span> block growth factors or their receptors.</li>
+        <li><span class="k">Bevacizumab</span> (Avastin) targets VEGF to inhibit <span class="k">angiogenesis</span> (blood vessel growth).</li>
+      </ul>
+      <h2>Vitamin D <small>p19</small></h2>
+      <ul>
+        <li>Vitamin D acts by intracrine signaling: it binds its <span class="k">receptor inside cells</span>, which then regulates gene expression.</li>
+        <li>Analogs such as <span class="k">calcitriol</span> bind the same receptor → ↑ calcium absorption in the gut and ↑ bone density.</li>
+        <li>Analogs are used for conditions like osteoporosis (weak, brittle bones).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two signaling types do monoclonal antibodies such as bevacizumab interrupt in cancer? <span class="src">Check</span></li>
+      <li>How do vitamin D analogs such as calcitriol act in a gut epithelial cell? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Paracrine and autocrine: they block growth factors such as VEGF or their receptors (p18).</p>
+    <p><b>2.</b> They bind the vitamin D receptor inside the cell, which regulates gene expression and raises calcium absorption (p19).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 6 of 19</span><span><b>Pages 20–21</b> · p. 7</span></div>
+  <h1>Gap junction signaling (bonus)</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Heart example <small>p20</small></h2>
+      <ul>
+        <li>Gap junctions link heart muscle cells at the intercalated disk.</li>
+        <li>When one cell is stimulated, the electrical signal and <span class="k">calcium ions</span> spread quickly through gap junctions to neighboring cells.</li>
+        <li>The synchronized ion flow makes the heart contract as one unit, giving a rhythmic heartbeat.</li>
+      </ul>
+      <h2>Properties <small>p21</small></h2>
+      <ul>
+        <li>Direct communication: a <span class="k">direct cytoplasmic connection</span> passes signaling molecules without secretion or receptors.</li>
+        <li>Rapid signaling: very fast, so cells respond and coordinate quickly.</li>
+        <li>Small-molecule specificity: ions and small molecules pass up to a size limit, while larger molecules like <span class="k">proteins</span> are excluded.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What spreads through gap junctions between heart muscle cells to coordinate contraction? <span class="src">Check</span></li>
+      <li>Why do gap junctions need no secretion or receptors, and what do they exclude? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The electrical signal and calcium ions (p20).</p>
+    <p><b>2.</b> They form a direct cytoplasmic connection, so ions and small molecules pass directly; larger molecules such as proteins are excluded (p21).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 7 of 19</span><span><b>Pages 23–24</b> · p. 8</span></div>
+  <h1>Three hormone classes and the amine hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three classes <small>p23</small></h2>
+      <ul>
+        <li>Amine hormones: amino acids with modified groups; example norepinephrine.</li>
+        <li>Peptide hormones: <span class="k">short chains</span> of linked amino acids; example oxytocin.</li>
+        <li>Steroid hormones: derived from the lipid <span class="k">cholesterol</span>; examples testosterone and progesterone.</li>
+      </ul>
+      <h2>Amine hormones <small>p24</small></h2>
+      <ul>
+        <li>Derived from <span class="k">single amino acids</span>, primarily tyrosine (Y) or tryptophan (W).</li>
+        <li><span class="k">Water-soluble</span> except the thyroid hormones.</li>
+        <li>Tyrosine derivatives:<ul><li><span class="k">Catecholamines</span>: epinephrine (adrenaline), norepinephrine (noradrenaline), dopamine</li><li>Thyroid hormones: thyroxine (T4), triiodothyronine (T3)</li></ul></li>
+        <li>Tryptophan derivative: <span class="k">serotonin</span> (5-hydroxytryptamine), made from tryptophan via 5-HTP by ⟨tryptophan hydroxylase⟩ then a ⟨decarboxylase⟩.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) thyroid hormones are amine hormones, not steroids, yet unlike the other amines they are the exception to water solubility.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ฮอร์โมนหรือสารในข้อใดต่อไปนี้ไม่ได้สร้างจาก Tyrosine <span class="gloss">(Which hormone or substance is not made from tyrosine?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Thyroxine</span><span>B. Calcitonin</span><span>C. Dopamine</span><span>D. Epinephrine</span><span>E. Norepinephrine</span></div></li>
+      <li>Which amine hormones are not water-soluble? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Calcitonin is a peptide hormone (p28). Thyroxine, dopamine, epinephrine and norepinephrine are tyrosine-derived amines (p24).</p>
+    <p><b>2.</b> The thyroid hormones, thyroxine (T4) and triiodothyronine (T3) (p24).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 8 of 19</span><span><b>Pages 25–27</b> · p. 9</span></div>
+  <h1>PKU, pigment synthesis and tryptophan</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Phenylketonuria <small>p25</small></h2>
+      <ul>
+        <li>Mutations in PAH disable <span class="k">⟨phenylalanine hydroxylase⟩</span>: phenylalanine ↑, tyrosine ↓.</li>
+        <li>Excess phenylalanine is diverted to phenylpyruvate, then phenyllactate and phenylacetate.</li>
+        <li>Tyrosine normally feeds protein synthesis, catecholamines, thyroxine and melanin.</li>
+        <li>Neurological impairment: catecholamines are crucial brain neurotransmitters, so deficiency can cause <span class="k">intellectual disability</span>, seizures and behavioral problems.</li>
+        <li><span class="k">Hypopigmentation</span>: tyrosine is also a precursor of melanin.</li>
+      </ul>
+      <h2>Pigment synthesis <small>p26</small></h2>
+      <ul>
+        <li>Tyrosine → DOPA, the step labelled ⟨tyrosine hydroxylase⟩.</li>
+        <li>DOPA → dopaquinone by <span class="k">⟨tyrosinase⟩</span>, then on to melanin.</li>
+        <li>Examples of inhibitors of that enzyme: kojic acid and β-arbutin.</li>
+      </ul>
+      <h2>Tryptophan <small>p27</small></h2>
+      <ul>
+        <li>Tryptophan is the amino acid behind <span class="k">serotonin</span>; supplements are marketed for health benefits, with a note that these claims are not FDA-evaluated.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Untreated phenylketonuria: an infant with cognitive impairment, seizures and fair skin, from phenylalanine build-up and a tyrosine shortage.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme is defective in PKU, and what happens to tyrosine? <span class="src">Check</span></li>
+      <li>Which enzyme converts DOPA to dopaquinone on the way to melanin? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨Phenylalanine hydroxylase⟩ (PAH mutations) is defective, so phenylalanine rises and tyrosine falls (p25).</p>
+    <p><b>2.</b> ⟨Tyrosinase⟩ (p26).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 9 of 19</span><span><b>Pages 28–30</b> · p. 10</span></div>
+  <h1>Peptide hormones: structure, shortest and longest</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Structure <small>p28</small></h2>
+      <ul>
+        <li>Polypeptide chains from a few to hundreds of amino acids.</li>
+        <li>Often made as larger <span class="k">prohormones</span> that are cleaved into active forms.</li>
+        <li>Examples: insulin, glucagon, growth hormone, prolactin, FSH, LH, ACTH, PTH, calcitonin.</li>
+      </ul>
+      <h2>Shortest peptide hormones <small>p29</small></h2>
+      <ul>
+        <li>TRH (thyrotropin-releasing hormone) is <span class="k">Glu-His-Pro</span> and stimulates release of TSH from the anterior pituitary.</li>
+        <li>GnRH has <span class="k">10 amino acids</span>; this hypothalamic neurohormone is key in reproduction (sex hormones).</li>
+        <li>Thyroid axis: hypothalamus → TRH (+) → pituitary → TSH (+) → thyroid → T4 and T3, which feed back (−) on the hypothalamus and pituitary.</li>
+      </ul>
+      <h2>Longest peptide hormone <small>p30</small></h2>
+      <ul>
+        <li>Prolactin has about <span class="k">199</span> amino acids; it drives milk production in mammals and also affects metabolism, immune regulation and behavior.</li>
+        <li>Nicknamed the <span class="k">parenting hormone</span>: levels rise in fathers who are actively involved in childcare.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Newly synthesized hormone is intermediate size peptide. What is most likely the property of this hormone? <span class="src">AC70 · AC73</span>
+        <div class="opts"><span>A. Receptor is in cytosol</span><span>B. Receptor is in nucleus</span><span>C. Regulate gene expression</span><span>D. Regulate circulating plasma hormone by synthesis</span><span>E. Post translational modification by cleaving a pair of basic /acidic amino acid residue</span></div></li>
+      <li>Which two peptide hormones does the lecture give as the shortest, and how long is each? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Peptide hormones are made as larger prohormones that are cleaved into active forms (p28). Recall note: one AC70 key says C, but gene expression fits steroids (p33). AC73 rewords D as 'by releasing', true of stored peptides (p43), so its key D is right there.</p>
+    <p><b>2.</b> TRH is Glu-His-Pro, three amino acids; GnRH has 10 amino acids (p29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 10 of 19</span><span><b>Pages 31–32</b> · p. 11</span></div>
+  <h1>Steroid hormones and their examples</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Structure <small>p31</small></h2>
+      <ul>
+        <li>Derived from <span class="k">cholesterol</span>, the parent compound of all steroid hormones.</li>
+        <li><span class="k">Lipid-soluble</span> and hydrophobic.</li>
+      </ul>
+      <h2>Examples by class <small>p31</small></h2>
+      <ul>
+        <li>Glucocorticoids: <span class="k">cortisol</span>.</li>
+        <li>Mineralocorticoids: <span class="k">aldosterone</span>.</li>
+        <li>Androgens: testosterone.</li>
+        <li>Estrogens: estradiol.</li>
+        <li>Progestogens: progesterone.</li>
+        <li>Vitamin D derivatives: calcitriol.</li>
+      </ul>
+      <h2>Peptide versus steroid <small>p32</small></h2>
+      <ul>
+        <li>Calcitonin is a peptide that <span class="k">lowers</span> high blood calcium.</li>
+        <li>Calcitriol is a steroid that <span class="k">increases</span> blood calcium.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is a steroid hormone derived from? <span class="src">AC81</span>
+        <div class="opts"><span>A. Cholesterol</span><span>B. Tyrosine</span><span>C. Tryptophan</span><span>D. Nucleic acid</span><span>E. Fatty acid</span></div></li>
+      <li>Calcitonin and calcitriol: which is the peptide, which is the steroid, and what does each do to blood calcium? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Cholesterol is the parent compound of all steroid hormones (p31). Tyrosine gives amines and amino-acid chains give peptides (p24, p28).</p>
+    <p><b>2.</b> Calcitonin is the peptide and lowers high blood calcium; calcitriol is the steroid and increases it (p32).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 11 of 19</span><span><b>Pages 33–35</b> · p. 12</span></div>
+  <h1>Hormone class quiz</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lipid-soluble hormones <small>p33–34</small></h2>
+      <ul>
+        <li>Generally lipid-soluble and able to cross cell membranes directly: <span class="k">steroid</span> hormones.</li>
+        <li>Synthesized from cholesterol: <span class="k">steroid</span> hormones.</li>
+      </ul>
+      <h2>Cell-surface signaling hormones <small>p33–35</small></h2>
+      <ul>
+        <li>Typically bind cell-surface receptors and start a signaling cascade: <span class="k">peptide</span> hormones.</li>
+        <li>Composed of chains of amino acids: <span class="k">peptide</span> hormones.</li>
+        <li>Examples include insulin and growth hormone: <span class="k">peptide</span> hormones.</li>
+      </ul>
+      <h2>Examples to recall <small>p35</small></h2>
+      <ul>
+        <li>Epinephrine and thyroid hormones: <span class="k">amine</span> hormones.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Scientists discovered a new hormone that binds to the intracellular receptor. This hormone is also synthesized from cholesterol. What is the type of this hormone? <span class="src">AC80</span>
+        <div class="opts"><span>1. Steroid hormone - binds to the receptor inside the cell</span><span>2. Peptide hormone - binds to the cell-surface receptor</span><span>3. Peptide hormone - synthesized from the gene translation</span><span>4. Amine hormone - synthesized in the mitochondria</span><span>5. Amine hormone - binds to the receptor inside the cell</span></div></li>
+      <li>ฮอร์โมนในข้อใดต่อไปนี้กระตุ้น gene expression <span class="gloss">(Which of the following hormones stimulates gene expression?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Glucagon</span><span>B. Calcitonin</span><span>C. Thyrotropin</span><span>D. Progesterone</span><span>E. Catecholamine</span></div></li>
+      <li>ฮอร์โมนในข้อใดออกฤทธิ์แบบ regulation of gene expression <span class="gloss">(Which hormone acts by regulating gene expression?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Cortisone</span><span>B. Epinephrine</span><span>C. Somatotrophin</span><span>D. Growth hormone</span><span>E. Thyroid hormone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Steroid hormones come from cholesterol and are lipid-soluble, so they reach intracellular receptors (p31, p33). Peptides bind surface receptors.</p>
+    <p><b>2. D</b> Progesterone is a steroid: it crosses the membrane and regulates gene expression (p11, p31). Peptides and catecholamine act at the cell surface.</p>
+    <p><b>3. A</b> Cortisone is a steroid acting on gene expression (p31, p33). Recall note: thyroid hormone also regulates gene expression (not in the handout); the recalled key says A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 11 of 19 (continued)</span><span><b>Pages 33–35</b> · p. 13</span></div>
+  <h1>Topic 11 (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เพาะเลี้ยงเซลล์ชนิดหนึ่ง แล้วทำให้เกิดความ ผิดปกติของ plasma membrane receptor ถามว่าจะ เกิดความผิดปกติของการออกฤทธิ์ของฮอร์โมนใด <span class="gloss">(A cultured cell has a defective plasma membrane receptor. Whose hormone action is impaired?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Cortisol</span><span>B. Calcitriol</span><span>C. Thyroxine</span><span>D. Progesterone</span><span>E. Norepinephrine</span></div></li>
+      <li>Corticosterone จับ receptor ที่ส่วนใด <span class="gloss">(Where does corticosterone bind its receptor?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Nucleus</span><span>B. Cytoplasm</span><span>C. Cell surface</span><span>D. Mitochondria</span><span>E. Extracellular space</span></div></li>
+      <li>A researcher discovered a new hormone which is a large, glycosylated peptide. Which of the following is the most likely receptor of this hormone? <span class="src">AC74</span>
+        <div class="opts"><span>A. Type1 nuclear receptor</span><span>B. Type2 nuclear receptor</span><span>C. Cell surface receptor</span><span>D. Intracellular guanylate cyclase type receptor</span><span>E. Intracellular Adenylate cyclase type receptor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Norepinephrine is water-soluble (p24) and needs a plasma membrane receptor. Cortisol, calcitriol, progesterone and thyroxine are lipid-soluble.</p>
+    <p><b>2. B</b> Corticosterone is a steroid: it crosses the membrane and binds an intracellular receptor, in the cytoplasm (not in the handout).</p>
+    <p><b>3. C</b> Peptide hormones typically bind cell-surface receptors and start a signaling cascade (p33). Glycosylation is not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 12 of 19</span><span><b>Pages 37–39</b> · p. 14</span></div>
+  <h1>Catecholamine biosynthesis and storage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathway from tyrosine <small>p37</small></h2>
+      <ul>
+        <li>Tyrosine is the precursor for the catecholamines (epinephrine, norepinephrine, dopamine).</li>
+        <li>Made mainly in the <span class="k">adrenal medulla</span> (chromaffin cells) and at postganglionic fibers of the sympathetic nervous system.</li>
+        <li>Steps from L-tyrosine as drawn:<ul><li>L-tyrosine → L-DOPA by <span class="k">⟨tyrosine hydroxylase⟩</span> (TH)</li><li>L-DOPA → dopamine by ⟨L-aromatic amino acid decarboxylase⟩ (AAAD)</li><li>Dopamine → norepinephrine by <span class="k">⟨dopamine β-hydroxylase⟩</span> (DBH)</li><li>Norepinephrine → epinephrine by <span class="k">⟨phenylethanolamine N-methyltransferase⟩</span> (PNMT)</li></ul></li>
+      </ul>
+      <h2>Storage <small>p38–39</small></h2>
+      <ul>
+        <li>Catecholamines are stored in <span class="k">chromaffin granules</span> of chromaffin cells.</li>
+        <li><span class="k">VMAT-2</span> (vesicular amine transporter) moves cytoplasmic dopamine and noradrenaline into the granule.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which amino acid is catecholamine derived from? <span class="src">AC81</span>
+        <div class="opts"><span>A. Tryptophan</span><span>B. Tyrosine</span><span>C. phenylalanine</span><span>D. Histidine</span><span>E. Glycine</span></div></li>
+      <li>(Case by ChatGPT) A 70-year-old man presents to the neurology clinic with a resting tremor, bradykinesia, and muscular rigidity, which suggests of Parkinson’s disease. Which amino acid is a substrate for producing the defected neurotransmitter? <span class="src">AC79</span>
+        <div class="opts"><span>A. Histidine</span><span>B. Tryptophan</span><span>C. Tyrosine</span><span>D. Methionine</span><span>E. Leucine</span></div></li>
+      <li>A 50-year-old man presents with palpitation, paroxysmal hypertension and excessive sweating. He is diagnosed with pheochromocytoma. Which enzyme is responsible for catalyzing the rate-limiting step of catecholamines synthesis? <span class="src">AC80</span>
+        <div class="opts"><span>1. PNMT</span><span>2. Star</span><span>3. 21-hydroxylase</span><span>4. HMG-CoA reductase</span><span>5. Tyrosine hydroxylase</span></div></li>
+      <li>Which kind of membrane transport does VMAT-2 perform? <span class="src">Check</span>
+        <div class="opts"><span>A) Osmosis</span><span>B) Simple diffusion</span><span>C) Active transport</span><span>D) Facilitated diffusion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Tyrosine is the precursor of the catecholamines (p37). Tryptophan gives serotonin (p24).</p>
+    <p><b>2. C</b> Tyrosine → L-DOPA → dopamine (p37); Parkinson disease as a dopamine deficit is not in the handout.</p>
+    <p><b>3. 5</b> ⟨Tyrosine hydroxylase⟩ makes L-DOPA from tyrosine (p37); its rate-limiting role is not in the handout.</p>
+    <p><b>4. C</b> Active transport: VMAT-2 loads amines into granules against their gradient (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 13 of 19</span><span><b>Pages 40–41</b> · p. 15</span></div>
+  <h1>Catecholamine release and breakdown</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Release <small>p40</small></h2>
+      <ul>
+        <li>Catecholamines leave chromaffin granules by <span class="k">{exocytosis}</span>.</li>
+        <li>An action potential opens a <span class="k">Ca<sup>2+</sup> channel</span>, and Ca<sup>2+</sup> entry triggers release.</li>
+        <li>Release is mediated by <span class="k">SNAP-25, syntaxin, synaptobrevin</span>.</li>
+      </ul>
+      <h2>Reuptake <small>p41</small></h2>
+      <ul>
+        <li><span class="k">NET</span> (norepinephrine transporter) and <span class="k">DAT</span> (dopamine transporter) remove catecholamines from the synapse.</li>
+      </ul>
+      <h2>Enzymatic degradation <small>p41</small></h2>
+      <ul>
+        <li><span class="k">⟨Monoamine oxidase⟩</span> (MAO) acts at the <span class="k">mitochondrial membrane</span> by {deamination}.</li>
+        <li><span class="k">⟨Catechol-O-methyltransferase⟩</span> (COMT) acts in the <span class="k">cytosol and synaptic clefts</span> by {methylation}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme degrades catecholamines by deamination, and where does it act? <span class="src">Check</span></li>
+      <li>What triggers exocytosis of catecholamines from a chromaffin granule? <span class="src">Check</span></li>
+      <li>Which two transporters remove catecholamines from the synapse? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨Monoamine oxidase⟩ (MAO), at the mitochondrial membrane (p41).</p>
+    <p><b>2.</b> An action potential opens Ca<sup>2+</sup> channels; Ca<sup>2+</sup> entry triggers exocytosis, mediated by SNAP-25, syntaxin and synaptobrevin (p40).</p>
+    <p><b>3.</b> NET (norepinephrine transporter) and DAT (dopamine transporter) (p41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 14 of 19</span><span><b>Pages 42–43</b> · p. 16</span></div>
+  <h1>Peptide hormone synthesis and storage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Steps of synthesis <small>p42</small></h2>
+      <ul>
+        <li>DNA in the nucleus gives mRNA.</li>
+        <li>Ribosomes translate mRNA into a <span class="k">preprohormone</span>.</li>
+        <li>The endoplasmic reticulum converts it into a <span class="k">prohormone</span>.</li>
+        <li>The <span class="k">Golgi apparatus</span> converts that form into the hormone, which is held in <span class="k">secretory vesicles</span>.</li>
+      </ul>
+      <h2>Insulin as the example <small>p42</small></h2>
+      <ul>
+        <li>Preproinsulin carries a signal peptide with the B chain, C-peptide and A chain.</li>
+        <li>At the step to proinsulin, <span class="k">⟨disulfide isomerase⟩</span> (PDI) acts; the signal peptide is separated and disulfide bonds link the A and B chains.</li>
+        <li><span class="k">⟨Prohormone convertase⟩</span> then converts proinsulin to mature insulin plus C-peptide.</li>
+      </ul>
+      <h2>Storage <small>p43</small></h2>
+      <ul>
+        <li>Peptide hormones are stored in <span class="k">secretory vesicles</span> within endocrine cells.</li>
+        <li>In the pancreatic β-cell insulin granule, proinsulin is cleaved to C-peptide and insulin, which packs as a hexamer with <span class="k">zinc</span> (2 Zn<sup>2+</sup>).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Peptide ถูกตัดออกจาก proinsulin ที่ใด <span class="gloss">(Where is the peptide cleaved off proinsulin?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Nucleus</span><span>B. Cytoplasm</span><span>C. Golgi apparatus</span><span>D. Intracellular vesicle</span><span>E. Endoplasmic reticulum</span></div></li>
+      <li>Which organelle is most related to the synthesis of preproinsulin? <span class="src">AC80</span>
+        <div class="opts"><span>1. Lysosome</span><span>2. Golgi apparatus</span><span>3. Rough endoplasmic reticulum</span><span>4. Smooth endoplasmic reticulum</span><span>5. Mitochondria</span></div></li>
+      <li>The deficiency of which of the following minerals cause low level of insulin production leading to Diabetes Mellitus? <span class="src">AC75 · AC78</span>
+        <div class="opts"><span>A. Iron</span><span>B. Copper</span><span>C. Zinc</span><span>D. Selenium</span><span>E. Potassium</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Proinsulin is cleaved to insulin and C-peptide inside the secretory granule (p43), after the ER and Golgi steps (p42).</p>
+    <p><b>2. 3</b> Ribosomes on the rough ER make the protein (p42, p44); the Golgi apparatus processes it later.</p>
+    <p><b>3. C</b> Zinc: insulin packs as a hexamer with Zn<sup>2+</sup> in the β-cell granule (p43). The deficiency link itself is not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 15 of 19</span><span><b>Pages 44–45</b> · p. 17</span></div>
+  <h1>Peptide hormone release, C-peptide and metabolism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Release route <small>p44</small></h2>
+      <ul>
+        <li>Peptide hormones leave by <span class="k">{exocytosis}</span>; insulin is released as active insulin plus C-peptide.</li>
+        <li>Cell route as drawn:<ul><li>Ribosomes on the rough ER form the protein</li><li>It is packaged into a transport vesicle that buds from the ER</li><li>Vesicles fuse into clusters that unload into the Golgi complex</li><li>The Golgi complex modifies the protein</li><li>A Golgi vesicle holds the finished protein</li><li>Secretory vesicles release it by <span class="k">{exocytosis}</span></li></ul></li>
+      </ul>
+      <h2>C-peptide readouts <small>p44</small></h2>
+      <ul>
+        <li>Blood C-peptide under <span class="k">300</span> pmol/L: insulin deficiency (manage as T1DM).</li>
+        <li>300 to 700 pmol/L: gray area, intermediate insulin.</li>
+        <li>Over <span class="k">700</span> pmol/L: adequate insulin reserve; values refer to a stimulated test and run lower if fasting.</li>
+        <li>Urine C-peptide:creatinine ratio (nmol/mmol): under 0.2 severe insulin deficiency; 0.2 to under 0.6 intermediate insulin secretion; 0.6 or over substantial endogenous insulin secretion or insulin resistance.</li>
+      </ul>
+      <h2>Metabolism <small>p45</small></h2>
+      <ul>
+        <li><span class="k">{receptor-mediated endocytosis}</span> takes up hormone and receptor through coated pits, coated vesicles and endosomes.</li>
+        <li>In the lysosome both hormone and receptor are degraded; via CURL the hormone is degraded while the receptor is recycled or sequestered.</li>
+        <li>Functions: <span class="k">signal termination</span> and regulation of receptor availability.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 9-year-old girl presents to the ER with the symptom of hypoglycemia, Further laboratory examinations show, Insulin: high C-peptide: none What is the cause of this result? <span class="src">AC80</span>
+        <div class="opts"><span>1. Starvation</span><span>2. Insulin-induced hyperkalemia</span><span>3. Primary adrenal insufficiency</span><span>4. Exogenous insulin injection</span><span>5. Iodine deficiency</span></div></li>
+      <li>Which treatment should be used to treat a patient who cannot separate insulin and C-peptide? <span class="src">AC81</span>
+        <div class="opts"><span>A. human recombinant insulin</span><span>B. DPP4 inhibitor</span><span>C. SGLT2 inhibitor</span><span>D. Beta cells’ potassium channel blocker</span><span>E. Change lifestyle</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 4</b> Insulin and C-peptide are released together (p44), so high insulin with no C-peptide means injected insulin.</p>
+    <p><b>2. A</b> Active insulin is released with C-peptide (p44); without it, recombinant insulin replaces the missing hormone (treatment not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 16 of 19</span><span><b>Pages 46</b> · p. 18</span></div>
+  <h1>Steroid hormone biosynthesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Entry and first step <small>p46</small></h2>
+      <ul>
+        <li>Cholesterol enters the mitochondria through Star (mitochondrial import).</li>
+        <li><span class="k">⟨Cyp11a1⟩</span> converts cholesterol to pregnenolone.</li>
+        <li>Cytochrome P450 enzymes (Cyp) drive many steps; transporters shuttle steroids between mitochondria and smooth ER.</li>
+      </ul>
+      <h2>Corticosteroid branch <small>p46</small></h2>
+      <ul>
+        <li>Progesterone → 11-deoxycorticosterone by ⟨Cyp21a1⟩ → corticosterone by ⟨Cyp11b1⟩.</li>
+        <li>17-OH progesterone → 11-deoxycortisol by ⟨Cyp21a1⟩ → cortisol by ⟨Cyp11b1⟩.</li>
+        <li>⟨Hsd11b2⟩ and ⟨Hsd11b⟩ interconvert cortisol and cortisone.</li>
+      </ul>
+      <h2>Sex steroid branch <small>p46</small></h2>
+      <ul>
+        <li>⟨Hsd3b2⟩ converts pregnenolone → progesterone, 17-OH pregnenolone → 17-OH progesterone and DHEA → androstenedione.</li>
+        <li>⟨Cyp17a1⟩ converts pregnenolone → 17-OH pregnenolone → DHEA, and progesterone → 17-OH progesterone → androstenedione.</li>
+        <li>⟨Cyp19a1⟩ converts androstenedione → estrone and testosterone → estradiol.</li>
+        <li>⟨Srd5a2⟩ converts testosterone → dihydrotestosterone.</li>
+        <li>⟨Hsd17b1⟩ and ⟨Hsd17b2⟩ interconvert DHEA and androstenediol, androstenedione and testosterone, and estrone and estradiol.</li>
+      </ul>
+      <h2>Where each steroid is made <small>p46</small></h2>
+      <ul>
+        <li>Ovary and placenta: progesterone and estrogen.</li>
+        <li>Testis: testosterone.</li>
+        <li>Adrenal: glucocorticoids and mineralocorticoids.</li>
+        <li>Nervous system: pregnenolone derivatives.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme converts cholesterol to pregnenolone, the first step after mitochondrial import? <span class="src">Check</span></li>
+      <li>Which enzyme converts testosterone to estradiol? <span class="src">Check</span></li>
+      <li>Which two steroid classes does the adrenal make? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ⟨Cyp11a1⟩ (p46).</p>
+    <p><b>2.</b> ⟨Cyp19a1⟩ (p46).</p>
+    <p><b>3.</b> Glucocorticoids and mineralocorticoids (p46).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 17 of 19</span><span><b>Pages 47–48</b> · p. 19</span></div>
+  <h1>Steroid hormone storage, release and inactivation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Storage and release <small>p47</small></h2>
+      <ul>
+        <li>Generally not stored in vesicles, because of their lipophilic nature.</li>
+        <li>They leave the producing cell immediately by <span class="k">passive diffusion</span>.</li>
+        <li>Cholesterol is stored as <span class="k">lipid droplets</span>.</li>
+      </ul>
+      <h2>Metabolism and excretion <small>p48</small></h2>
+      <ul>
+        <li>The liver inactivates steroid hormones by enzymatic modification (conjugation).</li>
+        <li>Conjugation = <span class="k">{glucuronidation}</span> and <span class="k">{sulfation}</span>, which increase water solubility.</li>
+        <li>⟨Sulfotransferase⟩ makes DHEA sulfate; ⟨UDP-glucuronosyl transferase⟩ makes testosterone glucuronide.</li>
+        <li>Excretion is through <span class="k">bile and urine</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Steroid hormone เข้าเซลล์ได้อย่างไร <span class="gloss">(How do steroid hormones enter cells?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Endocytosis</span><span>B. Active transport</span><span>C. Simple diffusion</span><span>D. Facilitated diffusion</span><span>E. จับกับ specific receptor ที่เยื่อหุ้มเซลล์</span></div></li>
+      <li>ฮอร์โมนใดใช้สารพวก glucuronate/sulfate <span class="gloss">(Which hormone uses glucuronate or sulfate?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. FSH</span><span>B. hCG</span><span>C. ACTH</span><span>D. Prolactin</span><span>E. Cortisone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Lipid-soluble steroids cross membranes by simple diffusion, and leave cells by passive diffusion (p47). The other routes need carriers or receptors.</p>
+    <p><b>2. E</b> Cortisone is a steroid; the liver conjugates steroids with glucuronide or sulfate (p48). FSH, hCG, ACTH and prolactin are peptides.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 18 of 19</span><span><b>Pages 49–51</b> · p. 20</span></div>
+  <h1>Lecture quiz: peptide versus steroid, storage and release</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Biosynthesis contrast <small>p49</small></h2>
+      <ul>
+        <li>Peptide hormones are made by <span class="k">gene transcription and translation</span>.<br>* whereas steroid hormones are built from cholesterol by cytochrome P450 enzymes (p46).</li>
+      </ul>
+      <h2>Storage <small>p50</small></h2>
+      <ul>
+        <li>Catecholamines are stored in <span class="k">chromaffin granules</span>.</li>
+      </ul>
+      <h2>Release <small>p51</small></h2>
+      <ul>
+        <li>Steroid hormones are released by <span class="k">diffusion</span>, not by exocytosis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What difference in biosynthesis separates peptide from steroid hormones? <span class="src">Check</span></li>
+      <li>Where are catecholamines stored? <span class="src">Check</span></li>
+      <li>How do steroid hormones leave endocrine cells, and why? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Peptide hormones come from gene transcription and translation; steroid hormones are built from cholesterol by cytochrome P450 enzymes (p46, p49).</p>
+    <p><b>2.</b> In chromaffin granules (p38, p50).</p>
+    <p><b>3.</b> By diffusion, since they are lipophilic and not stored in vesicles (p47, p51).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Topic 19 of 19</span><span><b>Pages 52–53</b> · p. 21</span></div>
+  <h1>Lecture quiz: excretion and peptide storage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="01-biochemistry-of-hormones-1-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Excretion of steroid hormones <small>p52</small></h2>
+      <ul>
+        <li><span class="k">{glucuronidation}</span> increases the water solubility of steroid hormones to facilitate their excretion.</li>
+      </ul>
+      <h2>Peptide storage <small>p53</small></h2>
+      <ul>
+        <li>Peptide hormones are stored in <span class="k">secretory vesicles</span> before release.</li>
+        <li>Catecholamines sit in chromaffin granules and cholesterol in lipid droplets instead.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which modification makes steroid hormones more water-soluble for excretion? <span class="src">Check</span></li>
+      <li>Where are peptide hormones stored before release? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> {Glucuronidation} (with sulfation), which increases water solubility; excretion is via bile and urine (p48, p52).</p>
+    <p><b>2.</b> In secretory vesicles (p43, p53).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Summary 1 of 2</span><span><b>Pages 4–21</b> · p. 22</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Types of chemical signaling <small>p6</small></h2>
+      <ul>
+        <li>Intracrine: never secreted; acts inside the producing cell.</li>
+        <li>Autocrine: secreted, then targets the same cell.</li>
+        <li>Paracrine: targets <span class="k">nearby cells</span>.</li>
+        <li>Endocrine: reaches distant cells through the <span class="k">circulatory system</span>.</li>
+        <li>Exocrine: reaches distant cells through the <span class="k">ductal system</span>.</li>
+      </ul>
+      <h2>Clinical links <small>p17–19</small></h2>
+      <ul>
+        <li>Endocrine: hormone replacement with <span class="k">synthetic thyroid hormone</span> or insulin.</li>
+        <li>Paracrine and autocrine: <span class="k">bevacizumab</span> targets VEGF to inhibit angiogenesis.</li>
+        <li>Intracrine: vitamin D analogs bind an <span class="k">intracellular receptor</span> to regulate gene expression.</li>
+      </ul>
+      <h2>Gap junctions <small>p20–21</small></h2>
+      <ul>
+        <li>A <span class="k">direct cytoplasmic connection</span> passes ions and small molecules, not proteins, for very fast coordination in the heart.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which signaling type describes sweat released through ducts onto the skin? <span class="src">Check</span></li>
+      <li>Think: Why is a cancer cell that stimulates itself with its own growth factor autocrine rather than endocrine? <span class="src">Check</span></li>
+      <li>Think: A drug blocks VEGF. Which signaling type is cut, and what is the effect? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Exocrine: the ductal system carries it to the skin (p6, p12).</p>
+    <p><b>2.</b> The factor acts on the cell that made it without the circulatory system, which defines autocrine (p6, p15).</p>
+    <p><b>3.</b> Paracrine signaling to nearby vessels is cut, inhibiting angiogenesis (p18).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Biochemistry of Hormones I · Summary 2 of 2</span><span><b>Pages 23–53</b> · p. 23</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Three hormone classes <small>p23–35</small></h2>
+      <ul>
+        <li>Amine: from tyrosine or tryptophan; water-soluble except the thyroid hormones.</li>
+        <li>Peptide: chains of amino acids, often cleaved from prohormones; bind cell-surface receptors.</li>
+        <li>Steroid: made from <span class="k">cholesterol</span>; lipid-soluble, so they cross membranes.</li>
+      </ul>
+      <h2>Storage and release <small>p37–51</small></h2>
+      <ul>
+        <li>Catecholamines: stored in <span class="k">chromaffin granules</span> through VMAT-2, released by exocytosis.</li>
+        <li>Peptides: stored in <span class="k">secretory vesicles</span>, released by exocytosis.</li>
+        <li>Steroids: not stored in vesicles; they leave by <span class="k">passive diffusion</span>.</li>
+      </ul>
+      <h2>Metabolism <small>p41–52</small></h2>
+      <ul>
+        <li>Catecholamines: removed by NET and DAT, and degraded by <span class="k">⟨MAO⟩</span> and ⟨COMT⟩.</li>
+        <li>Peptides: {receptor-mediated endocytosis} and lysosomal degradation end the signal.</li>
+        <li>Steroids: liver conjugation by <span class="k">{glucuronidation}</span> and sulfation, then excretion in bile and urine.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Where is each hormone class stored before release? <span class="src">Check</span></li>
+      <li>Think: Why can steroid hormones diffuse out of the cell while peptide hormones need exocytosis? <span class="src">Check</span></li>
+      <li>Quiz: Which enzymes degrade catecholamines, and which two conjugations inactivate steroids? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Catecholamines in chromaffin granules, peptides in secretory vesicles; steroids are not stored and leave by passive diffusion (p38, p43, p47).</p>
+    <p><b>2.</b> Steroids are lipophilic and cross membranes directly; peptides are stored in vesicles and released by exocytosis (p43, p47).</p>
+    <p><b>3.</b> ⟨MAO⟩ and ⟨COMT⟩ degrade catecholamines; glucuronidation and sulfation conjugate steroids (p41, p48).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

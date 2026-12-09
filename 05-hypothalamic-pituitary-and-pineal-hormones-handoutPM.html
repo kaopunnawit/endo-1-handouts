@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hypothalamic, Pituitary &amp; Pineal Hormones · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Physiology, Biochemistry</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Hypothalamic, Pituitary &amp; Pineal Hormones</h1>
+  <p class="meta">Assoc. Prof. Kasiphak Kaikaew, MD, PhD (Physiology); Asst. Prof. Natthaya Chuaypen, PhD, Lect. Sasivimol Virameteekul, MD, MSc (Biochemistry), MDCU</p>
+  <p class="meta">Source: 110369_Hypothalamus_Pituitary_Pineal KK,NC.pdf (84 pages)</p>
+  <p class="meta">26 topics · 82 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/05-hypothalamic-pituitary-and-pineal-hormones-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h3m2 0h1m4 0h4m1 0h1m2 0h1m1 0h2m1 0h2m1 0h7m-41 1h1m5 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h3m1 0h1m5 0h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h3m2 0h7m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m4 0h2m1 0h1m4 0h1m2 0h1m2 0h4m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h6m1 0h1m2 0h1m4 0h1m1 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m3 0h1m1 0h1m1 0h2m2 0h1m5 0h5m-31 1h1m1 0h2m1 0h3m1 0h1m4 0h1m1 0h3m2 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-41 1h1m2 0h3m1 0h1m2 0h1m2 0h3m1 0h1m1 0h2m2 0h1m4 0h1m1 0h7m1 0h3m-39 1h1m2 0h3m2 0h4m1 0h1m1 0h1m2 0h5m3 0h2m3 0h2m3 0h2m-39 1h4m2 0h1m1 0h5m2 0h1m1 0h3m4 0h1m4 0h1m1 0h2m5 0h2m-38 1h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h3m1 0h3m5 0h3m-39 1h3m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m5 0h1m-41 1h13m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h2m3 0h2m-39 1h1m1 0h1m4 0h3m1 0h2m1 0h1m4 0h2m4 0h1m2 0h3m1 0h4m1 0h1m-39 1h1m1 0h1m1 0h2m1 0h1m1 0h7m1 0h2m1 0h3m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m-38 1h4m1 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h1m1 0h1m1 0h2m-38 1h3m2 0h1m1 0h2m2 0h2m6 0h2m3 0h4m3 0h1m1 0h1m1 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m3 0h2m4 0h1m2 0h1m1 0h5m1 0h2m1 0h2m1 0h1m-41 1h2m2 0h5m2 0h2m2 0h1m1 0h2m4 0h2m1 0h1m1 0h4m1 0h2m1 0h4m-38 1h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m1 0h8m-41 1h2m1 0h7m1 0h1m3 0h4m2 0h3m1 0h1m2 0h2m3 0h3m2 0h2m-40 1h1m2 0h2m3 0h5m1 0h1m3 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h2m-38 1h1m2 0h1m1 0h2m2 0h4m1 0h4m1 0h2m1 0h1m1 0h6m1 0h1m6 0h3m-41 1h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m4 0h5m2 0h2m1 0h1m2 0h2m1 0h1m-40 1h1m1 0h2m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m-40 1h1m3 0h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m3 0h5m1 0h1m-37 1h3m1 0h2m1 0h5m1 0h3m1 0h4m1 0h3m4 0h4m1 0h3m1 0h1m-39 1h1m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m2 0h2m1 0h5m1 0h1m2 0h1m2 0h1m2 0h2m-40 1h1m2 0h5m1 0h3m1 0h1m1 0h3m4 0h1m4 0h2m1 0h1m1 0h4m1 0h2m-37 1h2m5 0h2m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m3 0h3m3 0h1m1 0h1m1 0h3m-40 1h1m1 0h4m1 0h1m1 0h4m2 0h3m2 0h1m1 0h2m1 0h2m1 0h2m1 0h8m-32 1h1m1 0h4m1 0h5m3 0h1m2 0h1m1 0h1m3 0h1m3 0h1m2 0h2m-41 1h7m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h2m7 0h2m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h1m10 0h2m2 0h1m1 0h1m4 0h1m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m6 0h3m1 0h2m1 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h2m4 0h4m1 0h2m3 0h1m1 0h3m2 0h2m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m2 0h5m2 0h1m3 0h2m-41 1h1m5 0h1m2 0h2m1 0h3m1 0h2m2 0h3m3 0h2m4 0h1m3 0h2m1 0h1m-40 1h7m1 0h3m2 0h2m5 0h6m1 0h2m1 0h3m6 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Hormone definition, nervous vs endocrine</td><td>4–7</td><td>2</td></tr>
+    <tr><td>2</td><td>Endocrine glands, how to study a hormone</td><td>8–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Steroid, peptide and amine hormones</td><td>11–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Transport proteins and two hormone routes</td><td>14–16</td><td>5</td></tr>
+    <tr><td>5</td><td>Pituitary control and levels of disorder</td><td>17–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Simple endocrine reflexes</td><td>20–22</td><td>7</td></tr>
+    <tr><td>7</td><td>One gland, several inputs: insulin secretion</td><td>23–24</td><td>8</td></tr>
+    <tr><td>8</td><td>Negative vs positive feedback, axis loops</td><td>25–28</td><td>9</td></tr>
+    <tr><td>9</td><td>Positive feedback loops</td><td>29–30</td><td>10</td></tr>
+    <tr><td>10</td><td>Hypothalamus, pituitary lobes and their hormones</td><td>31–34</td><td>11</td></tr>
+    <tr><td>11</td><td>Neurohormones</td><td>35–36</td><td>12</td></tr>
+    <tr><td>12</td><td>Hormone synthesis by class</td><td>37–40</td><td>13</td></tr>
+    <tr><td>13</td><td>Receptor families and second messengers</td><td>41–44</td><td>14</td></tr>
+    <tr><td>14</td><td>TSH receptor, kinases and the receptor table</td><td>45–48</td><td>15</td></tr>
+    <tr><td>15</td><td>Posterior pituitary and ADH</td><td>50–51</td><td>16</td></tr>
+    <tr><td>16</td><td>ADH disorders</td><td>52</td><td>17</td></tr>
+    <tr><td>17</td><td>Oxytocin</td><td>53</td><td>20</td></tr>
+    <tr><td>18</td><td>Anterior pituitary and its blood supply</td><td>54–55</td><td>21</td></tr>
+    <tr><td>19</td><td>Releasing and inhibiting hormones</td><td>56–58</td><td>22</td></tr>
+    <tr><td>20</td><td>Prolactin</td><td>59–60</td><td>23</td></tr>
+    <tr><td>21</td><td>GH and IGF-1: regulation, actions</td><td>61–62</td><td>27</td></tr>
+    <tr><td>22</td><td>GH excess and deficiency</td><td>63–64</td><td>31</td></tr>
+    <tr><td>23</td><td>TSH, ACTH, gonadotropins, disorder list</td><td>65–68</td><td>33</td></tr>
+    <tr><td>24</td><td>Pineal gland and melatonin</td><td>70–73</td><td>34</td></tr>
+    <tr><td>25</td><td>Case: pituitary adenoma in pregnancy</td><td>75–78</td><td>35</td></tr>
+    <tr><td>26</td><td>Diagnosis: pituitary apoplexy</td><td>79–82</td><td>36</td></tr>
+    <tr><td></td><td>Summary (2 pages)</td><td>4–82</td><td>37</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 1 of 26</span><span><b>Slides 4–7</b> · p. 2</span></div>
+  <h1>Hormone definition, nervous vs endocrine</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/004.jpg" alt=""><figcaption>s4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/005.jpg" alt=""><figcaption>s5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/006.jpg" alt=""><figcaption>s6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/007.jpg" alt=""><figcaption>s7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Hormone definition <small>s4</small></h2><ul><li>Hormones are secreted by a cell or group of cells <span class="k">into the blood</span></li><li>Hormones are transported to a <span class="k">distant target</span></li><li>Signalling types listed: autocrine, paracrine and endocrine</li><li>Hormones act at very low concentrations, <span class="k">nanomolar</span> (10<sup>−9</sup> M) to picomolar (10<sup>−12</sup> M)</li></ul><h2>Physiological actions <small>s5</small></h2><ul><li>Control of <span class="k">growth and differentiation</span></li><li>Maintenance of homeostasis:<ul><li>Energy balance and metabolic pathways</li><li>Fluid, electrolyte and calcium balance</li><li>Control of blood pressure</li></ul></li><li>Regulation of reproduction; sex hormones were taught in Reproductive System I</li></ul><h2>Nervous vs endocrine system <small>s6–7</small></h2><ul><li>Organs: brain, spinal cord, nerves and neurons<br>* whereas endocrine glands</li><li>Message: <span class="k">electrical impulse</span><br>* whereas <span class="k">chemical hormone</span></li><li>Transmission: nerve and neurotransmitter<br>* whereas the <span class="k">bloodstream</span></li><li>Speed: very fast<br>* whereas slower</li><li>Effectors: localized<br>* whereas widespread but with specific targets</li><li>Duration of response: shorter<br>* whereas longer</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two differences between the nervous and endocrine systems in speed and duration of response. <span class="src">Check</span></li>
+      <li>Over what concentration range do hormones act? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Nervous: very fast and shorter; endocrine: slower and longer.</p>
+    <p><b>2.</b> Nanomolar (10<sup>−9</sup> M) to picomolar (10<sup>−12</sup> M).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 2 of 26</span><span><b>Slides 8–10</b> · p. 3</span></div>
+  <h1>Endocrine glands, how to study a hormone</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/008.jpg" alt=""><figcaption>s8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/009.jpg" alt=""><figcaption>s9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/010.jpg" alt=""><figcaption>s10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Glands and tissues <small>s8</small></h2><ul><li>Labelled: hypothalamus, pituitary, pineal gland, thyroid, <span class="k">parathyroids</span> (posterior part of the thyroid), thymus, adrenals, pancreas (islets), ovaries, testes</li></ul><h2>Hormone classes <small>s9–10</small></h2><ul><li>Steroid: cortisol, aldosterone, sex hormones, calcitriol; <span class="k">lipid-derived</span></li><li>Protein (peptide): pituitary hormones, insulin, glucagon; <span class="k">water-soluble</span></li><li>Amine: thyroid hormones, catecholamines (E and NE), melatonin; <span class="k">water-soluble</span></li></ul><h2>What to learn for each hormone <small>s9</small></h2><ul><li>Actions:<ul><li>Tropic and non-tropic hormones</li><li>Effects on target organs (other glands) and signal transduction</li></ul></li><li>Regulation:<ul><li>Stimulators and inhibitors of secretion</li><li><span class="k">Feedback mechanism</span></li><li>Diurnal <span class="k">circadian rhythm</span></li></ul></li><li>Pathologies: excess vs deficiency</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hormone class is lipid-derived? Give two examples. <span class="src">Check</span></li>
+      <li>List the four headings used to learn each hormone. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Steroids, e.g. cortisol and aldosterone.</p>
+    <p><b>2.</b> Structure or classification, actions, regulation, and pathologies (excess vs deficiency).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 3 of 26</span><span><b>Slides 11–13</b> · p. 4</span></div>
+  <h1>Steroid, peptide and amine hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/011.jpg" alt=""><figcaption>s11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/012.jpg" alt=""><figcaption>s12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/013.jpg" alt=""><figcaption>s13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Steroid hormones <small>s11</small></h2><ul><li><span class="k">Lipid-derived</span> (lipid-soluble) and carried by <span class="k">transport proteins</span> in blood</li><li>Freely diffuse across the plasma membrane</li><li>Receptors in the cytoplasm or nucleus</li><li>Ketones (-one) or alcohols (-ol): cortisol, aldosterone, sex hormones, calcitriol</li></ul><h2>Peptide and protein hormones <small>s12</small></h2><ul><li>Water-soluble (hydrophilic, lipophobic) and freely transported in blood</li><li>Synthesized as <span class="k">prohormones</span> and stored in vesicles</li><li>Cannot freely cross the plasma membrane, so receptors sit on the <span class="k">cell membrane surface</span> (e.g. G proteins)</li><li>Signal transduction uses second messengers</li><li>Examples: insulin, glucagon, leptin, ADH, oxytocin</li></ul><h2>Amine hormones <small>s13</small></h2><ul><li>Water-soluble and freely transported in blood</li><li>Derived from the amino acids <span class="k">tyrosine</span> and <span class="k">tryptophan</span> (names end in -ine)</li><li>May or may not cross the membrane; receptors on the membrane or inside the cell</li><li>Examples: thyroid hormones, catecholamines (E and NE), melatonin</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Structure of a newly discovered hormone is studied and it turns out to be glycosylated protein, which is a receptor or target of this hormone? <span class="src">AC77</span>
+        <div class="opts"><span>A. Cytoplasmic small protein</span><span>B. Transcription factors</span><span>C. Cell membrane receptor</span><span>D. Nuclear receptor I</span><span>E. Nuclear receptor II</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Protein hormones are water-soluble and cannot cross the plasma membrane, so they act on cell-surface receptors. Nuclear receptors suit steroids.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 4 of 26</span><span><b>Slides 14–16</b> · p. 5</span></div>
+  <h1>Transport proteins and two hormone routes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/014.jpg" alt=""><figcaption>s14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/015.jpg" alt=""><figcaption>s15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/016.jpg" alt=""><figcaption>s16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Binding proteins named <small>s14–15</small></h2><ul><li>Of ten binding proteins named, six stay highlighted: thyroxine-, corticosteroid-, estrogen- and testosterone-binding globulins, <span class="k">IGF-binding protein</span> and vitamin D-binding protein</li><li>Four fade out: PTH-binding globulin, glucagon binding protein, catecholamine transporting globulin, insulin transport globulin</li></ul><h2>Lipid-derived hormones <small>s16</small></h2><ul><li>Pass through cell membranes</li><li>Circulate <span class="k">bound to transport proteins</span></li><li>Diffuse directly into target cells to activate <span class="k">intracellular receptors</span></li></ul><h2>Water-soluble hormones <small>s16</small></h2><ul><li>Released via <span class="k">exocytosis</span></li><li>Move freely in the bloodstream</li><li>Bind to cell membrane receptors</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Do lipid-derived hormones circulate free or bound in blood? <span class="src">Check</span></li>
+      <li>How are water-soluble hormones released from the cell? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Bound to transport proteins.</p>
+    <p><b>2.</b> By exocytosis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 5 of 26</span><span><b>Slides 17–18</b> · p. 6</span></div>
+  <h1>Pituitary control and levels of disorder</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/017.jpg" alt=""><figcaption>s17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/018.jpg" alt=""><figcaption>s18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Control of the glands <small>s17</small></h2><ul><li>The pituitary is the <span class="k">operation manager</span> and the hypothalamus is the CEO</li><li>Influenced by the anterior pituitary:<ul><li>Thyroid: TSH</li><li>Adrenal cortex: ACTH (a peptide)</li><li>Gonads: FSH and LH</li></ul></li><li>Not influenced by the anterior pituitary:<ul><li><span class="k">Parathyroid</span></li><li><span class="k">Adrenal medulla</span></li><li><span class="k">Pancreas</span></li></ul></li></ul><h2>Level of the disorder <small>s18</small></h2><ul><li><span class="k">Tertiary</span>: abnormality in stimulation from the hypothalamus</li><li><span class="k">Secondary</span>: abnormality in stimulation from the pituitary</li><li>Primary: abnormality in the gland</li></ul><h2>Hypothalamic hormones and targets <small>s18</small></h2><ul><li>TRH → TSH → thyroid gland → T<sub>3</sub> and T<sub>4</sub></li><li>CRH → ACTH → adrenal cortex → cortisol</li><li>GHRH → GH → liver → IGFs</li><li>GnRH → FSH and LH → testes (androgens) and ovary (estrogen, progesterone)</li><li><span class="k">Dopamine</span> inhibits prolactin (target: breast)</li><li><span class="k">Somatostatin</span> inhibits GH</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 25-year-old woman has tertiary hyperthyroidism. Which of the following statements describes the pathophysiology in this patient? <span class="src">AC75</span>
+        <div class="opts"><span>A. thyroid gland tumor produces excessive thyroid hormones</span><span>B. a pituitary tumor secretes large amounts of TSH causing increased T3 and T4 production</span><span>C. an autoimmune disease is directed against TSH receptors causing increased T3 and T4 production</span><span>D. inflammation of the thyroid gland due to lymphatic infiltration causes the stored thyroid hormones to be released into circulation</span><span>E. a hypothalamic tumor secretes large amounts of TRH. This in turn stimulates the anterior pituitary to produce TSH causing increased T3 and T4 production</span></div></li>
+      <li>A 25-year-old woman has a goiter with a high level of TRH, TSH. She also has tachycardia. What is the cause of these symptoms? <span class="src">AC77</span>
+        <div class="opts"><span>A. Endemic goiter</span><span>B. Grave’s disease</span><span>C. Pituitary tumor</span><span>D. Hypothalamus malignant</span><span>E. Thyroid adenoma</span></div></li>
+      <li>จงจับคู่ระหว่าง hormone producing cell กับ target cell <span class="gloss">(Match each hormone-producing cell with its target cell)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Lactotrophs – sertoli cell</span><span>B. Keratinocyte - osteoblast</span><span>C. Gonadotropins – Leydig cell</span><span>D. Corticotroph – zona glomerulosa cell</span><span>E. Juxtaglomerulosa cell – enterocyte in small intestine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Tertiary means abnormal stimulation from the hypothalamus, so a TRH-secreting hypothalamic tumour drives TSH, T3 and T4. B is a secondary (pituitary) cause.</p>
+    <p><b>2. D</b> High TRH and TSH point to a hypothalamic (tertiary) cause. A pituitary tumour (C) would raise TSH while feedback suppresses TRH (not in the handout).</p>
+    <p><b>3. C</b> Gonadotropins act on the gonads; Leydig cells are the testicular target (not in the handout). Lactotrophs act on the breast, corticotrophs on adrenal cortex.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 6 of 26</span><span><b>Slides 20–22</b> · p. 7</span></div>
+  <h1>Simple endocrine reflexes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/020.jpg" alt=""><figcaption>s20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/021.jpg" alt=""><figcaption>s21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/022.jpg" alt=""><figcaption>s22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Simple endocrine reflex <small>s20</small></h2><ul><li>The <span class="k">endocrine cell</span> is the sensor in a simple endocrine reflex</li></ul><h2>PTH and calcium <small>s21</small></h2><ul><li>Steps:<ul><li>↓ plasma calcium (stimulus)</li><li>Endocrine tissue: <span class="k">parathyroid gland</span></li><li>PTH secretion</li><li>Targets: bone, kidney, (intestine)</li><li>↑ plasma calcium (response)</li></ul></li></ul><h2>Insulin and glucose <small>s22</small></h2><ul><li>Steps:<ul><li>↑ plasma glucose (stimulus)</li><li>Endocrine tissue: pancreatic <span class="k">β cells</span></li><li>Insulin secretion</li><li>Targets: <span class="k">almost all cells</span> (e.g. fat, muscle, liver)</li><li>↓ plasma glucose (response)</li></ul></li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tissue senses low plasma calcium, and what does it secrete? <span class="src">Check</span></li>
+      <li>Which cells sense a rise in plasma glucose? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Parathyroid gland; PTH.</p>
+    <p><b>2.</b> Pancreatic β cells, which secrete insulin.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 7 of 26</span><span><b>Slides 23–24</b> · p. 8</span></div>
+  <h1>One gland, several inputs: insulin secretion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/023.jpg" alt=""><figcaption>s23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/024.jpg" alt=""><figcaption>s24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Multiple pathways <small>s23</small></h2><ul><li>A response can be regulated through multiple pathways</li><li>Signals are integrated for the most optimal response</li></ul><h2>Pancreatic β cells <small>s24</small></h2><ul><li>Act as the endocrine <span class="k">integrating center</span> for the reflex pathways</li><li>Evaluate input signals from multiple sources when deciding whether to secrete insulin</li><li>↑ Blood glucose acts directly on the pancreas</li><li>A meal acts through a <span class="k">stretch receptor</span> in the digestive tract → sensory neuron → CNS → efferent neuron → pancreas</li><li>Glucose in the lumen acts through endocrine cells of the small intestine → <span class="k">GLP-1</span> (glucagon-like peptide-1) → pancreas</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cells act as the integrating center for the insulin reflex pathways? <span class="src">Check</span></li>
+      <li>Which hormone from small-intestine endocrine cells acts on the pancreas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Pancreatic β cells.</p>
+    <p><b>2.</b> GLP-1 (glucagon-like peptide-1).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 8 of 26</span><span><b>Slides 25–28</b> · p. 9</span></div>
+  <h1>Negative vs positive feedback, axis loops</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/025.jpg" alt=""><figcaption>s25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/026.jpg" alt=""><figcaption>s26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/027.jpg" alt=""><figcaption>s27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/028.jpg" alt=""><figcaption>s28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Types of feedback <small>s26–27</small></h2><ul><li>Negative feedback: the response <span class="k">counteracts the stimulus</span>, shutting off the response loop</li><li>Positive feedback: the response <span class="k">reinforces the stimulus</span>, sending the variable farther from the setpoint</li><li>In the PTH reflex, ↑ plasma calcium feeds back negatively to switch off PTH secretion</li></ul><h2>Axis feedback loops <small>s28</small></h2><ul><li>Each level (hypothalamus, anterior pituitary, endocrine gland) releases the next hormone toward the target tissue</li><li><span class="k">Long-loop</span> negative feedback: the endocrine gland's hormone inhibits the hypothalamus and the anterior pituitary</li><li><span class="k">Short-loop</span> negative feedback: the pituitary trophic hormone inhibits the hypothalamus</li><li>Example: CRH → ACTH → cortisol, and cortisol inhibits the hypothalamus and the anterior pituitary</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the followings is the result of complex feedback inhibition? <span class="src">AC61–70 · AC69</span>
+        <div class="opts"><span>A. Increased blood glucose level when growth hormone level is raised</span><span>B. Decreased plasma glucose level when insulin level is increased</span><span>C. Decreased thyroid releasing hormone (TRH) when thyroid hormone level increases</span><span>D. Decreased glucagon level when plasma glucose level increased</span><span>E. Decreased parathyroid hormone level when plasma calcium concentration is raised</span></div></li>
+      <li>Which of the following hormonal mechanisms best describes the negative feedback loop? <span class="src">AC79</span>
+        <div class="opts"><span>A. Hypocalcemia on PTH secretion</span><span>B. Hypoglycemia on GH secretion</span><span>C. Hyperglycemia on insulin secretion</span><span>D. Suckling effect on oxytocin secretion</span><span>E. Corticosteroids injection on ACTH secretion</span></div></li>
+      <li>ในสตรีวัยหมดประจำเดือน การควบคุมระดับ ฮอร์โมนใน Hypothalamic-pituitary axis จะเป็น อย่างไร <span class="gloss">(In a postmenopausal woman, how are hormones of the hypothalamic-pituitary axis regulated?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Estrogen, GnRH, FSH และ LH เพิ่มขึ้น</span><span>B. Estrogen, GnRH, FSH และ LH ลดลง</span><span>C. Estrogen ลดลง GnRH, FSH และ LH เพิ่มขึ้น</span><span>D. Estrogen และ GnRH ลดลง FSH และ LH เพิ่มขึ้น</span><span>E. Estrogen และ GnRH เพิ่มขึ้น FSH และ LH ลดลง</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Thyroid hormone feeds back on the hypothalamus (TRH), a long-loop negative feedback in an axis; the other options are single-gland reflexes. Recall note: the Thai versions place the same TRH option at D or E.</p>
+    <p><b>2. E</b> Corticosteroid suppresses ACTH: the end hormone inhibits its upstream stimulator, a negative feedback. Suckling raising oxytocin is positive feedback.</p>
+    <p><b>3. C</b> Falling estrogen removes negative feedback, so GnRH, FSH and LH rise (menopause itself is not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 9 of 26</span><span><b>Slides 29–30</b> · p. 10</span></div>
+  <h1>Positive feedback loops</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/029.jpg" alt=""><figcaption>s29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/030.jpg" alt=""><figcaption>s30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Oxytocin and labor <small>s29</small></h2><ul><li>A baby dropping lower in the uterus starts labor</li><li><span class="k">Cervical stretch</span> stimulates oxytocin release</li><li>Oxytocin causes uterine contractions</li><li>Contractions push the baby against the cervix, causing more stretch</li><li><span class="k">Delivery</span> stops the cycle</li></ul><h2>Pre-ovulation <small>s30</small></h2><ul><li>Late follicular phase: estradiol peaks, then <span class="k">LH</span> surges at ovulation</li><li>GnRH <span class="k">pulse generator</span> (tonic center) works under negative feedback</li><li>GnRH <span class="k">surge generator</span> (cyclic center) works under positive feedback</li><li>Ovarian inhibin feeds back negatively on the anterior pituitary</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the mechanism of mid-cycle LH surge? <span class="src">AC70</span>
+        <div class="opts"><span>A. Positive feedback of FSH on ovary</span><span>B. Negative feedback of FSH on ovary</span><span>C. Positive feedback of estrogen on anterior pituitary</span><span>D. Negative feedback of estrogen on anterior pituitary</span><span>E. Negative feedback of progesterone on hypothalamus</span></div></li>
+      <li>Which of the following is NOT true regarding Gonadotropins <span class="src">AC74</span>
+        <div class="opts"><span>A. FSH and LH are inhibited by inhibin.</span><span>B. Gonadotropins are secreted in a pulsatile manner.</span><span>C. Gonadotropins are released under the control of GnRH.</span><span>D. LH surge is caused by positive feedback of estrogen on anterior pituitary</span><span>E. Gonadtropin receptors are embedded in the surface of the target cell membrane.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Rising estradiol feeds back positively on the anterior pituitary and the hypothalamic GnRH surge generator, producing the mid-cycle LH surge.</p>
+    <p><b>2. A</b> Inhibin selectively inhibits FSH, not LH (not in the handout). Pulsatile GnRH, estrogen positive feedback and surface receptors are true.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 10 of 26</span><span><b>Slides 31–34</b> · p. 11</span></div>
+  <h1>Hypothalamus, pituitary lobes and their hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/031.jpg" alt=""><figcaption>s31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/032.jpg" alt=""><figcaption>s32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/033.jpg" alt=""><figcaption>s33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/034.jpg" alt=""><figcaption>s34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Hypothalamus <small>s31–32</small></h2><ul><li><span class="k">Neurohormones</span> are secreted into the blood by neurons in the hypothalamus</li><li>Functions: autonomic function, hormone production, emotional and behavioral pattern, eating and drinking, control of body temperature</li></ul><h2>Pituitary gland <small>s33</small></h2><ul><li>The “<span class="k">master gland</span>” has an anterior and a posterior lobe</li><li>Anterior: hormone-secreting <span class="k">epithelial cells</span>, connected to the hypothalamus through blood vessels</li><li>Posterior: <span class="k">unmyelinated secretory neurons</span>, connected to the hypothalamus through a nerve tract</li></ul><h2>Hormones of each lobe <small>s34</small></h2><ul><li>GHRH, TRH, CRH and GnRH (+) and dopamine and somatostatin (−) reach the anterior pituitary through the portal venous system</li><li>Anterior pituitary secretes GH, TSH, ACTH, LH, FSH and PRL, which are not neurohormones</li><li>Posterior pituitary releases oxytocin and ADH</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pituitary lobe is connected to the hypothalamus by a nerve tract? <span class="src">Check</span></li>
+      <li>Which two hypothalamic hormones inhibit the anterior pituitary? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The posterior lobe.</p>
+    <p><b>2.</b> Dopamine and somatostatin.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 11 of 26</span><span><b>Slides 35–36</b> · p. 12</span></div>
+  <h1>Neurohormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/035.jpg" alt=""><figcaption>s35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/036.jpg" alt=""><figcaption>s36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Hypothalamic and neurohypophysial <small>s35</small></h2><ul><li>Produced and released by neuroendocrine (neurosecretory) cells into the blood</li><li>Hypothalamic releasing hormones (hypophysiotropic):<ul><li><span class="k">TRH</span>, CRH, GHRH, somatostatin, GnRH</li></ul></li><li>Neurohypophysial hormones:<ul><li><span class="k">Oxytocin</span> and vasopressin</li></ul></li></ul><h2>Other neurohormones <small>s36</small></h2><ul><li>Adrenomedullary (chromaffin cells):<ul><li>Adrenaline, noradrenaline, dopamine</li></ul></li><li>Enteric:<ul><li>Enterochromaffin cells → <span class="k">serotonin</span></li><li>Enterochromaffin-like cells at stomach glands → <span class="k">histamine</span></li></ul></li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดไม่ใช่ neuroendocrine signaling <span class="gloss">(Which is not neuroendocrine signaling?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Somatostatin ยับยั้ง growth hormone</span><span>B. ACTH กระตุ้นการหลั่ง cortisol</span><span>C. Oxytocin กระตุ้น uterine contraction</span><span>D. TRH กระตุ้นการหลั่ง TSH</span><span>E. GnRH กระตุ้นการหลั่ง FSH</span></div></li>
+      <li>Which of the following is not a neuroendocrine hormonal signaling? <span class="src">AC74 · AC75</span>
+        <div class="opts"><span>A. CRH : ACTH</span><span>B. TSH : thyroxine</span><span>C. GHIH : thyrotropin secretion</span><span>D. SS : growth hormone</span><span>E. ADH : smooth muscle vasocontriction</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> ACTH is released by anterior pituitary endocrine cells, not neurons. Somatostatin, oxytocin, TRH and GnRH are neurohormones.</p>
+    <p><b>2. B</b> TSH is an anterior pituitary hormone, so TSH to thyroxine is not neuroendocrine; CRH, GHIH, SS and ADH are neurohormones. Recall note: the AC75 option set keys ACTH-cortisol (A, with E also marked); oxytocin is a neurohormone, so only A fits there.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 12 of 26</span><span><b>Slides 37–40</b> · p. 13</span></div>
+  <h1>Hormone synthesis by class</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/037.jpg" alt=""><figcaption>s37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/038.jpg" alt=""><figcaption>s38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/039.jpg" alt=""><figcaption>s39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/040.jpg" alt=""><figcaption>s40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Classes compared <small>s37</small></h2><ul><li>Peptide:<ul><li>Prohormone cleaved to activate; stored in vesicles (<span class="k">regulatory secretion</span>)</li><li>Polar and water-soluble; bind cell-membrane receptors, second messengers</li></ul></li><li>Steroid:<ul><li>Made from <span class="k">cholesterol</span>; released immediately (constitutive secretion)</li><li>Non-polar, need carrier proteins; intracellular receptors change gene expression</li></ul></li><li>Amino acid derivative:<ul><li>Made from tyrosine; storage varies</li><li>Adrenaline acts on membrane receptors; thyroid hormones act on nuclear receptors</li></ul></li></ul><h2>Peptide pathway <small>s38–40</small></h2><ul><li>Preprohormone → prohormone → hormone, packaged in the Golgi apparatus and stored in secretory vesicles</li><li>Secretion is Ca<sup>2+</sup>-linked</li><li>Steroids bind carrier proteins and then intracellular receptors</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which class is made from cholesterol and released immediately? <span class="src">Check</span></li>
+      <li>Name the steps from preprohormone to the stored hormone. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Steroid hormones (constitutive secretion).</p>
+    <p><b>2.</b> Preprohormone → prohormone (Golgi packaging) → hormone in secretory vesicles.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 13 of 26</span><span><b>Slides 41–44</b> · p. 14</span></div>
+  <h1>Receptor families and second messengers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/041.jpg" alt=""><figcaption>s41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/042.jpg" alt=""><figcaption>s42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/043.jpg" alt=""><figcaption>s43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/044.jpg" alt=""><figcaption>s44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Four receptor families <small>s41</small></h2><ul><li>Ligand-gated ion channel</li><li>G protein-coupled receptor</li><li>Nuclear hormone receptor</li><li>Receptor tyrosine kinase</li></ul><h2>G protein-coupled sequence <small>s42–43</small></h2><ul><li>Steps:<ul><li>Hormone (1st messenger) binds the membrane receptor</li><li><span class="k">G protein</span> is activated</li><li>It activates ⟨adenylyl cyclase⟩: ATP → cAMP (2nd messenger)</li><li>cAMP activates <span class="k">protein kinases</span>, which phosphorylate proteins</li></ul></li></ul><h2>Gs, Gq and Gi <small>s44</small></h2><ul><li><span class="k">Gs</span>: FSH/LH, TSH, ACTH → ⟨adenylyl cyclase⟩ → cAMP → PKA</li><li><span class="k">Gq</span>: GnRH, TRH, oxytocin, ADH → ⟨phospholipase C⟩ → DAG and IP<sub>3</sub></li><li><span class="k">Gi</span>: somatostatin, dopamine → inhibits ⟨adenylyl cyclase⟩ → ↓ cAMP</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the receptor type of TSH receptor? <span class="src">AC73</span>
+        <div class="opts"><span>A. Interferon receptor</span><span>B. G-coupling receptor</span><span>C. Intracellular receptor</span><span>D. Tyrosine kinase receptor</span><span>E. Serine/threonine kinase</span></div></li>
+      <li>Which of the following hormones requires cyclic AMP during the signaling transduction process? <span class="src">AC79</span>
+        <div class="opts"><span>A. ADH</span><span>B. ACTH</span><span>C. Growth hormone</span><span>D. Oxytocin</span><span>E. Prolactin</span></div></li>
+      <li>ACTH is a peptide hormone produced and secreted by the anterior pituitary gland. Its main function is to stimulate the adrenal cortex to produce and release cortisol, a critical hormone involved in stress response, metabolism, immune regulation, and blood pressure maintenance. Which of the following is the pathway of ACTH secretion from the cells in anterior pituitary gland? <span class="src">AC80</span>
+        <div class="opts"><span>1. Gq - activating phospholipase C activity</span><span>2. Gs - activating cAMP activity</span><span>3. Gi - inactivating cAMP activity</span><span>4. JAK/STAT - activating hormone response element (HRE)</span><span>5. Tyrosine kinase - activating PI3K/Akt pathway</span></div></li>
+      <li>Which is correct about TSH? <span class="src">AC61–70 · AC69</span>
+        <div class="opts"><span>A. Inhibit LATS</span><span>B. ลดการจับ iodide</span><span>C. Decrease proteolysis</span><span>D. Activate adenylyl cyclase</span><span>E. Increase TSH when high free thyroid</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> TSH acts through a G protein-coupled receptor (Gs), not a tyrosine kinase or intracellular receptor.</p>
+    <p><b>2. B</b> ACTH signals via Gs, raising cAMP. GH and prolactin use JAK/STAT; oxytocin uses Gq. ADH uses cAMP only at V2, Gq at V1.</p>
+    <p><b>3. 2</b> ACTH acts through Gs, activating adenylyl cyclase to raise cAMP.</p>
+    <p><b>4. D</b> TSH acts through Gs, activating adenylyl cyclase. High free thyroid hormone lowers TSH by negative feedback. Recall note: AC69 prints only option A, “Activate adenylate cyclase at cell membrane”, with no key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 14 of 26</span><span><b>Slides 45–48</b> · p. 15</span></div>
+  <h1>TSH receptor, kinases and the receptor table</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/045.jpg" alt=""><figcaption>s45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/046.jpg" alt=""><figcaption>s46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/047.jpg" alt=""><figcaption>s47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/048.jpg" alt=""><figcaption>s48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>TSH receptor <small>s45</small></h2><ul><li>TSH binds its receptor coupled to Gq and Gs</li><li>Gs → cAMP → PKA: ↑ iodide symporter, thyroglobulin, thyroid peroxidase</li><li>Gq → DAG, IP<sub>3</sub> → PKC, Ca<sup>2+</sup>: ↑ iodide efflux, H<sub>2</sub>O<sub>2</sub></li></ul><h2>Tyrosine kinase receptors <small>s46–47</small></h2><ul><li>Receptor tyrosine kinase: ligand binding → dimer → <span class="k">autophosphorylation</span> → relay proteins</li><li>{JAK/STAT}: ligand binds, receptor dimer activates ⟨JAK⟩, STAT is phosphorylated, a <span class="k">STAT dimer</span> enters the nucleus and changes gene expression</li></ul><h2>Receptor table <small>s48</small></h2><ul><li>Gs (↑ cAMP): FSH, LH, TSH, ACTH, hCG, MSH, glucagon, PTH, epinephrine (β), ADH (V<sub>2</sub>)</li><li>Gq (↑ IP<sub>3</sub>, DAG): GnRH, TRH, angiotensin II, ADH (V<sub>1</sub>), oxytocin, epinephrine (α1), histamine</li><li>Gi (↓ cAMP): somatostatin, dopamine, epinephrine/norepinephrine (α2)</li><li>Tyrosine kinase: <span class="k">insulin</span>, IGF-1, EGF, PDGF</li><li>JAK/STAT: <span class="k">GH</span>, prolactin, EPO, leptin</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 75-year-old diagnosed with polycythemia vera where bone marrow produces too many red blood cells. Which receptor is most likely to be involved with this disease? <span class="src">AC75 · AC78</span>
+        <div class="opts"><span>A. JAK-STAT involved receptor</span><span>B. Cytosolic receptor</span><span>C. Nuclear receptor</span><span>D. G-Protein Coupled Receptor</span><span>E. Receptor Tyrosine Kinase</span></div></li>
+      <li>Receptor for Prolactin induced signal transduction via ? <span class="src">AC77</span>
+        <div class="opts"><span>A. JAK</span><span>B. Smad</span><span>C. cAMP</span><span>D. Calcium-calmodulin</span></div></li>
+      <li>Growth hormone (GH) receptor primarily signals through which pathway? <span class="src">AC81</span>
+        <div class="opts"><span>A. Gpcr</span><span>B. Tyrosine kinase</span><span>C. Janus kinase</span><span>D. Nuclear receptor I</span><span>E. Nuclear receptor II</span></div></li>
+      <li>What is characteristics of IGF-1 receptor? <span class="src">AC81</span>
+        <div class="opts"><span>A. Cell surface receptor activating G protein</span><span>B. Cell surface receptor activating adenylyl cyclase</span><span>C. Cell surface receptor activating kinase enzyme</span><span>D. membrane-soluble interacting intracellular receptor</span><span>E. membrane-soluble interacting nuclear receptor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> EPO receptors signal through JAK/STAT, so a mutation there overproduces red cells. The JAK/STAT list is GH, prolactin, EPO and leptin. Recall note: AC75 lists JAK-STAT as D.</p>
+    <p><b>2. A</b> The prolactin receptor signals through JAK/STAT, not cAMP, Smad or calcium-calmodulin.</p>
+    <p><b>3. C</b> The GH receptor uses JAK/STAT. B tempts because insulin and IGF-1 receptors are receptor tyrosine kinases.</p>
+    <p><b>4. C</b> The IGF-1 receptor is a receptor tyrosine kinase: a cell-surface receptor with kinase activity, like insulin and EGF.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 15 of 26</span><span><b>Slides 50–51</b> · p. 16</span></div>
+  <h1>Posterior pituitary and ADH</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/050.jpg" alt=""><figcaption>s50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/051.jpg" alt=""><figcaption>s51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Posterior pituitary <small>s50</small></h2><ul><li>Neurosecretory neurons make the hormone, vesicles travel down the axon, and the posterior pituitary stores and <span class="k">releases into blood</span> ADH and oxytocin</li></ul><h2>ADH secretion <small>s51</small></h2><ul><li>Stimulated by ↑ <span class="k">serum osmolality</span> (osmoreceptor)</li><li>Stimulated by volume contraction (<span class="k">baroreceptor</span>) and by pain and nausea (limbic system)</li><li>Inhibited by cortisol (possibly ANP)</li></ul><h2>ADH actions <small>s51</small></h2><ul><li>↑ water permeability via <span class="k">AQP2</span> at principal cells of late distal tubules and collecting ducts, through the V<sub>2</sub> receptor</li><li>ANP antagonizes this effect</li><li>Constricts arterioles → ↑ BP, through the V<sub>1</sub> receptor</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What will increase ADH secretion? <span class="src">AC74</span>
+        <div class="opts"><span>A. Hypo</span><span>B. Hypertension</span><span>C. Hypovolemia</span><span>D. Hyperkalemia</span><span>E. Hypoacidemia b) Identify this structure ( arrow ) herring body</span></div></li>
+      <li>Vasopressin ไม่สามารถใช้รักษาผู้ป่วยซึ่งเป็น โรคอะไรได้ <span class="gloss">(Vasopressin cannot be used to treat which disease?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. DI</span><span>B. Hemophilia</span><span>C. Congestive heart failure</span><span>D. Von Wilebrand’s disease</span><span>E. Bleeding esophageal varice</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Volume contraction (baroreceptor) and high osmolality stimulate ADH, so hypovolemia raises it. The stray text in option E is part of the recalled wording.</p>
+    <p><b>2. C</b> Vasopressin treats DI, varices and bleeding disorders but raises preload and afterload in heart failure (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 16 of 26</span><span><b>Slides 52</b> · p. 17</span></div>
+  <h1>ADH disorders</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/052.jpg" alt=""><figcaption>s52</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>ADH disorders by cause</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  A["Pathophysiology of ADH/AVP"] --> B["ADH excess"]
+  A --> C["ADH deficiency"]
+  A --> D["Non-functioning ADH"]
+  B --> E["SIADH<br/>low urine flow, hyperosmotic urine<br/>hyponatremia"]
+  C --> F["Central DI<br/>polyuria, insipid urine<br/>polydipsia"]
+  D --> G["Nephrogenic DI<br/>polyuria, polydipsia<br/>normal ADH level"]
+  class E,F,G dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept"><h2>ADH excess: SIADH <small>s52</small></h2><ul><li>Tumors secreting AVP or AVP-like substances</li><li>↓ urine flow with hyperosmotic urine, and ↓ serum osmolality with <span class="k">hyponatremia</span></li></ul><h2>ADH deficiency: central DI <small>s52</small></h2><ul><li>Hypothalamic or pituitary lesions</li><li>Polyuria with hypoosmotic (insipid) urine, polydipsia and possibly <span class="k">hypernatremia</span></li></ul><h2>Non-functioning ADH: nephrogenic DI <small>s52</small></h2><ul><li>Defective renal tubules, <span class="k">resistance to ADH</span></li><li>Polyuria and polydipsia like central DI, but a normal ADH level</li></ul><div class="aid"><p>x.) not central DI: nephrogenic DI has a normal ADH level but resistant renal tubules.</p></div></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 35-year-old man presents with polydipsia, and polyuria. Lab shows decreased urine osmolarity and hyperosmolarity of blood. He has a history of pituitary surgery. What is the most likely diagnosis? <span class="src">AC76 · AC80</span>
+        <div class="opts"><span>1. Central diabetes insipidus</span><span>2. Nephrogenic diabetes insipidus</span><span>3. SIADH</span><span>4. Hyperaldosteronism</span><span>5. Adrenal crisis</span></div></li>
+      <li>A 30-year-old woman presents with complaints of frequent urination, excessive thirst, and headaches. She reports having to urinate every hour and drinking excessive amount of water. Laboratory test shows hypoosmolarity of urine. What might be the diagnosis of this patient? (Modified Question) <span class="src">AC78</span>
+        <div class="opts"><span>A. Central Diabetes Insipidus</span><span>B. Type 1 Diabetes Mellitus</span><span>C. Aldosterone-producing Adenoma</span><span>D. Cushing’s Syndrome</span><span>E. Syndrome of Inappropriate ADH</span></div></li>
+      <li>A patient has a history of head trauma and presents with high urine volume and low urine osmolality. Symptoms improve after administration of desmopressin (ADH analog). What is the underlying problem? <span class="src">AC81</span>
+        <div class="opts"><span>A. Decreased ADH synthesis</span><span>B. ADH resistance</span><span>C. Increased aldosterone</span><span>D. Increased ANP secretion</span><span>E. Renal tubular damage</span></div></li>
+      <li>มีอาการ Polyuria Polydipsia, low urine osmolarity, glucose 80 mg/dL มี normal kidney function ควรให้ยาอะไร? <span class="gloss">(Polyuria, polydipsia, low urine osmolarity, glucose 80 mg/dL, normal kidney function: which drug?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Desmopressin</span><span>B. Mesna</span><span>C. Tesamorelin</span><span>D. Octreotide</span><span>E. Oxytocin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Pituitary surgery lowers ADH: central DI gives polyuria, dilute urine and high plasma osmolality; SIADH would give concentrated urine. Recall note: AC76 lists central DI as B.</p>
+    <p><b>2. A</b> Polyuria, polydipsia and hypoosmolar urine fit central DI (ADH deficiency). SIADH gives concentrated urine; type 1 diabetes mellitus causes glucose-driven polyuria.</p>
+    <p><b>3. A</b> Response to desmopressin shows the kidney can respond to ADH, so the defect is low ADH synthesis after head trauma, not resistance.</p>
+    <p><b>4. A</b> Polyuria with dilute urine, normal glucose and normal kidneys indicates central DI, treated with the ADH analogue desmopressin (drug not named in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 16 of 26 (continued)</span><span><b>Slides 52</b> · p. 18</span></div>
+  <h1>ADH disorders (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case by ChatGPT) A 35-year-old man with a history of bipolar disorder presents to the clinic with complaints of excessive thirst and frequent urination. He has been on lithium therapy for the past 2 years. Laboratory findings reveal the following: Serum sodium: 152 mEq/L (high) Urine osmolarity: 90 mOsm/kg (low) Serum osmolarity: 415 mOsm/kg (high) GFR: 89 mL/min (low) What is the most probable diagnosis of this patient? <span class="src">AC79</span>
+        <div class="opts"><span>A. Syndrome of inappropriate antidiuretic hormone secretion</span><span>B. Central diabetes insipidus (Panhypopituitarism)</span><span>C. Nephrogenic diabetes insipidus</span><span>D. Psychogenic polydipsia</span><span>E. Dehydration</span></div></li>
+      <li>ชายอายุ 30 ปี ดื่มน้ำมาก และปัสสาวะบ่อยมา นาน 1 เดือน ผลการตรวจร่างกาย เป็นดังนี้ Serum Na+ = 147, Urine osmolarity = 200 Urine sp. gr. = 1.005, BP = 110/80 mmHg, no edema แพทย์ให้การรักษาด้วย vasopressin ทว่าผล การตรวจปัสสาวะหลังการรักษาไม่เปลี่ยนแปลง ข้อใด อธิบายพยาธิสภาพดังกล่าวได้ถูกต้อง <span class="gloss">(A 30-year-old man drinks and urinates a lot; urine is unchanged after vasopressin. Which explains this?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Osmotic diuresis</span><span>B. Antibody to ADH</span><span>C. Excess fluid intake</span><span>D. Impaired ADH secretion</span><span>E. Tubular insensitivity to ADH</span></div></li>
+      <li>ผู้ป่วย SIADH เมื่อได้รับการรักษาแล้ว urine volume และ urine specific gravity ควรเป็นอย่างไรตามลำดับ ? <span class="gloss">(After treatment of SIADH, how do urine volume and urine specific gravity change?)</span> <span class="src">AC77</span>
+        <div class="opts"><span>A. increase, increase</span><span>B. increase, decrease</span><span>C. decrease, increase</span><span>D. decrease, decrease</span></div></li>
+      <li>A 66-year-old man with a 50-pack-year history of cigarette smoking comes to the clinic complaining of chronic cough, dyspnea, and blood in his sputum. He says he has been feeling lethargic and has lost 18 kg (40 lb) over the past three months with no changes in diet or exercise. While awaiting x-ray of the chest, the patient suffers a seizure and is rushed to the emergency department of the nearest hospital. Laboratory studies show a serum sodium level of 120 mEq/dL. Which of the following is most likely to be elevated in this patient? [First Aid Q&amp;A USMLE step 1 3rd edition] <span class="src">AC69</span>
+        <div class="opts"><span>A. ACTH</span><span>B. ADH</span><span>C. Parathyroid hormone</span><span>D. Renin</span><span>E. Tumor necrosis factor-α</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Lithium causes ADH resistance, so nephrogenic DI: dilute urine, polydipsia, normal or high ADH. Central DI would respond to desmopressin.</p>
+    <p><b>2. E</b> No response to vasopressin means the tubules are insensitive to ADH (nephrogenic DI); central DI would respond.</p>
+    <p><b>3. B</b> Treating SIADH restores water excretion: urine volume increases and urine becomes less concentrated (lower specific gravity).</p>
+    <p><b>4. B</b> A tumor secreting AVP (small-cell lung cancer) causes SIADH: high ADH with hyponatremia and seizure. The AC69 file has no key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 16 of 26 (continued)</span><span><b>Slides 52</b> · p. 19</span></div>
+  <h1>ADH disorders (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40-year-old woman is diagnosed with necrosis of posterior pituitary. Which of the following condition is most likely to occur from this lesion. <span class="src">AC70 · AC74</span>
+        <div class="opts"><span>A. Amenorrhea</span><span>B. Hypoglycemia</span><span>C. Hypernatremia</span><span>D. Heat Intolerance</span><span>E. Hypothyroidism (จำไม่ได้)</span></div></li>
+      <li>Posterior pituitary necrosis ไม่เกิดอะไร <span class="gloss">(Which does not occur in posterior pituitary necrosis?)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. Amenorrhea</span><span>B. Hyperkalemia</span><span>C. Hypernatremia</span><span>D. Cold intolerance</span></div></li>
+      <li>Lack of the hormone in supraoptic nuclei would result in which of the following? <span class="gloss">(Lack of the hormone made in the supraoptic nuclei causes which condition?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Amenorrhea</span><span>B. Agalactorrhea</span><span>C. Salt retention</span><span>D. Diabetes mellitus</span><span>E. Diabetes insipidus</span></div></li>
+      <li>หนูทดลองตัวหนึ่ง โดนตัด supraoptic tract จะพบอาการ ใดต่อไปนี้ <span class="gloss">(A rat has its supraoptic tract cut; which finding appears?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Anovulation</span><span>B. decreased spermatogenesis</span><span>C. Trophic effect on lactotroph</span><span>D. Uterine contraction</span><span>E. Hypernatremia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Loss of posterior pituitary ADH causes diabetes insipidus: water loss and hypernatremia. The other options need anterior pituitary or other glands. Recall note: the AC70 version lists hypernatremia as C with different distractors.</p>
+    <p><b>2. B</b> Answer uncertain: no key. Posterior loss gives only hypernatremia; A and D need anterior loss. Hyperkalemia is not a pituitary-loss feature (not in the handout).</p>
+    <p><b>3. E</b> Supraoptic neurons make ADH; lacking it gives diabetes insipidus. Amenorrhea and agalactorrhea are not ADH effects.</p>
+    <p><b>4. E</b> Cutting the supraoptic tract stops ADH reaching the posterior pituitary, so water is lost and sodium rises (hypernatremia). Recall note: the English AC72 version asks which process is impaired, keyed B salt retention.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 17 of 26</span><span><b>Slides 53</b> · p. 20</span></div>
+  <h1>Oxytocin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/053.jpg" alt=""><figcaption>s53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Regulation <small>s53</small></h2><ul><li>Suckling (<span class="k">nipple stimulation</span>)</li><li>Cervical dilation and vaginal distension during delivery</li><li>Sexual orgasm</li></ul><h2>Actions <small>s53</small></h2><ul><li><span class="k">Milk ejection</span> during breastfeeding (milk let-down reflex)</li><li><span class="k">Uterine contractions</span> during labor and delivery</li><li>Possibly the love hormone</li><li>Clinical conditions from low or high oxytocin are relatively rare</li></ul><div class="aid"><p>x.) not prolactin, which drives milk production ({lactogenesis}); oxytocin ejects the milk.</p></div></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following occurs after nipple stimulation in latent phase of pregnancy? <span class="src">AC80</span>
+        <div class="opts"><span>1. Prolactin causes uterine contraction</span><span>2. Oxytocin induces pain in the low abdominal region</span><span>3. Oxytocin causes milk ejection</span><span>4. Prolactin increases milk production</span><span>5. Breast engorgement caused by decreased dopaminergic inhibition from hypothalamus</span></div></li>
+      <li>Which of the following is not true regarding to oxytocin? <span class="src">AC72 · AC73 · AC74</span>
+        <div class="opts"><span>A. It stimulates milk ejection.</span><span>B. Its release is inhibited by stress.</span><span>C. It is secreted from posterior pituitary.</span><span>D. It is secreted via neuroendocrine secretion.</span><span>E. It’s mainly secreted by supraoptic nuclei.</span></div></li>
+      <li>กรณีใดควรให้ oxytocin มากที่สุด <span class="gloss">(In which situation should oxytocin be given most?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. ครรภ์ปกติ</span><span>B. ครรภ์เป็นพิษ</span><span>C. Fetal distress</span><span>D. เจ็บครรภ์ก่อนกำหนด</span><span>E. Proportion หัวกับช่องคลอด</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 2</b> Answer uncertain. Nipple stimulation releases oxytocin, which contracts the uterus (lower abdominal pain in labor) and ejects milk, so 3 is also defensible. Recall note: the short key says 2; the long key says 2, 3.</p>
+    <p><b>2. E</b> Oxytocin is mainly made in the paraventricular nucleus; ADH mainly in the supraoptic nucleus (not in the handout). The other statements are true. Recall note: AC72 keys A (milk production is prolactin's) and AC73 keys B (stress inhibits oxytocin).</p>
+    <p><b>3. B</b> Oxytocin contracts the uterus, so it is used to induce labor, e.g. in pre-eclampsia (not in the handout); fetal distress is a contraindication. Recall note: the key marks B with a question mark.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 18 of 26</span><span><b>Slides 54–55</b> · p. 21</span></div>
+  <h1>Anterior pituitary and its blood supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/054.jpg" alt=""><figcaption>s54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/055.jpg" alt=""><figcaption>s55</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Anterior pituitary <small>s54</small></h2><ul><li>Secretes 6 hormones; 5 are tropic (<span class="k">regulating another endocrine gland</span>): GH, TSH, ACTH, FSH, LH</li><li>Prolactin is the non-tropic one (“mammotropin” is struck out)</li><li>Non-tropic hormones directly stimulate target cells</li><li>Trophic hormones affect growth of target tissues (hypertrophy); the terms were traditionally interchangeable</li></ul><h2>Hypothalamic link <small>s55</small></h2><ul><li>Hypothalamic neurons release trophic neurohormones into capillaries of the <span class="k">portal system</span></li><li>Portal veins carry them directly to the anterior pituitary, acting on endocrine cells</li><li>Endocrine cells release peptide hormones into a second capillary set</li><li>Targets: prolactin → mammary glands; GH → musculoskeletal system; TSH → thyroid; ACTH → adrenal cortex; LH and FSH → gonads</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Some choices by ChatGPT) Which neurohormone has trophic activity? <span class="src">AC79</span>
+        <div class="opts"><span>A. Oxytocin</span><span>B. Dopamine</span><span>C. Vasopressin</span><span>D. Cortisol</span><span>E. CRH</span></div></li>
+      <li>Which of the following hormones is considered a tropic hormone? <span class="src">AC79</span>
+        <div class="opts"><span>A. Prolactin</span><span>B. Oxytocin</span><span>C. GH</span><span>D. ADH</span><span>E. CRH</span></div></li>
+      <li>Why can the hypothalamic hormone act effectively on the anterior pituitary gland, although it has a low serum hormone level? <span class="src">AC80</span>
+        <div class="opts"><span>1. It has the hypothalamo-hypophyseal portal system</span><span>2. It contains receptors with high affinity in anterior pituitary gland</span><span>3. Hypothalamic hormone has increased effectiveness in brain</span><span>4. Hypothalamic neuron extended directly into anterior pituitary gland</span><span>5. Hypothalamic neuron has inhibitory feedback via somatostatin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> CRH controls ACTH release, so it regulates another endocrine gland. Oxytocin and vasopressin act on tissues; cortisol is an end hormone.</p>
+    <p><b>2. C</b> GH is listed among the tropic anterior pituitary hormones; oxytocin and ADH are posterior; CRH is hypothalamic. Recall note: the long key says C, E??</p>
+    <p><b>3. 1</b> Releasing hormones travel in the hypothalamo-hypophyseal portal system straight to the anterior pituitary, so tiny amounts act there.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 19 of 26</span><span><b>Slides 56–58</b> · p. 22</span></div>
+  <h1>Releasing and inhibiting hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/056.jpg" alt=""><figcaption>s56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/057.jpg" alt=""><figcaption>s57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/058.jpg" alt=""><figcaption>s58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Hypothalamic control <small>s56</small></h2><ul><li>Releasing hormones (-RH) and inhibiting hormones (-IH) influence the anterior pituitary</li><li>Pairs:<ul><li>Prolactin: inhibited by <span class="k">PIF</span> (e.g. dopamine)</li><li>GH: GHRH releases, <span class="k">somatostatin</span> (SST, GHIH, SRIF) inhibits</li><li>TSH: TRH</li><li>ACTH: CRH</li><li>FSH and LH: GnRH</li></ul></li></ul><h2>Cross-links <small>s57</small></h2><ul><li>TRH also acts as a releasing hormone for prolactin</li><li>Somatostatin is marked as a possible inhibitor of prolactin, TSH and ACTH</li><li>Prolactin is marked against the gonadotropins</li></ul><h2>Axes <small>s58</small></h2><ul><li>Named axes: HPT, HPA and HPG</li><li>IGFs from the liver act on many tissues; prolactin acts on breast</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hypothalamic hormone releases ACTH and which one inhibits GH? <span class="src">Check</span></li>
+      <li>What does PIF stand for, and which hormone is an example? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> CRH releases ACTH; somatostatin (GHIH) inhibits GH.</p>
+    <p><b>2.</b> Prolactin-inhibiting factor; dopamine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 20 of 26</span><span><b>Slides 59–60</b> · p. 23</span></div>
+  <h1>Prolactin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/059.jpg" alt=""><figcaption>s59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/060.jpg" alt=""><figcaption>s60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Regulation <small>s59</small></h2><ul><li>Stimulated by <span class="k">suckling</span>, TRH and pregnancy (estrogen)</li><li>Inhibited by dopamine (<span class="k">tonic inhibition</span>, D2 receptor), somatostatin and prolactin itself (negative feedback through dopamine)</li></ul><h2>Actions <small>s59</small></h2><ul><li>Milk production ({lactogenesis})</li><li>Breast development, synergistic with estrogens</li><li><span class="k">GnRH inhibition</span></li></ul><h2>Excess and deficiency <small>s60</small></h2><ul><li>Hyperprolactinemia causes:<ul><li><span class="k">Prolactinoma</span></li><li>Hypothalamic destruction or pituitary stalk compression (loss of inhibitory dopamine)</li><li>Medication: domperidone (D2 antagonist)</li></ul></li><li>Signs: <span class="k">galactorrhea</span>, amenorrhea, ↓ libido</li><li>Deficiency (pituitary destruction): agalactorrhea, failure to lactate</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 45-year-old man presented with headache, double vision, galactorrhea. Diagnosis is confirmed as prolactinoma. Which substance inhibits the secretion of prolactin? <span class="src">AC61–70 · AC72</span>
+        <div class="opts"><span>A. TSH</span><span>B. TRH</span><span>C. PGF-2-α</span><span>D. Dopamine</span><span>E. Substance P</span></div></li>
+      <li>Bromocriptine acts by inhibiting the function of which hormone? (Editor’s hint: Bromocriptine is a dopamine agonist) <span class="src">AC79</span>
+        <div class="opts"><span>A. Insulin</span><span>B. IGF-1</span><span>C. Growth hormone</span><span>D. Somatostatin</span><span>E. Prolactin</span></div></li>
+      <li>A patient presents with galactorrhea and is diagnosed with prolactinoma. She is prescribed a drug that activates a Gi protein pathway to reduce prolactin secretion. Which of the following is the most appropriate treatment? <span class="src">AC81</span>
+        <div class="opts"><span>A. Somatostatin agonist</span><span>B. Dopamine agonist</span><span>C. GnRH agonist</span><span>D. TRH agonist</span><span>E. CRH agonist</span></div></li>
+      <li>A man who has galactorrhea is found to have a prolactinoma. His physician treats him with bromocriptine, which eliminates the galactorrhea. The basis for the therapeutic action of bromocriptine is that is it…….? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Enhances the action of prolactin on the breast</span><span>B. Inhibits prolactin release from the hypothalamus</span><span>C. Antagonizes the action of prolaction on the breast</span><span>D. Inhibits prolactin release from the anterior pituitary gland</span><span>E. Enhances the action of dopamine on the anterior pituitary gland</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Dopamine from the hypothalamus tonically inhibits lactotrophs via D2 receptors. TRH stimulates prolactin; TSH is not an inhibitor.</p>
+    <p><b>2. E</b> Bromocriptine is a dopamine agonist, so it mimics the tonic inhibition of lactotrophs (D2, Gi) and lowers prolactin.</p>
+    <p><b>3. B</b> Dopamine is prolactin's tonic Gi-coupled (D2) inhibitor. Somatostatin also inhibits it, but dopamine agonists are the usual prolactinoma drug (not in the handout).</p>
+    <p><b>4. D</b> Bromocriptine mimics dopamine on the lactotrophs of the anterior pituitary, inhibiting prolactin release there; it does not act on the breast or hypothalamus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 20 of 26 (continued)</span><span><b>Slides 59–60</b> · p. 24</span></div>
+  <h1>Prolactin (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has low free thyroxine (T4), elevated TSH, and mildly elevated prolactin. Which hypothalamic hormone is most likely increased? <span class="src">AC81</span>
+        <div class="opts"><span>A. Thyrotropin-releasing hormone</span><span>B. Somatotropin-releasing hormone</span><span>C. Dopamine</span><span>D. Corticotropin releasing hormon</span><span>E. Gonadotropin-releasing hormone</span></div></li>
+      <li>ฉีดสารต้าน PIF จะเกิดผลอะไรต่อระบบสืบพันธุ์ <span class="gloss">(Injecting an anti-PIF substance affects the reproductive system how?)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. Increase libido</span><span>B. inability to lactation</span><span>C. inhibit ovulation</span></div></li>
+      <li>Dopamine antagonist ทำให้เป็นอะไร <span class="gloss">(Dopamine antagonist causes what?)</span> <span class="src">AC70 · AC73</span>
+        <div class="opts"><span>A. Anovulation</span><span>B. Increase libido</span><span>C. Inhibit lacting</span><span>E. Development of ovarian follicle</span></div></li>
+      <li>A 30-year-old woman presents with amenorrhea, headache and milky discharge from her breasts. On physical examination she is afebrile and normotensive. Her urinary pregnancy test is negative. Which of the following laboratory test findings is most likely present in this woman? <span class="src">AC75</span>
+        <div class="opts"><span>A. Hyperprolactinemia</span><span>B. Decreased serum cortisol</span><span>C. Increased serum gonadotropins</span><span>D. Abnormal glucose tolerance test</span><span>E. Lack of growth hormone suppression</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Low T4 removes negative feedback, so TRH rises; TRH drives TSH and also stimulates prolactin, explaining the mild hyperprolactinemia.</p>
+    <p><b>2. C</b> Blocking PIF (dopamine) raises prolactin, which inhibits GnRH, so ovulation is inhibited; lactation would rise. The AC69 file has no key.</p>
+    <p><b>3. A</b> A dopamine antagonist raises prolactin, which inhibits GnRH and so ovulation (anovulation). Libido falls and lactation rises. Recall note: the recalled options have no D.</p>
+    <p><b>4. A</b> Amenorrhea with milky discharge and a negative pregnancy test is hyperprolactinemia from a prolactinoma.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 20 of 26 (continued)</span><span><b>Slides 59–60</b> · p. 25</span></div>
+  <h1>Prolactin (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อะไรไม่ใช่ chief complain ในผู้ป่วย Macroprolactinoma? <span class="gloss">(What is not a chief complaint in macroprolactinoma?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Rapid weight gain</span><span>B. Galactorrhea (in men and non-breastfeeding women)</span><span>C. Amenorrhea (in women)</span><span>D. Erectile dysfunction (in men)</span><span>E. Gradual vision loss</span></div></li>
+      <li>A 23-year-old medical student presents to an obstetrician due to lack of menstrual bleeding for over 3 months. She also complains about having a discharge out of her mammary glands despite not doing anything related. Laboratory investigation reveals hyperprolactinemia. What might be a probable cause of her conditions? <span class="src">AC79</span>
+        <div class="opts"><span>A. Concurrent dopamine treatment</span><span>B. GH secretagogue usage</span><span>C. Non-functioning pituitary macroadenoma</span><span>D. Hypogonadotropic hypogonadism</span><span>E. Underlying secondary hypothyroidism</span></div></li>
+      <li>A 25-year-old patient developed persistent amenorrhea, galactorrhea, and fatigue. Blood tests revealed elevated serum prolactin levels, despite no evidence of a prolactin- secreting tumor on imaging. Further examination shows that the pituitary stalk had been destroyed. What is the etiology of elevated levels of prolactin? <span class="src">AC80</span>
+        <div class="opts"><span>1. Increase dopamine secretion</span><span>2. Loss of gonadotropin inhibition</span><span>3. Loss of dopaminergic inhibition</span><span>4. Hypertrophy of anterior pituitary gland</span><span>5. Loss of inhibition from TSH</span></div></li>
+      <li>35 year old man headache มีปัญหาการมองเห็น ไม่ มีอารมณ์ทางเพศ MRI found pituitary tumor have high prolactin ควรให้ยาอะไร <span class="src">AC69 · AC71 · AC73</span>
+        <div class="opts"><span>A. TSH analog</span><span>B. GnRH agonist</span><span>C. Dopamine agonist</span><span>D. Somatostatin analog</span><span>E. PRL antagonist</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Prolactinoma gives galactorrhea, amenorrhea and ↓ libido (erectile dysfunction); rapid weight gain is not listed. Recall note: the key reads “A?”.</p>
+    <p><b>2. C</b> Stalk compression by a macroadenoma removes inhibitory dopamine, raising prolactin. Concurrent dopamine would lower prolactin. Recall note: both keys say B (GH secretagogue usage), which the lecture does not support.</p>
+    <p><b>3. 3</b> Pituitary stalk destruction cuts off hypothalamic dopamine, the tonic inhibitor, so prolactin rises.</p>
+    <p><b>4. C</b> High prolactin from a pituitary tumor is treated with a dopamine agonist, which mimics the inhibitory dopamine on lactotrophs. Recall note: the AC69 version lists dopamine agonist as A; AC71 words it “activate dopamine receptor” (C).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 20 of 26 (continued)</span><span><b>Slides 59–60</b> · p. 26</span></div>
+  <h1>Prolactin (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยคนหนึ่งอายุ 30 ปี มาพบแพทย์ด้วยปัญหา การมีบุตรยาก ผลการวินิจฉัยพบว่าเป็น hyperprolactinemia แพทย์ควรให้การรักษาด้วยยาใด <span class="gloss">(A 30-year-old woman with infertility has hyperprolactinemia; which drug?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Levodopa</span><span>B. Bromegon®</span><span>C. Somatotrem</span><span>D. Somatostatin</span><span>E. Cryptoheptadine</span></div></li>
+      <li>ผู้ป่วยเพศชายมี prolactin สูงในกระแสเลือด อะไรเป็น side effect ของยารักษาผู้ป่วยนี้ <span class="gloss">(A man has high prolactin; what is a side effect of the treatment?)</span> <span class="src">AC70 · AC72</span>
+        <div class="opts"><span>A. nausea</span><span>B. hyperglycemia</span><span>C. lipodystrophy</span><span>D. slipped epiphysis</span><span>E. worsen vision acuity</span></div></li>
+      <li>Which hormone does not decrease when has a pituitary stalk transection? <span class="src">AC71 · AC77</span>
+        <div class="opts"><span>A. ACTH</span><span>B. PRL</span><span>C. GH</span><span>D. ADH</span><span>E. TSH</span></div></li>
+      <li>A child was in a motorcycle accident. MRI scan showed transection of the pituitary stalk. Which is the most unlikely consequence of his pathology? <span class="src">AC70</span>
+        <div class="opts"><span>A. Dwarfism</span><span>B. Hypothyroidism</span><span>C. Diabetes insipidus</span><span>D. Precocious puberty</span><span>E. Adrenocortical insufficiency</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The keyed drug is a dopamine agonist (bromocriptine type), which suppresses prolactin and restores fertility (not in the handout).</p>
+    <p><b>2. A</b> Hyperprolactinemia is treated with dopamine agonists, whose common side effect is nausea (not in the handout). Recall note: the AC70 version lists nausea as D.</p>
+    <p><b>3. B</b> Prolactin rises after stalk transection (dopamine inhibition lost); TSH, ACTH and GH fall for lack of releasing hormones. Recall note: the AC71 version lists PRL as D.</p>
+    <p><b>4. D</b> Stalk transection lowers GH, TSH and ACTH (dwarfism, hypothyroidism, adrenal insufficiency). Precocious puberty needs more gonadotropin, so it is unlikely. Recall note: the MDCU70 key picks C, diabetes insipidus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 21 of 26</span><span><b>Slides 61–62</b> · p. 27</span></div>
+  <h1>GH and IGF-1: regulation, actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/061.jpg" alt=""><figcaption>s61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/062.jpg" alt=""><figcaption>s62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Regulation of GH <small>s61</small></h2><ul><li>Stimulated by <span class="k">GHRH</span>, hypoglycemia, stress (GC), sleep (first half), exercise and acyl-ghrelin</li><li>Inhibited by <span class="k">somatostatin (GHIH)</span>, IGF (negative feedback through somatostatin) and obesity (FFA?)</li></ul><h2>Mechanism <small>s61–62</small></h2><ul><li>Direct effects of GH on target tissues</li><li>Indirect effects through IGF (somatomedins) <span class="k">produced by the liver</span></li></ul><h2>Actions of GH <small>s62</small></h2><ul><li>Bone: ↑ growth in bone length</li><li>Adipose: ↓ glucose uptake, ↑ {lipolysis}</li><li>Liver: ↑ {gluconeogenesis}, ↑ IGF production</li><li>Muscle: ↓ glucose uptake, ↑ protein synthesis (<span class="k">diabetogenic effects</span>)</li></ul><h2>Actions of IGF-1 <small>s62</small></h2><ul><li>Bone: ↑ growth in bone length; cartilage: ↑ linear growth (pubertal spurt)</li><li>Muscle: ↑ growth and protein synthesis</li><li>↑ protein synthesis in most organs (<span class="k">organomegaly</span>)</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Growth hormone is essential to normal human growth and development, and its secretion is tightly regulated via a feedback control system involving the hypothalamus, the pituitary gland, and the peripheral tissues. Which of the following is a stimulus for the secretion of growth hormone? <span class="src">AC61–70 · AC69</span>
+        <div class="opts"><span>A. Obesity</span><span>B. Pregnancy</span><span>C. Hypoglycemia</span><span>D. Somatomedin excess</span><span>E. Somatostatin therapy</span></div></li>
+      <li>(Modified by ChatGPT) Which of the following conditions is a physiological stimulus that directly increases growth hormone (GH) release? <span class="src">AC79</span>
+        <div class="opts"><span>A. Exercise</span><span>B. Hyperglycemia</span><span>C. REM sleep</span><span>D. Obesity</span><span>E. Pregnancy</span></div></li>
+      <li>Which one is correct? <span class="src">AC77</span>
+        <div class="opts"><span>A. Stress can inhibits CRH-ACTH-cortisol axis</span><span>B. Hyperglycemia can inhibits GHRH-GH-IGF-1 axis</span><span>C. Increasing of Estrogen can inhibits GnRH-FSH/LH-estrogen axis</span><span>D. Sleeping can inhibits PRH-PRL axis</span></div></li>
+      <li>How does hyperglycemia affect growth hormone? <span class="src">AC78</span>
+        <div class="opts"><span>A. Induces IGF-1 to increase production of somatostatin</span><span>B. Causes anterior pituitary gland to excessively produce GH</span><span>C. Causes hypothalamus to excessively produce GH</span><span>D. Induces GLP-1 to increase production of somatostatin</span><span>E. No effect on GH</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Hypoglycemia stimulates GH. Obesity, somatomedin (IGF) excess and somatostatin inhibit it; pregnancy is not listed. Recall note: the AC69 version (with aging) lists hypoglycemia as E.</p>
+    <p><b>2. A</b> Exercise is a listed GH stimulus. Sleep stimulates GH only in its first half, and obesity inhibits it.</p>
+    <p><b>3. B</b> Hypoglycemia stimulates GH, so hyperglycemia suppresses the GHRH-GH-IGF-1 axis (inferred). Stress and sleep stimulate their axes.</p>
+    <p><b>4. A</b> IGF-1 feeds back through somatostatin to inhibit GH. Hyperglycemia itself is not on the slides; hypoglycemia stimulates GH. Recall note: the key is doubtful.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 21 of 26 (continued)</span><span><b>Slides 61–62</b> · p. 28</span></div>
+  <h1>GH and IGF-1: regulation, actions (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the target organ of Somatotropin which secretes somatomedin? <span class="src">AC73 · AC78</span>
+        <div class="opts"><span>A. Liver</span><span>B. Muscle</span><span>C. Pituitary gland</span><span>D. Heart</span><span>E. Hypothalamus</span></div></li>
+      <li>Hypoglycemia would inhibit which of the following hormones? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. GH</span><span>B. PRL</span><span>C. TSH</span><span>D. ADH</span><span>E. ACTH</span></div></li>
+      <li>A 10-year-old boy is very small for his age. He starts treatment with growth hormone. Which of these metabolic changes is most likely to be observed? <span class="src">AC75</span>
+        <div class="opts"><span>A. Inhibition of proteolysis</span><span>B. Inhibition of glycogenolysis</span><span>C. Increased glycolysis</span><span>D. Decreased gluconeogenesis</span><span>E. Inhibition of adipocyte lipolysis</span></div></li>
+      <li>Which one is supposed to be found in a patient who lacks growth hormone after receiving proper treatment? <span class="src">AC77</span>
+        <div class="opts"><span>A. Decrease BMR</span><span>B. Increase insulin sensitivity</span><span>C. Positive nitrogen phosphate balance</span><span>D. Decrease lean muscle</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> GH acts on the liver, which produces IGF (somatomedins) for its indirect effects.</p>
+    <p><b>2. C</b> Hypoglycemia stimulates GH; severe stress (GC) inhibits TSH. The key is C; the glucose-TSH link is not otherwise stated.</p>
+    <p><b>3. A</b> GH raises protein synthesis (anti-proteolysis), gluconeogenesis and lipolysis and lowers glucose uptake; B to E contradict this.</p>
+    <p><b>4. C</b> GH replacement raises muscle protein synthesis, giving positive nitrogen balance; it lowers insulin sensitivity (diabetogenic).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 21 of 26 (continued)</span><span><b>Slides 61–62</b> · p. 29</span></div>
+  <h1>GH and IGF-1: regulation, actions (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เป็นเนื้องอก somatotroph จะพบอะไร <span class="gloss">(A somatotroph tumor causes what finding?)</span> <span class="src">AC69 · AC70</span>
+        <div class="opts"><span>A. Ketogenesis</span><span>B. Negative nitrogen</span><span>C. Increase glycolysis</span><span>D. Increase glucose uptake</span><span>E. Decrease gluconeogenesis</span></div></li>
+      <li>A patient presented with somatotrophic adenoma would have these conditions EXCEPT? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Ketogenesis</span><span>B. Decreased glycolysis</span><span>C. Negative nitrogen balance</span><span>D. Decreased glucose uptake</span><span>E. Increased gluconeogenesis</span></div></li>
+      <li>ชายคนหนึ่งมีเนื้องอกที่ต่อมใต้สมอง หลังผ่าตัด ยังมี Somatotrope เป็นจำนวนมาก จะมีผลอย่างไร ตามมา <span class="gloss">(After tumor surgery many somatotropes remain; what follows?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Lipolysis ลดลง</span><span>B. Glycolysis เพิ่มขึ้น</span><span>C. Basal metabolic rate เพิ่มขึ้น</span><span>D. กรดอะมิโนถูกนำไปสร้างเป็นโปรตีนน้อยลง</span><span>E. กลีเซอรอลถูกเปลี่ยนเป้นไตรกลีเซอไรด์น้อยลง</span></div></li>
+      <li>ผู้ป่วยเป็นไรซักอย่าง หมอให้ Growth Homone ทาง IV เกิดอะไรขึ้น <span class="gloss">(GH is given IV; what happens?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. เพิ่ม Glycolysis</span><span>B. ketogenesis</span><span>C. IGF1 เพิ่ม</span><span>D. Negative nitrogen balance</span><span>E. ยับยั้ง Gluconeogenesis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> GH excess raises lipolysis, feeding ketogenesis (not named in the handout), and lowers glucose uptake.</p>
+    <p><b>2. C</b> GH builds protein (positive nitrogen balance), so negative balance does not occur; glucose uptake falls and gluconeogenesis rises.</p>
+    <p><b>3. E</b> GH raises lipolysis, so less glycerol becomes triglyceride. Glycolysis falls and protein synthesis rises.</p>
+    <p><b>4. C</b> GH acts on the liver to raise IGF production. Glycolysis falls, protein balance is positive and gluconeogenesis rises.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 21 of 26 (continued)</span><span><b>Slides 61–62</b> · p. 30</span></div>
+  <h1>GH and IGF-1: regulation, actions (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Substance X binds to the growth hormone receptor and blocks its actions. Which of the following is most likely to occur in an adult receiving this substance. <span class="src">AC72 · AC73</span>
+        <div class="opts"><span>A. A decrease in longitudinal growth</span><span>B. A decrease in fat deposition</span><span>C. An increase in plasma IGF-1 hormone</span><span>D. An increase in plasma glucose level</span><span>E. A decrease in somatostatin 8</span></div></li>
+      <li>In a patient with a mutation of the IGF-1 receptor, which of the following is LEAST likely to be found? <span class="src">AC81</span>
+        <div class="opts"><span>A. 1. Hepatosplenomegaly</span><span>B. 2. Increased peak GH on provocative test?</span><span>C. 3. Hyperglycemia</span><span>D. 4. Short stature</span><span>E. 5. Growth failure despite normal GH levels</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Blocking GH receptors lowers IGF-1 and GH feedback, which normally stimulates somatostatin, so somatostatin falls. Adult growth is complete. Recall note: the annotator rewrites B as “increase” and C as “decrease”.</p>
+    <p><b>2. A</b> IGF-1 receptor loss gives growth failure with normal or high GH and hyperglycemia; hepatosplenomegaly is a GH-excess feature, so least likely.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 22 of 26</span><span><b>Slides 63–64</b> · p. 31</span></div>
+  <h1>GH excess and deficiency</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/063.jpg" alt=""><figcaption>s63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/064.jpg" alt=""><figcaption>s64</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>GH excess <small>s63</small></h2><ul><li><span class="k">Gigantism</span>: GH excess since childhood</li><li><span class="k">Acromegaly</span>: GH excess in adulthood</li></ul><h2>GH deficiency <small>s64</small></h2><ul><li><span class="k">Pituitary dwarfism</span></li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(Case by ChatGPT) A 47-year-old man presents to the clinic with complaints of increasing shoe and glove sizes over the past 2 years. He also reports frequent headaches, excessive sweating, and joint pain. His wife has noticed a change in his facial appearance, describing it as "more coarse" lately. On physical examination, he has prominent brow ridges, an enlarged jaw, and enlarged hands and feet. What shouldn’t be the pathophysiologic mechanism behind the underlying conditions of this patient? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased gluconeogenesis in liver</span><span>B. Increased lipolysis in adipose tissue</span><span>C. Increased protein synthesis in muscle</span><span>D. Increased glucose uptake in muscle</span><span>E. Closure of epiphyseal plate leading to horizontal bone growth</span></div></li>
+      <li>Acromegaly and chronic hypercortisolism causes similar symptoms to Cushing’s. Which of the symptoms are similar as mentioned? <span class="src">AC80</span>
+        <div class="opts"><span>1. Purplish striae</span><span>2. Moon face</span><span>3. Buffalo hump</span><span>4. Acanthosis nigricans</span><span>5. Hirsutism</span></div></li>
+      <li>A 30-year-old patient is diagnosed with acromegaly. After a treatment with a growth factor antagonist, which one of the following changes will occur? <span class="src">AC74</span>
+        <div class="opts"><span>A. Decreased body fat</span><span>B. Decreased linear growth</span><span>C. Increased IGF-1</span><span>D. Decreased basal metabolic rate</span><span>E. Increased fasting plasma glucose</span></div></li>
+      <li>A 2-year-old patient comes to a pediatrician due to an abnormally short (2nd percentile) but proportionate statue. A drug has been prescribed to alleviate this condition. What should be the drug’s mechanism? <span class="src">AC79</span>
+        <div class="opts"><span>A. Dopamine analog</span><span>B. Stimulates GH receptor</span><span>C. Inhibits IGF-1 receptor</span><span>D. Somatostatin analog</span><span>E. Inhibits GH receptor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> GH lowers muscle glucose uptake (diabetogenic), so “increased glucose uptake” is the exception; gluconeogenesis, lipolysis and protein synthesis rise.</p>
+    <p><b>2. 4</b> Acromegaly and Cushing both feature insulin resistance such as acanthosis nigricans (not named in the handout); striae, moon face and hirsutism are Cushing features.</p>
+    <p><b>3. D</b> Answer uncertain. A GH antagonist reduces GH actions, so BMR falls (key D). Increased IGF-1 and glucose are wrong; adult linear growth is complete. Recall note: the key marks D in green with question marks beside C and D; an annotator rewrites A to “increased” and E to “decreased”.</p>
+    <p><b>4. B</b> GH deficiency with proportionate short stature is treated by stimulating the GH receptor (GH replacement); the other options lower GH action.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 22 of 26 (continued)</span><span><b>Slides 63–64</b> · p. 32</span></div>
+  <h1>GH excess and deficiency (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 5-year-old girl, she is short(&lt;3percentile). Her laboratory shown low growth hormone. She is prescribed appropriate drug. What is Side effect of this drug. <span class="src">AC69 · AC72</span>
+        <div class="opts"><span>A. Hypotension</span><span>B. Hypoglycemia</span><span>C. Hyponatremia</span><span>D. Open epiphyseal plate</span><span>E. Increase intracranial pressure</span></div></li>
+      <li>เด็กชาย 5 ขวบน้ำหนักและส่วนสูงน้อยกว่าเกณฑ์ (&lt;3 percentile) อะไรคือกลไกการทำงานหลังได้รับยาที่เหมาะสม <span class="gloss">(A 5-year-old boy is below the 3rd percentile; what is the mechanism after the right drug?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. Activation of IGF-1 receptor</span><span>B. .... of IGF-1 protein</span><span>C. Inhibit Growth hormone</span><span>D. Inhibit ....</span></div></li>
+      <li>เด็กน้ำหนักน้อยกว่าปกติ เตี้ย ตรวจพบว่าGHปกติ แต่ IGF-1ไม่พบเลย ถามว่ารักษายังไง <span class="src">AC70</span>
+        <div class="opts"><span>A. activate gh receptor</span><span>B. stabilize IGF-1 protein</span><span>C. ปรับ GH antibody</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> A recognised GH therapy adverse effect is raised intracranial pressure (not in the handout). GH raises glucose, so hypoglycemia is unlikely. Recall note: the AC69 recall has no key and no intracranial-pressure option (its E is vitamin D deficiency).</p>
+    <p><b>2. A</b> GH acts through IGF-1, so treatment of short stature works by activating the IGF-1 receptor.</p>
+    <p><b>3. C</b> Normal GH with absent IGF-1 means the axis fails below GH, so extra GH (A) cannot help. Answer uncertain. Recall note: the MDCU70 key C looks doubtful.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 23 of 26</span><span><b>Slides 65–68</b> · p. 33</span></div>
+  <h1>TSH, ACTH, gonadotropins, disorder list</h1>
+  <div class="slides">
+    <figure class="slide" data-page="65"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/065.jpg" alt=""><figcaption>s65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/066.jpg" alt=""><figcaption>s66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/067.jpg" alt=""><figcaption>s67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/068.jpg" alt=""><figcaption>s68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>TSH <small>s65</small></h2><ul><li>Stimulated by TRH and cold</li><li>Inhibited by T<sub>3</sub> and T<sub>4</sub> (negative feedback), somatostatin, dopamine and severe stress (GC)</li></ul><h2>ACTH <small>s66</small></h2><ul><li>Stimulated by <span class="k">CRH</span> (induced by stress and circadian rhythm)</li><li>Inhibited by cortisol/GC (<span class="k">long-loop</span> negative feedback) and somatostatin</li></ul><h2>Gonadotropins and disorder list <small>s67–68</small></h2><ul><li>FSH and LH are covered in Reproductive System</li><li>Posterior: ADH → SIADH, DI; oxytocin has no specific disease</li><li>Anterior: prolactin → hyperprolactinemia; GH → dwarfism, gigantism, acromegaly</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 39-year-old man with an enlarged head, hands, and feet, osteoarthritic vertebral changes and hirsutism, presents with a complaint of gynecomastia and lactation. The patient is most likely suffering from a tumor in which of the following location? <span class="src">AC61–70</span>
+        <div class="opts"><span>A. Breast</span><span>B. Hypothalamus</span><span>C. Adrenal cortex</span><span>D. Anterior pituitary</span><span>E. Posterior pituitary</span></div></li>
+      <li>ชายอายุ 35 ปี ตัดต่อมใต้สมองออกเนื่องจากเป็น เนื้องอก หากหลังการผ่าตัด ไม่ได้รับฮอร์โมนทดแทน จะ พบอาการหรือโรคต่อไปนี้ ยกเว้น <span class="gloss">(After hypophysectomy without replacement, which finding does not occur?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. ขนร่วง</span><span>B. ตะคริว</span><span>C. ขี้หนาว</span><span>D. เป็นหมัน</span><span>E. น้ำหนักลด</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> GH excess (enlarged head, hands, feet) plus lactation (prolactin) points to an anterior pituitary tumor.</p>
+    <p><b>2. B</b> Lost TSH, ACTH and gonadotropins cause cold intolerance, hair loss, infertility and weight loss; muscle cramps are not a feature (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 24 of 26</span><span><b>Slides 70–73</b> · p. 34</span></div>
+  <h1>Pineal gland and melatonin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="70"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/070.jpg" alt=""><figcaption>s70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/071.jpg" alt=""><figcaption>s71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/072.jpg" alt=""><figcaption>s72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/073.jpg" alt=""><figcaption>s73</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Light pathway <small>s70–71</small></h2><ul><li>Retina → retinohypothalamic tract → <span class="k">SCN</span> → PVN → SCG → pineal gland</li><li>Norepinephrine release → ↑ ⟨NAT⟩ activity</li><li><span class="k">Darkness</span> increases melatonin secretion; melatonin inhibits GnRH secretion and regulates sleep cycles</li></ul><h2>Synthesis and fate <small>s70–71</small></h2><ul><li>Tryptophan →⟨TPH⟩→ 5-hydroxytryptophan →⟨AADC⟩→ serotonin →⟨NAT⟩→ N-acetylserotonin →⟨HIOMT⟩→ melatonin</li><li>Degraded in the liver: 6-OH-melatonin → <span class="k">6-sulfatoxymelatonin</span> → urine</li></ul><h2>Circadian rhythm <small>s72–73</small></h2><ul><li>Synchronizes circadian rhythms and regulates the sleep schedule</li><li>Suppressed by <span class="k">bright light</span> (principally blue wavelengths)</li><li>Levels ↓ with age, changing sleep in the elderly</li><li>Many commercial melatonin supplements exist</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Regarding melatonin, which of the following is correct? <span class="src">AC76 · AC78 · AC80 · AC81</span>
+        <div class="opts"><span>A. Causes hyperpigmentation</span><span>B. Activated by daylight</span><span>C. Produced from anterior pituitary gland</span><span>D. It is one of the polypeptide hormones</span><span>E. Thai FDA does not allow for using as a supplement in all dosage</span></div></li>
+      <li>An elderly woman complains of early awakening insomnia without caffeine use. What is the most likely cause? <span class="src">AC81</span>
+        <div class="opts"><span>A. Increased melatonin production with age</span><span>B. Decreased melatonin production with age</span><span>C. Increased SCN sensitivity to light</span><span>D. Excess cortisol at night</span><span>E. Increased growth hormone secretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The Thai FDA statement is not in the handout. Melatonin is a pineal amine suppressed by light, so A to D are wrong. Recall note: earlier versions letter the keyed option B or 5.</p>
+    <p><b>2. B</b> Melatonin falls naturally with age, changing sleep patterns in the elderly, so reduced production fits early awakening.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 25 of 26</span><span><b>Slides 75–78</b> · p. 35</span></div>
+  <h1>Case: pituitary adenoma in pregnancy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="75"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/075.jpg" alt=""><figcaption>s75</figcaption></figure>
+    <figure class="slide" data-page="76"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/076.jpg" alt=""><figcaption>s76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/077.jpg" alt=""><figcaption>s77</figcaption></figure>
+    <figure class="slide" data-page="78"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/078.jpg" alt=""><figcaption>s78</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Presentation <small>s75</small></h2><ul><li>32-year-old pregnant woman (G2P1, 30 weeks) with sudden severe bilateral headache, nausea, blurry vision and dizziness for 24 h</li><li>Past history: <span class="k">non-functioning pituitary adenoma</span> (2 cm), untreated</li><li>BP 90/50 mmHg, HR 55 bpm, BT 35.8 °C</li><li><span class="k">Bitemporal hemianopia</span>, ophthalmoplegia, pale skin</li></ul><h2>Basic labs <small>s76</small></h2><ul><li>CBC and creatinine normal</li><li>Sodium very low and glucose low: adrenal crisis is likely</li></ul><h2>MRI <small>s77–78</small></h2><ul><li>MRI brain is used to find the lesion (the case asks which scan fits)</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which finding of the case points to optic chiasm compression? <span class="src">Check</span></li>
+      <li>What do the very low sodium and low glucose suggest? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Bitemporal hemianopia.</p>
+    <p><b>2.</b> Adrenal crisis is likely.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Topic 26 of 26</span><span><b>Slides 79–82</b> · p. 36</span></div>
+  <h1>Diagnosis: pituitary apoplexy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="79"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/079.jpg" alt=""><figcaption>s79</figcaption></figure>
+    <figure class="slide" data-page="80"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/080.jpg" alt=""><figcaption>s80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/081.jpg" alt=""><figcaption>s81</figcaption></figure>
+    <figure class="slide" data-page="82"><img src="05-hypothalamic-pituitary-and-pineal-hormones-handoutPM-slides/082.jpg" alt=""><figcaption>s82</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept"><h2>Confirmatory labs <small>s79</small></h2><ul><li>Cortisol and ACTH low: secondary adrenal insufficiency</li><li>Free T4 and TSH low: <span class="k">secondary hypothyroidism</span></li><li>IGF-1 low: GH/IGF-1 axis abnormality</li><li>Prolactin high: lack of hypothalamic dopamine inhibition</li></ul><h2>Diagnosis <small>s80–81</small></h2><ul><li>Pituitary hemorrhage or infarction → sudden <span class="k">hormonal collapse</span></li><li>Cortisol deficiency → hypotension, fetal distress</li><li>Optic chiasm compression → bitemporal hemianopia</li><li>Massive hemorrhage at delivery → postpartum pituitary necrosis (Sheehan's syndrome)</li></ul><h2>Management <small>s82</small></h2><ul><li>A medical emergency; classic triad: sudden headache, vision loss, hormonal collapse</li><li>Immediate <span class="k">IV hydrocortisone</span> is life-saving</li><li>MRI confirms; surgery if vision loss progresses</li></ul><div class="aid"><p>[USMLE] Sudden severe headache with visual loss and hypotension in a known pituitary adenoma or after postpartum hemorrhage: treat suspected adrenal insufficiency first with intravenous glucocorticoid.</p></div></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยเพศหญิงสลบตรงทางเท้าในกระเป๋าเสื้อมียา steroid. Low blood glucose, low heart rate, fine pulse, and panhypopituitarism. What's most likely to be the cause of her symptoms? <span class="gloss">(A woman is found unconscious on the pavement with a steroid drug in her pocket; low glucose, low heart rate, panhypopituitarism.)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Acute septic drug-induced hypoglycemia</span><span>B. Acute adrenocortical insufficiency</span><span>C. …</span><span>D. …</span><span>E. …</span></div></li>
+      <li>A 35-year-old woman at 32 GA presents with sudden headaches, vision loss and hormonal collapse. Which group of hormones should be administered first to save her life? <span class="src">AC80</span>
+        <div class="opts"><span>1. Thyroid hormone</span><span>2. Growth hormone</span><span>3. Prolactin hormone</span><span>4. Calcitonin hormone</span><span>5. Adrenocorticotropic hormone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Panhypopituitarism lowers ACTH, so cortisol deficiency causes hypoglycemia and low heart rate: acute adrenocortical insufficiency. Options C to E were not recalled.</p>
+    <p><b>2. 5</b> Cortisol deficiency from lost ACTH is the immediately fatal defect, so the adrenal axis is treated first; the lecture gives IV hydrocortisone. Recall note: the key lists ACTH rather than cortisol.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Summary 1</span><span><b>Slides 4–48</b> · p. 37</span></div>
+  <h1>Summary 1</h1>
+  <div class="body">
+    <div class="concept"><h2>Classes and transport <small>s9–16</small></h2><ul><li>Steroids are <span class="k">lipid-derived</span>, bound to transport proteins, with intracellular receptors</li><li>Peptides and amines are water-soluble, with cell-surface receptors (amines may also cross the membrane)</li></ul><h2>Control <small>s20–30</small></h2><ul><li>Simple reflexes end when the response removes the stimulus (<span class="k">negative feedback</span>)</li><li><span class="k">Long-loop</span> feedback: the end hormone inhibits the hypothalamus and pituitary</li><li>Positive feedback: oxytocin in labor and the pre-ovulation LH surge</li></ul><h2>Receptors <small>s41–48</small></h2><ul><li>Gs raises cAMP; Gq raises IP<sub>3</sub> and DAG; Gi lowers cAMP</li><li>{JAK/STAT}: GH, prolactin, EPO, leptin</li><li>Tyrosine kinase: insulin, IGF-1</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which hormones signal through JAK/STAT? <span class="src">Check</span></li>
+      <li>Think: Why does a steroid need a carrier protein in blood while a peptide does not? <span class="src">Check</span></li>
+      <li>Quiz: In the CRH, ACTH, cortisol axis, which hormone feeds back, and on which levels? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> GH, prolactin, EPO and leptin.</p>
+    <p><b>2.</b> Steroids are lipid-derived and poorly soluble in blood; peptides are water-soluble and travel freely.</p>
+    <p><b>3.</b> Cortisol inhibits the hypothalamus and the anterior pituitary (long-loop).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Hypothalamic, Pituitary &amp; Pineal Hormones · Summary 2</span><span><b>Slides 50–82</b> · p. 38</span></div>
+  <h1>Summary 2</h1>
+  <div class="body">
+    <div class="concept"><h2>Posterior pituitary <small>s50–53</small></h2><ul><li>ADH: ↑ osmolality or volume contraction → V<sub>2</sub> → <span class="k">AQP2</span> water reabsorption</li><li><span class="k">SIADH</span>, central DI and nephrogenic DI differ in ADH level and response</li><li>Oxytocin: milk ejection and uterine contraction</li></ul><h2>Anterior pituitary <small>s54–68</small></h2><ul><li>Dopamine inhibits <span class="k">prolactin</span>; loss of dopamine raises it</li><li>GH acts directly and through liver IGF-1; somatostatin and IGF inhibit GH</li><li>TSH and ACTH are inhibited by their end hormones</li></ul><h2>Pineal and case <small>s70–82</small></h2><ul><li><span class="k">Darkness</span> increases melatonin; bright light suppresses it</li><li>Pituitary apoplexy: headache, vision loss, hormonal collapse; IV hydrocortisone</li></ul></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which hypothalamic hormone inhibits prolactin? <span class="src">Check</span></li>
+      <li>Think: A patient with polyuria and dilute urine does not respond to vasopressin; what is the diagnosis? <span class="src">Check</span></li>
+      <li>Quiz: Name the classic triad of pituitary apoplexy. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Dopamine (PIF).</p>
+    <p><b>2.</b> Nephrogenic diabetes insipidus: the tubules are insensitive to ADH.</p>
+    <p><b>3.</b> Sudden headache, vision loss and hormonal collapse.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

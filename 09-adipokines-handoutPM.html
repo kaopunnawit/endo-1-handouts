@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hormones from other endocrine tissues 1: Adipokines · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="endo"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Hormones from other endocrine tissues 1: Adipokines</h1>
+  <p class="meta">Thasinas Dissayabutra, M.D., Ph.D.</p>
+  <p class="meta">Source: 160369 Adipokine 2568.pdf (46 pages, PDF page numbering used)</p>
+  <p class="meta">16 topics · 32 past-paper items from AC61–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/09-adipokines-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h3m1 0h1m3 0h4m2 0h1m2 0h1m1 0h2m1 0h7m-37 1h1m5 0h1m2 0h1m4 0h4m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h5m1 0h5m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m5 0h1m3 0h6m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m4 0h3m2 0h3m3 0h1m1 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h1m2 0h1m1 0h3m1 0h4m2 0h1m-27 1h1m3 0h1m1 0h3m1 0h3m5 0h3m1 0h2m2 0h2m1 0h5m2 0h1m-37 1h2m1 0h3m4 0h1m3 0h1m1 0h2m1 0h2m2 0h1m1 0h4m3 0h1m2 0h1m-36 1h1m3 0h5m2 0h2m3 0h3m3 0h9m-30 1h2m1 0h1m2 0h2m1 0h3m1 0h1m2 0h2m2 0h4m1 0h1m3 0h2m1 0h3m-36 1h2m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h5m2 0h1m2 0h1m1 0h3m2 0h3m-37 1h1m2 0h1m4 0h2m2 0h6m3 0h1m1 0h1m2 0h3m3 0h2m1 0h1m-36 1h2m3 0h5m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h9m-35 1h3m5 0h1m1 0h2m3 0h1m3 0h3m1 0h2m1 0h1m4 0h2m1 0h2m-33 1h2m1 0h4m2 0h1m1 0h1m1 0h1m3 0h2m5 0h1m1 0h3m1 0h4m-37 1h2m1 0h1m3 0h3m1 0h1m1 0h1m4 0h4m1 0h1m2 0h4m2 0h4m-36 1h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m-32 1h3m1 0h1m4 0h1m1 0h2m2 0h4m1 0h3m1 0h1m1 0h3m4 0h3m-35 1h1m2 0h1m1 0h2m1 0h3m5 0h2m1 0h4m3 0h1m1 0h3m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h1m3 0h2m2 0h2m2 0h1m-36 1h3m1 0h4m1 0h1m2 0h1m1 0h4m2 0h1m2 0h2m2 0h1m1 0h1m1 0h4m-34 1h1m1 0h2m2 0h1m1 0h2m2 0h2m2 0h2m1 0h4m3 0h1m1 0h1m1 0h2m1 0h1m-34 1h1m4 0h2m1 0h4m2 0h1m2 0h7m4 0h3m1 0h4m-37 1h1m2 0h1m3 0h1m1 0h2m2 0h2m1 0h2m3 0h1m1 0h1m1 0h4m3 0h1m-29 1h1m1 0h1m1 0h1m2 0h4m1 0h3m1 0h4m2 0h2m2 0h2m1 0h2m-33 1h1m1 0h1m2 0h4m1 0h1m4 0h2m1 0h2m1 0h2m3 0h1m1 0h7m-37 1h2m2 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h9m-27 1h5m2 0h4m2 0h1m1 0h1m1 0h4m3 0h1m2 0h1m-36 1h7m1 0h1m2 0h5m2 0h1m1 0h5m3 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m3 0h3m1 0h3m2 0h4m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h3m1 0h1m3 0h8m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h2m2 0h3m2 0h1m2 0h3m2 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h1m2 0h1m1 0h1m5 0h1m1 0h4m1 0h1m3 0h1m-35 1h1m5 0h1m4 0h2m1 0h4m2 0h2m2 0h1m2 0h1m2 0h1m1 0h4m-36 1h7m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h3"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Minor endocrine tissues and their hormones</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Metabolic syndrome and the endocrine adipocyte</td><td>7–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Leptin: gene, regulation, secretion and receptor</td><td>10–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Leptin actions, and its link to TNF-α and insulin</td><td>14–15</td><td>6</td></tr>
+    <tr><td>5</td><td>Leptin and weight control</td><td>16–17</td><td>7</td></tr>
+    <tr><td>6</td><td>Adiponectin: structure and levels</td><td>19</td><td>9</td></tr>
+    <tr><td>7</td><td>Adiponectin receptors and tissue actions</td><td>20–21</td><td>10</td></tr>
+    <tr><td>8</td><td>Regulation and insulin-sensitizing action of adiponectin</td><td>22–23</td><td>11</td></tr>
+    <tr><td>9</td><td>Adiponectin: other functions and macrovascular protection</td><td>24–25</td><td>12</td></tr>
+    <tr><td>10</td><td>Modifying adiponectin level, and adiponectin in metabolic syndrome</td><td>26–27</td><td>13</td></tr>
+    <tr><td>11</td><td>Resistin: inflammation and insulin resistance</td><td>29–30</td><td>14</td></tr>
+    <tr><td>12</td><td>Resistin effects, adipokine levels and immune actions</td><td>31–33</td><td>15</td></tr>
+    <tr><td>13</td><td>Adipokines and the vessel wall; metabolic syndrome cycle</td><td>34–35</td><td>16</td></tr>
+    <tr><td>14</td><td>Betatrophin (ANGPTL8) and triglycerides</td><td>37–40</td><td>17</td></tr>
+    <tr><td>15</td><td>Adipokines across the metabolic syndrome cycle</td><td>42–43</td><td>18</td></tr>
+    <tr><td>16</td><td>Adipokines and stroke</td><td>45</td><td>19</td></tr>
+    <tr><td></td><td>Summary: adipose tissue and leptin</td><td>3–17</td><td>20</td></tr>
+    <tr><td></td><td>Summary: adiponectin, resistin, betatrophin and the metabolic syndrome</td><td>19–45</td><td>21</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 1 of 16</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>Minor endocrine tissues and their hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="09-adipokines-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="09-adipokines-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Major and minor glands <small>p3</small></h2>
+<ul>
+<li>Major glands: hypothalamus, pituitary, pineal, thyroid, parathyroid, gonads, adrenal cortex, adrenal medulla and pancreas.</li>
+<li>Minor endocrine tissues: heart, liver, bone and muscle, stomach, duodenum, skin, kidney, ovarian follicles, placenta, uterus and <span class="k">adipose tissue</span>.</li>
+</ul>
+<h2>Hormones of minor tissues <small>p4</small></h2>
+<ul>
+<li>Heart: <span class="k">ANP, BNP</span> → ↑ sodium and water excretion in urine.</li>
+<li>Liver: IGF (somatomedin), angiotensinogen and thrombopoietin, plus <span class="k">hepcidin</span>, which inhibits intestinal iron absorption and iron release from macrophage.</li>
+<li>Bone: <span class="k">osteocalcin</span> stimulates insulin and testosterone secretion; FGF-23 reduces phosphate reabsorption in kidney.</li>
+<li>Fat cells: leptin, estrogen, resistin and adiponectin, the <span class="k">metabolic syndrome-related hormones</span>.</li>
+<li>Muscle: FGF-21 acts on hepatic glucose metabolism and muscle atrophy.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which minor endocrine tissue makes leptin, estrogen, resistin and adiponectin? <span class="src">Check</span></li>
+      <li>Which two heart hormones increase sodium and water excretion in urine? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Adipose tissue; its hormones are the metabolic syndrome-related hormones (p4).</p>
+    <p><b>2.</b> ANP and BNP (p4).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 2 of 16</span><span><b>Pages 7–9</b> · p. 3</span></div>
+  <h1>Metabolic syndrome and the endocrine adipocyte</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="09-adipokines-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="09-adipokines-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="09-adipokines-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Metabolic syndrome components <small>p7</small></h2>
+<ul>
+<li>Four linked components: (central) obesity, hypertension, hypertriglyceridemia and <span class="k">insulin resistance</span>.</li>
+</ul>
+<h2>Adipose tissue as a gland <small>p8–9</small></h2>
+<ul>
+<li>Adipose tissue is the <span class="k">largest endocrine gland</span> in the human body and produces peptide hormones.</li>
+<li>Leptin from fat cells (ob gene) travels in the bloodstream to the hypothalamus → satiety.</li>
+<li>It also makes angiotensinogen, prostaglandins and other steroid hormones.</li>
+<li>Other adipocyte products: TNF-α, IL-6, MCP-1, PAI-1, adipsin, angiotensin.</li>
+</ul>
+<h2>Important adipose hormones <small>p9</small></h2>
+<ul>
+<li>Leptin: the <span class="k">adipostatic</span> hormone.</li>
+<li>Adiponectin: the <span class="k">anti-inflammatory</span> hormone.</li>
+<li>Resistin: the <span class="k">insulin resistant</span> hormone.</li>
+<li>Betatrophin: inhibits fat accumulation (printed with a question mark).</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Adipocyte หลั่งสารในข้อใด <span class="gloss">(Which of the following does the adipocyte secrete?)</span> <span class="src">AC61–70</span>
+        <div class="opts"><span>A. TNF</span><span>B. Leptin</span><span>C. Resistin</span><span>D. Adeponectin</span><span>E. Glucose tolerance factor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A, B, C, D</b> The adipocyte makes TNF-α, leptin, resistin and adiponectin (p9); glucose tolerance factor is not listed. Recall note: the recalled key marks no single option; A to D are all adipocyte products.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 3 of 16</span><span><b>Pages 10–13</b> · p. 4</span></div>
+  <h1>Leptin: gene, regulation, secretion and receptor</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="09-adipokines-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="09-adipokines-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="09-adipokines-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="09-adipokines-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Leptin basics <small>p10</small></h2>
+<ul>
+<li>Name from leptos (Gr) = thin; encoded by the <span class="k">ob gene</span> in white fat cells.</li>
+<li>Roles: eating behavior, thermogenesis, sexual development, other neuroendocrine function.</li>
+<li>167 amino acids, 16 kD, half-life 75 minutes; free and receptor-bound in blood.</li>
+</ul>
+<h2>Regulation and secretion <small>p11–12</small></h2>
+<ul>
+<li>↑ by <span class="k">TNF, insulin, cortisol</span> and feeding.</li>
+<li>↓ by <span class="k">catecholamines</span>: norepinephrine and epinephrine.</li>
+<li>Leptin content rises with BMI and with mean fat-cell weight, in both sexes.</li>
+</ul>
+<h2>Leptin receptor (LepRb) <small>p13</small></h2>
+<ul>
+<li>Encoded by the <span class="k">db gene</span>, with a constant extracellular and a variable intracellular domain.</li>
+<li>Expressed widely, especially in medial hypothalamus; helps carry leptin across the BBB.</li>
+<li>Signals through ⟨JAK⟩ to phosphorylate <span class="k">STAT</span> proteins.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Ob/ob knockout in obese rat <span class="src">AC78</span>
+        <div class="opts"><span>A. Decrease leptin, normal or increase leptin receptor</span><span>B. Decrease leptin, decrease leptin receptor</span><span>C. Increased leptin, decrease leptin receptor</span><span>D. increased leptin, normal or increased leptin receptor</span><span>E. Normal leptin, decreased leptin receptor</span></div></li>
+      <li>หนู 2 ตัว ตัวแรกให้ Ob/Ob gene blocker ตัวที่สองให้ Db/Db blocker ถามว่าผลที่เกิดขึ้นในหนูทั้งสองตัวเป็นอย่างไร <span class="gloss">(Two mice: the first is given an Ob/ob gene blocker, the second a Db/db blocker. What happens in each mouse?)</span> <span class="src">AC77</span>
+        <div class="opts"><span>A. ตัวแรกเป็น obesity ตัวสองเป็น diabetes</span><span>B. ตัวแรกไม่เป็น obesity ตัวสองไม่เป็น diabetes</span><span>C. ตัวแรกเป็น obesity และ diabetes ตัวสองเป็น diabetes</span><span>D. ตัวแรกเป็น obesity ตัวสองเป็น obesity และ diabetes</span><span>E. ทั้งสองตัวเป็น obesity และ diabetes</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The ob gene encodes leptin (p10), so leptin falls; the db gene, which encodes the receptor (p13), is untouched.</p>
+    <p><b>2. E</b> Ob blocks leptin (p10) and Db blocks its receptor (p13), so both mice lose leptin action and become obese. Diabetes is not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 3 of 16 (continued)</span><span><b>Pages 10–13</b> · p. 5</span></div>
+  <h1>Leptin: gene, regulation, secretion and receptor (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Regarding to the circadian rhythm, when is the plasma leptin highest? <span class="src">AC69</span>
+        <div class="opts"><span>A. REM sleep</span><span>B. Postprandial</span><span>C. 8.00 -10.00 AM</span><span>D. During exercise</span><span>E. Immediately after walking</span></div></li>
+      <li>An experimental mouse is obese and hyperphagia. Its blood sugar level is high... Genetic analysis reveals homozygous db gene mutation. What protein is dysfunctional? <span class="src">AC71</span>
+        <div class="opts"><span>A. Leptin</span><span>B. Insulin</span><span>C. Adiponectin</span><span>D. Leptin receptor</span><span>E. Insulin receptor</span></div></li>
+      <li>หนูทดลองที่อยู่ๆก็อ้วนขึ้นมา แล้วตายด้วยโรค Cardiovascular disease ตรวจดูพบว่ามี Homozygous ของ db gene มี mutation ถามว่า Hormone ใด บกพร่อง? <span class="gloss">(A mouse suddenly becomes obese and dies of cardiovascular disease; it is homozygous for a db gene mutation. Which hormone is defective?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Leptin</span><span>B. Insulin</span><span>C. Resistin</span><span>D. Glucagon</span><span>E. Adiponectin</span></div></li>
+      <li>A db/db knockout mice useful for experimenting with which of the following therapeutic treatments? <span class="src">AC80</span>
+        <div class="opts"><span>1. Anti diabetic</span><span>2. Anti Alzheimer’s</span><span>3. Anti cancer</span><span>4. Anti appetite</span><span>5. Anti satiety</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Feeding up-regulates leptin (p11). Recall note: the recalled key circles B with a question mark and says it was a guess; answer uncertain.</p>
+    <p><b>2. D</b> The db gene encodes the leptin receptor (p13). Merged with the AC71 variant whose options listed kisspeptin, insulin receptor and GLUT.</p>
+    <p><b>3. A</b> No receptor option is offered; with db defective (p13) leptin action is lost, so leptin is the nearest answer. Recall note: db encodes the receptor, not leptin.</p>
+    <p><b>4. 1</b> db/db mice lack leptin-receptor signalling (p13) and are obese; as a diabetic model they suit antidiabetic testing (diabetes not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 4 of 16</span><span><b>Pages 14–15</b> · p. 6</span></div>
+  <h1>Leptin actions, and its link to TNF-α and insulin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="09-adipokines-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="09-adipokines-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Leptin actions <small>p14</small></h2>
+<ul>
+<li>↓ appetite by inhibiting <span class="k">NPY</span> and stimulating <span class="k">POMC</span> neurons in the hypothalamus; ghrelin from the stomach stimulates the AgRP/NPY neurons.</li>
+<li>↑ metabolic rate, muscle-cell energy expenditure and body temperature.</li>
+<li>Up-regulates fatty acid oxidation enzymes in non-adipose cells.</li>
+<li>Stimulates thyroid and sex hormone release and inhibits <span class="k">corticotropin releasing hormone</span>.</li>
+<li>Also modulates immunity and osteogenesis.</li>
+</ul>
+<h2>Leptin, insulin and TNF-α <small>p15</small></h2>
+<ul>
+<li>Normally leptin regulates insulin metabolism in pancreatic β-cells through JAK2/STAT3 and Akt/FoxO1.</li>
+<li>TNF-α with leptin might stimulate the GSIS pathway, interfering with leptin-mediated negative regulation.</li>
+<li>TNF dephosphorylates FoxO1 → it enters the nucleus and inhibits the LEPR promoter → <span class="k">leptin resistance</span>.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What are the main effects of leptin? <span class="src">AC79</span>
+        <div class="opts"><span>A. Promotes hunger and increases fat accumulation</span><span>B. Promotes hunger and maintain energy metabolism</span><span>C. Reduces hunger and increases fat accumulation</span><span>D. Reduces hunger and increases NPY release</span><span>E. Reduces hunger and maintain energy metabolism</span></div></li>
+      <li>In a db/db mouse (leptin receptor deficiency), what is the primary mechanism responsible for hyperphagia? <span class="src">AC81</span>
+        <div class="opts"><span>A. Low serum triglycerides</span><span>B. High serum triglycerides</span><span>C. Loss of NPY suppression</span><span>D. Decreased leptin secretion</span><span>E. Increased insulin sensitivity</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Leptin lowers appetite and raises metabolic rate (p14). D is wrong: leptin inhibits NPY, not releases it.</p>
+    <p><b>2. C</b> Without a working leptin receptor (db, p13) leptin cannot inhibit NPY (p14), so hunger persists.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 5 of 16</span><span><b>Pages 16–17</b> · p. 7</span></div>
+  <h1>Leptin and weight control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="09-adipokines-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="09-adipokines-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Leptin follows body fat <small>p16</small></h2>
+<ul>
+<li>Stable weight: adipocytes secrete leptin at <span class="k">basal level</span>; food intake = energy expenditure.</li>
+<li>Recent weight loss: ↓ body fat → ↓ leptin → intake exceeds expenditure.</li>
+<li>Recent weight gain: ↑ body fat → ↑ leptin → intake is below expenditure.</li>
+<li>Long-term gain: elevated leptin <span class="k">resets the balance point</span>, which is <span class="k">leptin resistance</span>.</li>
+</ul>
+<h2>Leptin in metabolic syndrome <small>p17</small></h2>
+<ul>
+<li>In the metabolic syndrome cycle, <span class="k">leptin deficiency</span> and <span class="k">leptin resistance</span> link central obesity to insulin resistance.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 20 year-old woman tried to lose weight abruptly by eating 1 meal per day. She lose 5 kg in 3 weeks. However, she was very hungry and was able to eat a twice amount of food she used to. What is the cause of her appetite? <span class="src">AC75</span>
+        <div class="opts"><span>A. Increased basal leptin excretion</span><span>B. Decreased basal leptin excretion</span><span>C. Increased basal insulin secretion</span><span>D. Decreased basal insulin excretion</span><span>E. Increased basal insulin but decreased basal leptin</span></div></li>
+      <li>A 25-year-old woman rapidly reduced her weight for 2 kilograms within a week for her graduation ceremony. Which of the following is increased because of her serum leptin change? <span class="src">AC70</span>
+        <div class="opts"><span>A. Appetite</span><span>B. Thermogenesis</span><span>C. Basal metabolic rate</span><span>D. Muscle cell energy expenditure</span><span>E. Beta-oxidation of fatty acids in non- adipose cells</span></div></li>
+      <li>A 40 years old man intentionally loses body weight, what is the correct physiological response regarding his situation? <span class="src">AC80</span>
+        <div class="opts"><span>1. Decrease leptin induces translocation of GLUT1 receptor</span><span>2. Increase leptin induces translocation of GLUT1 receptor</span><span>3. Decrease glandular secretion leads to decreases leptin production</span><span>4. Increase glandular secretion leads to decreases leptin production</span><span>5. Not related to leptin</span></div></li>
+      <li>A girl become obese in 3 weeks which of the following would increase? <span class="src">AC74</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Resistin</span><span>C. Leptin</span><span>D. Glucagon</span><span>E. Adiponectin</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E21 “How Insensitive” (morbid obesity): Bobby Corso, nearly 700 lb, has not walked in over a year.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Fasting weight loss lowers leptin (p16), so appetite rises; the lecture ties this hunger to leptin, not insulin.</p>
+    <p><b>2. A</b> Weight loss lowers leptin, so appetite rises (p16); the other options are leptin actions that would fall.</p>
+    <p><b>3. 3</b> Less body fat means less leptin secretion (p16). GLUT1 translocation is not in the handout.</p>
+    <p><b>4. C</b> Gaining body fat raises leptin (p16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 5 of 16 (continued)</span><span><b>Pages 16–17</b> · p. 8</span></div>
+  <h1>Leptin and weight control (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เด็กนักเรียนน้ำหนัก baseline คือ 50 kg แต่ปิดเทอมอยู่บ้านน้ำหนักขึ้น 5 kg พอจะลดน้ำหนักก็ลดได้ยากเพราะความอยากอาหารสูง อาการนี้เกิดจากอะไร <span class="gloss">(A student weighing 50 kg gains 5 kg at home during the break. Losing the weight is hard because appetite is high. What causes this?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Leptin</span><span>B. Resistin</span><span>C. Adiponectin</span><span>D. Insulin</span><span>E. ANGPTL8</span></div></li>
+      <li>Which hormone is responsible for yo-yo effect. ประมานนี้ <span class="gloss">(the Thai words mean 'roughly like this')</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. leptin</span><span>B. adiponectin</span><span>C. resistin</span><span>D. glucagon</span><span>E. insulin</span></div></li>
+      <li>An overweight 40-year-old man having a problem controlling his diet and gaining a lot of body fat. What are the major causes regarding his hunger despite increased fat mass? <span class="src">AC80</span>
+        <div class="opts"><span>1. Mutation of leptin receptor</span><span>2. Impaired downstream signaling pathway of leptin receptor</span><span>3. Increased leptin secretion</span><span>4. Autoimmune attack leptin secretion</span><span>5. Resistin causes insulin resistance, leading to leptin resistance</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Weight gain raises leptin, which resets the balance point (leptin resistance), so appetite stays high and loss is hard (p16).</p>
+    <p><b>2. A</b> Falling leptin after weight loss pushes intake above expenditure (p16), favouring regain. Recall note: the stem is recalled only approximately.</p>
+    <p><b>3. 2</b> Leptin is already high in obesity; hunger persists because leptin signalling is impaired, which is leptin resistance (p16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 6 of 16</span><span><b>Pages 19</b> · p. 9</span></div>
+  <h1>Adiponectin: structure and levels</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="09-adipokines-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Structure and levels <small>p19</small></h2>
+<ul>
+<li>30 kDa, 244 amino acid peptide; gene <span class="k">ADIPOQ</span> on 3q27; C1q complement homology.</li>
+<li>Circulates in trimeric, hexameric and HMW forms; mainly from mature white adipose cells (subcutaneous, visceral, perivascular fat).</li>
+<li>Women have 40% higher levels than men; Western people higher than Asian.</li>
+<li><span class="k">Lower in obesity and DM</span>, and lower in CAD patients.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยหญิงอายุ 45 ปี จะพบฮอร์โมนใดลดลงเมื่อพบว่าเป็น type 2 diabetes mellitus มา 3 ปี? <span class="gloss">(A 45-year-old woman has had type 2 diabetes mellitus for 3 years. Which hormone is decreased?)</span> <span class="src">AC77</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Adiponectin</span><span>C. Resistin</span><span>D. Leptin</span><span>E. Corticotropin</span></div></li>
+      <li>Which of the following is most likely decreased in elderly obese individuals? <span class="src">AC81</span>
+        <div class="opts"><span>A. suppress NYP</span><span>B. stimulate insulin</span><span>C. Leptin production</span><span>D. adiponectin production</span><span>E. Resistin production</span></div></li>
+      <li>A 30-year-old woman has a celebratory New Years Dinner with her friends and over ate, increasing her weight by 3kg. Which of the following adipokines decreases, whilst fat mass increases? <span class="src">AC80</span>
+        <div class="opts"><span>1. Adiponectin</span><span>2. Leptin</span><span>3. Resistin</span><span>4. Betatrophin</span><span>5. Glucagon</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Adiponectin is lower in obesity and DM (p19); insulin is raised, not lowered, with insulin resistance (hyperinsulinemia, p40).</p>
+    <p><b>2. D</b> Adiponectin is lower in obesity (p19); leptin and resistin rise.</p>
+    <p><b>3. 1</b> Adiponectin falls as fat mass rises (p19); leptin and resistin rise.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 7 of 16</span><span><b>Pages 20–21</b> · p. 10</span></div>
+  <h1>Adiponectin receptors and tissue actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="09-adipokines-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="09-adipokines-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Receptors <small>p20</small></h2>
+<ul>
+<li>AdipoR1 and AdipoR2 are G-protein coupling receptors acting through <span class="k">⟨AMP-activated protein kinase⟩</span>.</li>
+<li>AdipoR1: most abundant in skeletal muscle, high affinity for globular adiponectin.</li>
+<li>AdipoR2: highly expressed in liver, high affinity for full-length adiponectin.</li>
+<li><span class="k">T-cadherin</span>: exclusive to VSM cells, cardioprotective.</li>
+</ul>
+<h2>Tissue actions <small>p21</small></h2>
+<ul>
+<li>Liver: ↑ insulin sensitivity, ↓ gluconeogenesis, ↓ lipogenesis.</li>
+<li>Pancreatic β cells: ↑ glucose-stimulated insulin secretion, ↓ apoptosis.</li>
+<li>Kidney: protective, ↓ albumin permeability and oxidative stress.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which adiponectin receptor is most abundant in skeletal muscle, and which is highly expressed in liver? <span class="src">Check</span></li>
+      <li>Which adiponectin receptor is exclusive to vascular smooth muscle cells and is cardioprotective? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> AdipoR1 in skeletal muscle; AdipoR2 in liver (p20).</p>
+    <p><b>2.</b> T-cadherin (p20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 8 of 16</span><span><b>Pages 22–23</b> · p. 11</span></div>
+  <h1>Regulation and insulin-sensitizing action of adiponectin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="09-adipokines-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="09-adipokines-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Regulation <small>p22</small></h2>
+<ul>
+<li>↑ synthesis and secretion: low body fat mass, <span class="k">exercise</span>, free T4 and <span class="k">thiazolidinediones</span>.</li>
+<li><span class="k">Thiazolidinediones</span> and n-3 PUFA activate PPARγ (and possibly AMPK); saturated fatty acids act through TLR4 and NF-κB to ↓ secretion.</li>
+<li>APPL1 adaptor facilitates signalling; APPL2 is the negative regulator.</li>
+<li>Glucocorticoids and androgen inhibit adiponectin expression.</li>
+</ul>
+<h2>Insulin sensitizer <small>p23</small></h2>
+<ul>
+<li>Inhibits hepatic {gluconeogenesis} (insulin-dependent) and promotes <span class="k">glucose uptake</span> in liver and skeletal muscle.</li>
+<li>Promotes fatty acid oxidation in muscle by deactivating ⟨acetyl CoA carboxylase⟩ → ↓ malonyl CoA, the inhibitor of ⟨carnitine palmitoyltransferase 1⟩.</li>
+<li>Activates <span class="k">PPARα</span>, leading to lipid and glucose metabolism.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Thiazolidinedione ช่วยเพิ่มอะไร? <span class="gloss">(What does thiazolidinedione increase?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Leptin</span><span>B. Adiponectin</span><span>C. Resistin</span><span>D. Betatrophin</span><span>E. Glucagon</span></div></li>
+      <li>Which hormone help decreasing insulin resistance <span class="src">AC78</span>
+        <div class="opts"><span>A. Leptin</span><span>B. Adiponectin</span><span>C. Resistin</span><span>D. Betatrophin</span><span>E. Glucagon</span></div></li>
+      <li>Which is the following serum hormone that has elevated in regular exercise adult <span class="src">AC73</span>
+        <div class="opts"><span>A. leptin</span><span>B. resistin</span><span>C. adiponectin</span><span>D. aldosterone</span><span>E. angiotensin II</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Thiazolidinediones raise adiponectin (p22).</p>
+    <p><b>2. B</b> Adiponectin acts as the insulin sensitizer (p23); resistin raises resistance, leptin is not the sensitizer.</p>
+    <p><b>3. C</b> Exercise raises adiponectin (p22).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 9 of 16</span><span><b>Pages 24–25</b> · p. 12</span></div>
+  <h1>Adiponectin: other functions and macrovascular protection</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="09-adipokines-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="09-adipokines-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Other functions <small>p24</small></h2>
+<ul>
+<li>Impairs adipocyte differentiation and ↑ energy expenditure.</li>
+<li>Anti-inflammatory: <span class="k">inversely correlates</span> with inflammatory cytokines.</li>
+<li>Suppresses DM, obesity, atherosclerosis and NASH; reduces insulin resistance.</li>
+<li>May reduce oxidative stress by ↑ mitochondria content or detoxifying enzymes.</li>
+</ul>
+<h2>Macrovascular disease <small>p25</small></h2>
+<ul>
+<li>Reduces oxidative stress and <span class="k">oxidized LDL</span>.</li>
+<li>Reverses the harmful endothelial effects of TNF, other cytokines and high glucose.</li>
+<li>Binds aortic endothelial cells and inhibits TNF-induced adhesion molecule.</li>
+<li>Inhibits <span class="k">neoangiogenesis</span>; promotes myocardial survival and inhibits apoptosis.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which adipokine correlates inversely with inflammatory cytokines? <span class="src">Check</span></li>
+      <li>What does adiponectin inhibit in aortic endothelial cells that TNF would otherwise induce? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Adiponectin (p24).</p>
+    <p><b>2.</b> An adhesion molecule (p25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 10 of 16</span><span><b>Pages 26–27</b> · p. 13</span></div>
+  <h1>Modifying adiponectin level, and adiponectin in metabolic syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="09-adipokines-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="09-adipokines-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Raise adiponectin <small>p26</small></h2>
+<ul>
+<li>Long-chain <span class="k">omega-3 fatty acid</span> intake, vitamin E and D supplement, <span class="k">green tea</span>.</li>
+<li>Thiazolidinedione, weight loss, acute and chronic exercise.</li>
+</ul>
+<h2>Lower adiponectin <small>p26</small></h2>
+<ul>
+<li><span class="k">Saturated fatty acid</span>, high fructose intake, high salt diet.</li>
+<li>Alcohol and coffee.</li>
+</ul>
+<h2>Metabolic syndrome cycle <small>p27</small></h2>
+<ul>
+<li><span class="k">Low adiponectin</span> joins leptin deficiency and leptin resistance in the cycle with obesity and insulin resistance.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the least likely going to increase adiponectin <span class="src">AC81</span>
+        <div class="opts"><span>A. Green tea</span><span>B. Exercise</span><span>C. Estrogen supplement</span><span>D. PUFAs</span><span>E. Weight loss</span></div></li>
+      <li>Which of the following is decreased in patients with metabolic syndrome? <span class="src">AC81</span>
+        <div class="opts"><span>A. insulin</span><span>B. glucagon</span><span>C. adiponectin</span><span>D. resistin</span><span>E. adpl8</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Estrogen is not on the raising list (p26): omega-3 (PUFA), green tea, exercise and weight loss are.</p>
+    <p><b>2. C</b> Metabolic syndrome shows low adiponectin (p27); resistin is high and insulin is raised.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 11 of 16</span><span><b>Pages 29–30</b> · p. 14</span></div>
+  <h1>Resistin: inflammation and insulin resistance</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="09-adipokines-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="09-adipokines-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Inflammatory response <small>p29</small></h2>
+<ul>
+<li>↑ production of <span class="k">IL-1, IL-6, IL-12, TNF-α</span> and NF-κB.</li>
+<li>Up-regulates adhesion molecules ICAM1 and VCAM1.</li>
+<li>Correlates with chronic inflammation.</li>
+</ul>
+<h2>Link with body fat and insulin resistance <small>p29–30</small></h2>
+<ul>
+<li>Strongly correlates with <span class="k">obesity</span> and associates with insulin resistance.</li>
+<li>Central resistin ↑ glucose-induced insulin secretion and β-cell mass → hyperinsulinemia and insulin resistance, letting the body adapt to <span class="k">obesity</span> while glucose stays normal in DM.</li>
+<li>Adipocyte-derived mediator of insulin resistance acting on liver, muscle and brain.</li>
+<li>Thiazolidinediones → ↓ resistin → ↓ insulin resistance.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 45-year-old obese man is found to have elevated fasting glucose and insulin levels, indicating insulin resistance. Research shows that chronic low-grade inflammation in adipose tissue contributes to this condition. A specific pro-inflammatory cytokine secreted by both adipocytes and macrophages interferes with insulin signaling. This substance reduces insulin sensitivity and plays a key role in the development of type 2 diabetes. Which of the following substances is responsible in this situation? <span class="src">AC80</span>
+        <div class="opts"><span>1. Adiponectin</span><span>2. Leptin</span><span>3. Resistin</span><span>4. Betatrophin</span><span>5. Glucagon</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 3</b> Resistin is the pro-inflammatory adipocyte product tied to insulin resistance (p29–30); adiponectin and betatrophin are not.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 12 of 16</span><span><b>Pages 31–33</b> · p. 15</span></div>
+  <h1>Resistin effects, adipokine levels and immune actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="09-adipokines-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="09-adipokines-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="09-adipokines-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Effects of resistin <small>p31</small></h2>
+<ul>
+<li>Inducers: genetics, inflammation (LPS, TNF-α, IL-6, IL-1β) and ischemia; thiazolidinediones inhibit it.</li>
+<li>In adipocytes ↑ SOCS-3, TNF-α and IL-6; in macrophages and endothelial cells ↑ VCAM-1, ICAM-1 and MCP-1 → atherosclerosis.</li>
+<li>In cardiomyocytes ↓ glucose uptake and ↓ contractility, with hypertrophy → <span class="k">heart failure</span>.</li>
+</ul>
+<h2>Adipokine levels and actions <small>p32</small></h2>
+<ul>
+<li>Circulating ranges: leptin 1–15 ng/ml, adiponectin 5–30 µg/ml, resistin 7–22 ng/ml.</li>
+<li>Resistin ↓ glucose uptake and insulin action in liver and ↑↑ insulin resistance in muscle.</li>
+<li>Adiponectin: ↑ <span class="k">insulin sensitivity</span>, ↓ free fatty acids, ↓ plasma glucose, ↓ atherogenesis.</li>
+</ul>
+<h2>Inflammatory effect <small>p33</small></h2>
+<ul>
+<li>Adiponectin is anti-inflammatory (↓ TNF and IL-6, ↑ IL-10 and IL-1RA).</li>
+<li>Leptin and resistin are <span class="k">pro-inflammatory</span>; resistin ↑ TNF, IL-1β, IL-6, IL-12 and NF-κB.</li>
+</ul>
+<div class="aid">
+<p>x.) not adiponectin, which is anti-inflammatory and insulin-sensitizing; resistin promotes inflammation and drives insulin resistance.</p>
+</div>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Glucagon is the counter regulatory hormone of insulin. Which is the counter regulatory hormone of resistin? <span class="src">AC70</span>
+        <div class="opts"><span>A. Leptin</span><span>B. Insulin</span><span>C. Epinephrine</span><span>D. Adiponectin</span><span>E. Glucocorticoid</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Adiponectin is the insulin-sensitizing, anti-inflammatory counterpart of resistin, which causes resistance and inflammation (p32–33).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 13 of 16</span><span><b>Pages 34–35</b> · p. 16</span></div>
+  <h1>Adipokines and the vessel wall; metabolic syndrome cycle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="09-adipokines-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="09-adipokines-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Leptin and adiponectin <small>p34</small></h2>
+<ul>
+<li>Leptin: hypertrophy of vascular smooth muscle cells, MMP-2 production, ↑ PAI-1 and <span class="k">cardiomyocyte apoptosis</span>.</li>
+<li>Adiponectin: suppresses smooth muscle proliferation and migration, ROS production, and cardiac apoptosis, oxidative stress and inflammation.</li>
+</ul>
+<h2>Resistin and visfatin <small>p34</small></h2>
+<ul>
+<li>Resistin affects endothelial function and smooth muscle migration → atherogenesis; ↑ endothelial permeability in acute coronary syndrome.</li>
+<li>Visfatin: proatherogenic (<span class="k">MCP-1</span> induction) and antiatherogenic (↑ eNOS).</li>
+</ul>
+<h2>Metabolic syndrome cycle <small>p35</small></h2>
+<ul>
+<li><span class="k">High resistin</span> joins leptin deficiency, leptin resistance and low adiponectin.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the pathogenesis of morbid obesity woman with atherosclerotic plaque <span class="src">AC71</span>
+        <div class="opts"><span>A. Adiponectin-induced plaque formation</span><span>B. Decreased insulin sensitivity in peripheral adipose tissue</span><span>C. Interference of endothelial function by abnormal orexin synthesis</span><span>D. Instability of kisspeptin regulation in central nervous system</span><span>E. Leptin resistance and increased cardiac fat deposition</span></div></li>
+      <li>คนที่เป็น metabolic syndrome จะมีฮอร์โมนอะไรมากเมื่อเทียบกับคนปกติ <span class="gloss">(Which hormone is higher in a person with metabolic syndrome than in a normal person?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. ANGPTL8</span><span>B. Insulin</span><span>C. Leptin</span><span>D. Adiponectin</span><span>E. Resistin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Leptin resistance with leptin's vascular effects (p34) fits; adiponectin is protective, so A is wrong. Cardiac fat deposition is not in the handout.</p>
+    <p><b>2. E</b> Metabolic syndrome shows high resistin (p35). Recall note: insulin is also raised (hyperinsulinemia, p40), so the single answer is doubtful.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 14 of 16</span><span><b>Pages 37–40</b> · p. 17</span></div>
+  <h1>Betatrophin (ANGPTL8) and triglycerides</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="09-adipokines-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="09-adipokines-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="09-adipokines-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="09-adipokines-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Identity and levels <small>p37, p39</small></h2>
+<ul>
+<li>Angiopoietin-like protein 8 (ANGPTL8), also named RIFL and lipasin.</li>
+<li>Made in adipose tissue and liver; induced by insulin, high-fat diet and cold.</li>
+<li>↑ in T2DM; correlates positively with BMI and waist-to-hip ratio; <span class="k">reduces adiponectin</span> secretion.</li>
+</ul>
+<h2>Effect on triglyceride <small>p38–39</small></h2>
+<ul>
+<li>Inhibits <span class="k">⟨lipoprotein lipase⟩</span> (LPL) activity → decreased fat uptake to adipocyte → ↑ serum TG.</li>
+<li>ANGPTL8 knockout (fed) → hypotriglyceridemia with ↑ LPL activity.</li>
+<li>Overexpression (fasting) → hypertriglyceridemia with ↓ LPL activity.</li>
+</ul>
+<h2>Effect on glucose <small>p37, p39–40</small></h2>
+<ul>
+<li>Glucose intolerance and insulin resistance → betatrophin → hyperinsulinemia to compensate.</li>
+<li>Thyroid hormone inhibits betatrophin.</li>
+<li>Metabolic syndrome cycle adds hyperinsulinemia and betatrophin overexpression.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the mechanism of betatrophin-induced hypertriglyceridemia? <span class="src">AC78</span>
+        <div class="opts"><span>A. Inhibition of hepatic lipase</span><span>B. Inhibition of lipoprotein lipase</span><span>C. Inhibition of insulin-induced lipogenesis</span><span>D. Activation of pancreatic lipase</span><span>E. Activation of hepatic lipoprotein synthesis</span></div></li>
+      <li>A mouse with an ANGPTL8 (betatrophin) gene mutation is studied. What is the most likely metabolic change observed? <span class="src">AC81</span>
+        <div class="opts"><span>A. low serum triglyceride</span><span>B. high serum triglyceride</span><span>C. Loss of NPY suppression</span><span>D. Decrease leptin secretion</span><span>E. Increased adiponectin level</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Betatrophin inhibits lipoprotein lipase, so fat is not cleared and serum TG rises (p38–39).</p>
+    <p><b>2. A</b> Loss of ANGPTL8 raises LPL activity and gives hypotriglyceridemia (p38).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 15 of 16</span><span><b>Pages 42–43</b> · p. 18</span></div>
+  <h1>Adipokines across the metabolic syndrome cycle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="09-adipokines-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="09-adipokines-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>The full cycle <small>p42</small></h2>
+<ul>
+<li>Central obesity with leptin deficiency, leptin resistance, <span class="k">low adiponectin</span> and high resistin → insulin resistance.</li>
+<li>Insulin resistance → hyperinsulinemia → <span class="k">betatrophin overexpression</span> → hypertriglyceridemia.</li>
+<li>Obesity → vascular dysfunction (endothelin, TGF) → hypertension.</li>
+<li>Other adipokines and inflammatory cytokines (angiotensin II, IL-1, TNF-α) also → hypertension.</li>
+</ul>
+<h2>Fat mass and adipokine effects <small>p43</small></h2>
+<ul>
+<li>More fat mass changes adipokines that act on appetite, atherogenesis, hepatic steatosis, insulin secretion and insulin sensitivity.</li>
+<li>Insulin sensitivity: ↑ by leptin, adiponectin, visfatin, omentin and neuregulin 4; ↓ by fetuin-A, resistin and lipocalin-2.</li>
+<li>Appetite: ↓ by leptin.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 30-year-old woman has been diagnosed with anorexia nervosa for 3 years. What is her adipokine level? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased leptin, decreased adiponectin, Increased betathropin</span><span>B. Increased leptin, increased adiponectin, Increased betathropin</span><span>C. Increased leptin, increased adiponectin, decreased betathropin</span><span>D. Decreased leptin, increased adiponectin, decreased betathropin</span><span>E. Decreased leptin, increased adiponectin, increased betathropin</span></div></li>
+      <li>A 50-year-old man is obese (BMI = 27.8 kg/m2) and has been living with poorly- controlled type II diabetes for 12 years. What is his adipokine level? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased leptin, increased adiponectin, increased betatrophin</span><span>B. Increased leptin, decreased adiponectin, Increased betatrophin</span><span>C. Increased leptin, increased adiponectin, decreased betatrophin</span><span>D. Decreased leptin, increased adiponectin, decreased betatrophin</span><span>E. Decreased leptin, increased adiponectin, increased betatrophin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Fat loss lowers leptin (p16), raises adiponectin (p22) and lowers betatrophin, which tracks BMI (p37). Recall note: option spelling 'betathropin' is the recalled one.</p>
+    <p><b>2. B</b> Obesity with T2DM: leptin high (resistance), adiponectin low, betatrophin raised (p37, p42).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Topic 16 of 16</span><span><b>Pages 45</b> · p. 19</span></div>
+  <h1>Adipokines and stroke</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="09-adipokines-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Stroke associations <small>p45</small></h2>
+<ul>
+<li>↑ risk: <span class="k">leptin and resistin</span>.</li>
+<li>↑ mortality: <span class="k">visfatin</span>.</li>
+<li>↓ risk (maybe): adiponectin and apelin.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two adipokines are listed with increased stroke risk? <span class="src">Check</span></li>
+      <li>Which adipokine is listed with increased stroke mortality? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Leptin and resistin (p45).</p>
+    <p><b>2.</b> Visfatin (p45).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Summary</span><span><b>Pages 3–17</b> · p. 20</span></div>
+  <h1>Summary: adipose tissue and leptin</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Adipose hormones <small>p3–9</small></h2>
+<ul>
+<li>Adipose tissue is the <span class="k">largest endocrine gland</span>; leptin is adipostatic, adiponectin anti-inflammatory and resistin insulin resistant.</li>
+<li>Metabolic syndrome: central obesity, hypertension, hypertriglyceridemia and insulin resistance.</li>
+</ul>
+<h2>Leptin <small>p10–17</small></h2>
+<ul>
+<li>The <span class="k">ob gene</span> product of white fat cells; its receptor LepRb is encoded by the db gene and signals through JAK and STAT.</li>
+<li>↓ appetite by inhibiting NPY and stimulating POMC; ↑ metabolic rate.</li>
+<li>Leptin rises with fat gain, falls with weight loss, and long-term gain gives <span class="k">leptin resistance</span>.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which gene encodes the leptin receptor, and which hypothalamic peptide does leptin inhibit? <span class="src">Check</span></li>
+      <li>Think: Why does a person who has lost weight feel hungry? <span class="src">Check</span></li>
+      <li>Think: How can TNF-α cause leptin resistance? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The db gene; NPY (p13–14).</p>
+    <p><b>2.</b> Body fat and leptin fall, so food intake exceeds energy expenditure (p16).</p>
+    <p><b>3.</b> TNF dephosphorylates FoxO1, which enters the nucleus and inhibits the LEPR promoter (p15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Adipokines · Summary</span><span><b>Pages 19–45</b> · p. 21</span></div>
+  <h1>Summary: adiponectin, resistin, betatrophin and the metabolic syndrome</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Adiponectin <small>p19–27</small></h2>
+<ul>
+<li><span class="k">Lower in obesity</span>, DM and CAD; AdipoR1 (muscle) and AdipoR2 (liver) act through AMPK, ↑ insulin sensitivity.</li>
+<li>↑ by thiazolidinediones, exercise, weight loss and omega-3; ↓ by saturated fat, fructose, salt, alcohol and coffee.</li>
+</ul>
+<h2>Resistin and betatrophin <small>p29–40</small></h2>
+<ul>
+<li>Resistin: pro-inflammatory, correlates with obesity, drives insulin resistance; ↓ by thiazolidinediones.</li>
+<li>Betatrophin inhibits <span class="k">⟨lipoprotein lipase⟩</span> → ↑ serum TG.</li>
+</ul>
+<h2>Metabolic syndrome cycle <small>p42</small></h2>
+<ul>
+<li>Leptin resistance, low adiponectin, high resistin, hyperinsulinemia and betatrophin overexpression surround obesity, hypertension and hypertriglyceridemia.</li>
+</ul>
+</div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme does betatrophin inhibit, and what happens to serum triglyceride? <span class="src">Check</span></li>
+      <li>Think: How do thiazolidinediones lessen insulin resistance through adipokines? <span class="src">Check</span></li>
+      <li>Think: An obese patient has hypertriglyceridemia. Which adipokine pattern fits? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Lipoprotein lipase; triglyceride rises (p38–39).</p>
+    <p><b>2.</b> They raise adiponectin (p22) and lower resistin (p30).</p>
+    <p><b>3.</b> Leptin resistance, low adiponectin, high resistin and betatrophin overexpression (p42).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

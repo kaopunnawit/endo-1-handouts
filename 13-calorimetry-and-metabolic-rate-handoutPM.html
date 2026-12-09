@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calorimetry and metabolic rate · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="endo">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050124 Endocrine System I · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Calorimetry and metabolic rate</h1>
+  <p class="meta">Sarocha Vivatvakin, M.D. · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 170369 Calorimetry Metabolic rate.pdf (31 pages, PDF page numbering used)</p>
+  <p class="meta">11 topics · 7 past-paper items from AC80–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/endo-1-handouts/13-calorimetry-and-metabolic-rate-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m5 0h1m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m2 0h7m-41 1h1m5 0h1m2 0h2m2 0h1m4 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m5 0h2m1 0h1m2 0h1m4 0h1m5 0h1m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h6m1 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m3 0h3m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h4m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m3 0h5m1 0h1m1 0h2m6 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h5m1 0h1m6 0h3m1 0h4m2 0h1m1 0h1m1 0h1m-35 1h1m5 0h3m2 0h2m1 0h1m1 0h2m1 0h1m3 0h2m2 0h2m2 0h1m1 0h1m2 0h4m-41 1h1m3 0h5m1 0h3m2 0h1m2 0h5m2 0h1m2 0h1m1 0h2m1 0h2m1 0h4m-39 1h1m2 0h2m2 0h1m3 0h1m2 0h2m1 0h2m1 0h2m2 0h4m1 0h1m3 0h2m2 0h2m-39 1h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h4m3 0h5m2 0h7m2 0h1m-38 1h2m2 0h2m2 0h1m1 0h2m5 0h1m5 0h2m7 0h1m5 0h2m-40 1h2m1 0h1m2 0h3m1 0h2m1 0h5m2 0h1m1 0h1m1 0h1m1 0h1m7 0h1m1 0h2m1 0h2m-38 1h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m4 0h2m-41 1h1m3 0h3m1 0h2m2 0h1m3 0h2m1 0h6m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-38 1h2m1 0h1m4 0h1m1 0h1m3 0h3m6 0h4m1 0h2m4 0h2m1 0h1m1 0h2m-41 1h4m1 0h2m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m4 0h1m2 0h1m3 0h1m2 0h5m-41 1h3m1 0h2m1 0h1m1 0h1m7 0h3m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-40 1h2m3 0h2m1 0h3m1 0h1m1 0h2m1 0h2m8 0h2m2 0h1m1 0h3m2 0h2m-39 1h2m4 0h2m8 0h2m1 0h1m3 0h1m3 0h2m3 0h2m2 0h1m1 0h2m-39 1h6m5 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m1 0h2m-39 1h4m2 0h5m2 0h3m1 0h2m1 0h1m2 0h4m2 0h1m2 0h3m2 0h3m-40 1h2m1 0h3m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h5m3 0h1m-35 1h1m1 0h2m2 0h1m1 0h1m5 0h4m1 0h2m5 0h1m5 0h1m1 0h1m-38 1h1m2 0h2m1 0h2m1 0h3m2 0h2m2 0h1m1 0h2m1 0h2m1 0h2m2 0h3m1 0h1m2 0h2m-40 1h1m2 0h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h2m1 0h1m-33 1h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m7 0h1m3 0h1m5 0h2m-39 1h4m2 0h2m4 0h1m4 0h1m1 0h2m2 0h1m2 0h1m2 0h1m2 0h2m4 0h1m-41 1h1m1 0h5m1 0h1m2 0h2m1 0h1m4 0h4m3 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m-39 1h2m1 0h1m1 0h2m1 0h3m2 0h1m1 0h5m1 0h1m2 0h2m1 0h1m2 0h2m2 0h1m-37 1h1m1 0h2m1 0h2m2 0h2m3 0h2m2 0h9m1 0h1m1 0h1m1 0h5m1 0h2m-32 1h1m2 0h2m2 0h1m4 0h2m2 0h1m3 0h1m2 0h2m3 0h1m1 0h3m-41 1h7m3 0h1m6 0h1m1 0h1m4 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m5 0h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h3m2 0h3m2 0h2m3 0h1m1 0h3m-41 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m2 0h2m1 0h1m4 0h3m2 0h5m3 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m5 0h2m1 0h2m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h3m3 0h1m2 0h1m1 0h2m1 0h1m4 0h1m3 0h1m3 0h1m1 0h3m-41 1h1m5 0h1m3 0h2m3 0h1m2 0h1m2 0h7m1 0h4m2 0h1m3 0h1m-40 1h7m1 0h3m1 0h2m4 0h5m4 0h3m2 0h1m2 0h3m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1ldzngPgna_jdark2sEQam2_ZnLq74qd3"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h2m5 0h2m4 0h1m2 0h1m2 0h7m-37 1h1m5 0h1m5 0h2m1 0h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h5m1 0h2m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m7 0h2m1 0h2m2 0h2m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m4 0h2m2 0h1m2 0h1m1 0h1m-37 1h2m2 0h2m3 0h3m1 0h2m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h2m3 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m-34 1h1m1 0h1m2 0h2m2 0h2m1 0h2m7 0h1m1 0h2m4 0h2m-34 1h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-34 1h2m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h5m1 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m1 0h4m1 0h1m2 0h2m1 0h1m-36 1h1m3 0h1m3 0h5m2 0h2m1 0h2m2 0h2m1 0h3m2 0h3m2 0h1m-36 1h1m2 0h3m1 0h1m1 0h5m2 0h1m1 0h2m3 0h1m5 0h2m-30 1h1m1 0h1m2 0h1m1 0h5m6 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h2m-36 1h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m2 0h2m1 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h3m2 0h2m1 0h2m2 0h4m-34 1h4m2 0h1m2 0h1m5 0h2m3 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m1 0h2m5 0h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m5 0h1m-36 1h2m3 0h3m1 0h1m1 0h4m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h3m2 0h3m7 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-31 1h1m4 0h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h3m1 0h1m2 0h1m-37 1h9m2 0h1m2 0h1m1 0h1m1 0h8m1 0h1m1 0h1m2 0h1m3 0h1m-35 1h2m5 0h1m2 0h2m1 0h2m5 0h2m3 0h1m1 0h1m3 0h1m-34 1h2m4 0h3m1 0h2m2 0h1m4 0h2m3 0h1m3 0h6m1 0h1m-28 1h1m3 0h1m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-37 1h7m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h2m7 0h1m1 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m3 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h1m2 0h6m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>All Endo I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Metabolism, metabolic rate and substrates</td><td>4–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Hormonal balance of fat, glycogen and protein stores</td><td>6–6</td><td>3</td></tr>
+    <tr><td>3</td><td>Energy balance: input, output and where energy goes</td><td>8–9</td><td>4</td></tr>
+    <tr><td>4</td><td>The calorie and the Calorie</td><td>10–10</td><td>5</td></tr>
+    <tr><td>5</td><td>Two ways to measure whole-body metabolic rate</td><td>12–14</td><td>6</td></tr>
+    <tr><td>6</td><td>Indirect calorimetry: measuring oxygen use</td><td>15–17</td><td>7</td></tr>
+    <tr><td>7</td><td>Respiratory exchange ratio and substrate use</td><td>19–20</td><td>8</td></tr>
+    <tr><td>8</td><td>Physical activity, food and hormones as factors</td><td>22–23</td><td>9</td></tr>
+    <tr><td>9</td><td>Age, sex and other factors</td><td>24–24</td><td>10</td></tr>
+    <tr><td>10</td><td>Components of total energy expenditure</td><td>26–27</td><td>11</td></tr>
+    <tr><td>11</td><td>Measurement conditions and take-home message</td><td>28–29</td><td>12</td></tr>
+    <tr><td></td><td>Summary 1 of 2: Energy balance and calorimetry</td><td>4–17</td><td>13</td></tr>
+    <tr><td></td><td>Summary 2 of 2: Exchange ratio, influences and expenditure</td><td>19–29</td><td>14</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 1 of 11</span><span><b>Pages 4–5</b> · p. 2</span></div>
+  <h1>Metabolism, metabolic rate and substrates</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definitions <small>p4</small></h2>
+      <ul>
+        <li>Metabolism: the <span class="k">sum of all chemical reactions</span> in all the cells of the body.</li>
+        <li><span class="k">{catabolism}</span> breaks large molecules into smaller ones.</li>
+        <li><span class="k">{anabolism}</span> synthesizes large molecules from smaller ones.</li>
+        <li>Metabolic rate: the <span class="k">heat liberated</span> during the chemical reactions per unit of time.</li>
+      </ul>
+      <h2>Substrates and energy use <small>p5</small></h2>
+      <ul>
+        <li>Glucose, glycogen, acetyl-CoA, deaminated amino acids and other substrates are oxidized to CO<sub>2</sub> + H<sub>2</sub>O and supply ATP.</li>
+        <li>Glucose also supplies ATP <span class="k">anaerobically</span>, with lactic acid ⇄ pyruvic acid.</li>
+        <li>ATP energy runs synthesis and growth, muscular contraction, glandular secretion, nerve conduction and active absorption.</li>
+        <li><span class="k">Phosphocreatine</span> ⇄ creatine + PO<sub>4</sub> sits beside the ATP ⇄ AMP exchange.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which term means breaking large molecules into smaller ones, and which means synthesizing large molecules from smaller ones? <span class="src">Check</span></li>
+      <li>How is metabolic rate defined? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Catabolism breaks large molecules into smaller ones; anabolism synthesizes large molecules from smaller ones.</p>
+    <p><b>2.</b> The amount of heat liberated during the chemical reactions per unit of time.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 2 of 11</span><span><b>Pages 6–6</b> · p. 3</span></div>
+  <h1>Hormonal balance of fat, glycogen and protein stores</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stores and their hormones <small>p6</small></h2>
+      <ul>
+        <li>Insulin ↑ drives <span class="k">{lipogenesis}</span>, {glycogenesis} and {protein synthesis}.</li>
+        <li>Epinephrine ↑ drives {lipolysis} and {glycogenolysis}.</li>
+        <li>Glucagon, cortisol and epinephrine ↑ drive <span class="k">{proteolysis}</span>.</li>
+      </ul>
+      <h2>When a store is out of balance <small>p6</small></h2>
+      <ul>
+        <li>Excess adipose storage → <span class="k">metabolic syndrome</span>, insulin resistance and ↑ cardiovascular risk.</li>
+        <li>Excess protein breakdown → ↑ disease morbidity and mortality.</li>
+        <li>Glycogen storage or degradation diseases → risk of <span class="k">hypoglycemia</span> and muscle weakness.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which hormone ↑ drives lipogenesis, glycogenesis and protein synthesis? <span class="src">Check</span></li>
+      <li>Name the three stores whose imbalance is drawn, and one consequence of excess adipose storage. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Insulin.</p>
+    <p><b>2.</b> Adipose fat, glycogen (carbohydrate) and protein; excess adipose storage → metabolic syndrome, insulin resistance, ↑ cardiovascular risk.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 3 of 11</span><span><b>Pages 8–9</b> · p. 4</span></div>
+  <h1>Energy balance: input, output and where energy goes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Input equals output <small>p8</small></h2>
+      <ul>
+        <li>The <span class="k">first law of thermodynamics</span>: the total amount of energy in the universe is constant, so energy input = energy output.</li>
+        <li>Input is food: fats, carbohydrates and proteins.</li>
+        <li>Output is heat plus work.</li>
+        <li>Heat: waste heat and <span class="k">cold-induced thermogenesis</span>.</li>
+        <li>Work: transport work (across membrane), mechanical work (movement) and chemical work.</li>
+        <li>Chemical work: synthesis for growth and maintenance, and energy storage in <span class="k">high-energy phosphate bonds</span> (ATP, phosphocreatine) or chemical bonds (glycogen, fat).</li>
+      </ul>
+      <h2>Where the output goes <small>p9</small></h2>
+      <ul>
+        <li>Mechanical work → muscle contraction, movement of cells, organelles and appendages.</li>
+        <li>Synthetic reactions → creation of essential functional molecules.</li>
+        <li>Membrane transport → minerals, organic anions/cations and amino acids.</li>
+        <li>Signal generation and conduction → electrical, chemical and mechanical signals.</li>
+        <li>Heat production → temperature regulation and <span class="k">inefficient chemical reactions</span>.</li>
+        <li>Detoxification and degradation → <span class="k">urea formation</span>, conjugation, oxidation and reduction.</li>
+        <li>Fuel storage and growth are added to the output.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What must energy input equal, and what two forms does energy output take? <span class="src">Check</span></li>
+      <li>Name two of the six outputs on which energy is spent. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Energy output, which takes the forms of heat and work.</p>
+    <p><b>2.</b> Any two of: mechanical work, synthetic reactions, membrane transport, signal generation and conduction, heat production, detoxification and degradation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 4 of 11</span><span><b>Pages 10–10</b> · p. 5</span></div>
+  <h1>The calorie and the Calorie</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Units of heat energy <small>p10</small></h2>
+      <ul>
+        <li>calorie (cal, small “c”): the heat energy needed to raise the temperature of <span class="k">1 g of water</span> by 1 °C; too small for energy in the body.</li>
+        <li>Synonyms of cal: gram calorie, small calorie, standard calorie.</li>
+        <li>Calorie (Cal, capital “C”): synonym <span class="k">kilocalorie</span> (kcal), equal to <span class="k">1,000 cal</span>.</li>
+        <li>Cal is commonly used in physiology and medicine.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A food provides 2.5 Cal. How many cal is that? <span class="src">Check</span></li>
+      <li>Which unit is written with a capital C, and what is its synonym? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 2,500 cal, because 1 Cal (kcal) equals 1,000 cal and 2.5 × 1,000 = 2,500.</p>
+    <p><b>2.</b> Calorie (Cal); its synonym is kilocalorie (kcal).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 5 of 11</span><span><b>Pages 12–14</b> · p. 6</span></div>
+  <h1>Two ways to measure whole-body metabolic rate</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Balance equation and two methods <small>p12–13</small></h2>
+      <ul>
+        <li>Energy input (energy consumption): food + O<sub>2</sub>.</li>
+        <li>Energy output (energy production): CO<sub>2</sub> + water + heat + work.</li>
+        <li><span class="k">Indirect calorimetry</span>: analyzing metabolic processes, through O<sub>2</sub> and CO<sub>2</sub>.</li>
+        <li><span class="k">Direct calorimetry</span>: direct measurement of the heat the whole body produces.</li>
+      </ul>
+      <h2>Heat-measuring chamber <small>p14</small></h2>
+      <ul>
+        <li>The Atwater and Benedict calorimeter (1905) measures total body heat production.</li>
+        <li>It is a <span class="k">thermally sealed chamber</span> (closed circuit).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the principle of direct calorimetry? <span class="src">AC80</span>
+        <div class="opts"><span>1. Measurement of glucose utilization after diets</span><span>2. Energy equivalent of oxygen consumption</span><span>3. Measurement of carbon dioxide from lactate buffered by bicarbonate</span><span>4. Energy equivalent of caloric transformation of glucose</span><span>5. Measurement of heat production in the room</span></div></li>
+      <li>Which two gases are analyzed in indirect calorimetry? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 5</b> Direct calorimetry measures total body heat production in a thermally sealed chamber; the O<sub>2</sub>, CO<sub>2</sub> and fuel-based options describe indirect methods.</p>
+    <p><b>2.</b> O<sub>2</sub> consumed and CO<sub>2</sub> produced.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 6 of 11</span><span><b>Pages 15–17</b> · p. 7</span></div>
+  <h1>Indirect calorimetry: measuring oxygen use</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Why oxygen is measured <small>p15</small></h2>
+      <ul>
+        <li>Oxygen metabolized with a nutrient → energy released.</li>
+        <li>Glucose: \(\ce{C6H12O6 + 6 O2 + ADP + Pi -> 6 CO2 + 6 H2O + ATP + Heat}\)</li>
+        <li>Energy per liter of O<sub>2</sub>: glucose 5.01 kcal, fat 4.70 kcal, protein 4.60 kcal.</li>
+        <li>Mixed diet: <span class="k">4.825</span> kcal per liter of O<sub>2</sub>.</li>
+        <li>The <span class="k">energy equivalent</span> of O<sub>2</sub> converts O<sub>2</sub> consumed into metabolic rate:</li>
+        <li>\[\text{Metabolic rate (kcal/day)} = \text{O}_2\text{ consumed (L/day)} \times \text{kcal per L of O}_2\]</li>
+      </ul>
+      <h2>Gas-measuring apparatus <small>p16–17</small></h2>
+      <ul>
+        <li>The <span class="k">Benedict–Roth spirometer</span> (1922) is a closed circuit: the subject breathes from an oxygen bell sealed by water through inhalation and exhalation tubes.</li>
+        <li>A <span class="k">CO<sub>2</sub> absorber</span> sits in the circuit, and a rotating drum records volume against time.</li>
+        <li>Portable automated gas analysis systems (Cosmed K5, Cortex MetaMax 3B) use a mask, sampling line, and O<sub>2</sub> and CO<sub>2</sub> analyzers.</li>
+        <li>They run as a dynamic mixing chamber or <span class="k">breath by breath</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A resting man on a mixed diet consumes 250 mL of O<sub>2</sub> per minute. Estimate his metabolic rate in kcal/day. <span class="src">Check</span></li>
+      <li>Per liter of O<sub>2</sub>, which fuel releases the most energy, and which the least? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 0.25 L/min × 1,440 min = 360 L O<sub>2</sub>/day; 360 × 4.825 ≈ 1,737 kcal/day.</p>
+    <p><b>2.</b> Glucose releases the most (5.01 kcal/L); protein the least (4.60), with fat at 4.70.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 7 of 11</span><span><b>Pages 19–20</b> · p. 8</span></div>
+  <h1>Respiratory exchange ratio and substrate use</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>RER and RQ <small>p19</small></h2>
+      <ul>
+        <li>\(\text{RER} = \dfrac{V_{\text{CO}_2}}{V_{\text{O}_2}} = \dfrac{\text{CO}_2\text{ production}}{\text{O}_2\text{ consumption}}\)</li>
+        <li>Measured at tissue level, it is the <span class="k">respiratory quotient</span> (RQ).</li>
+        <li>It indicates the composition of substrate use, meaning which <span class="k">macronutrients</span> are being metabolized.</li>
+      </ul>
+      <h2>Quotient for each fuel <small>p19</small></h2>
+      <ul>
+        <li>Pure carbohydrate: \(\ce{C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O}\), so \(\text{RQ} = 6/6 = \)<span class="k">1.0</span>; ↑ R.</li>
+        <li>Pure protein: \(\ce{C72H112N18O22S + 77 O2 -> 63 CO2 + 38 H2O + SO3 + 9 CO(NH2)2}\), so \(\text{RQ} = 63/77 = 0.818\); ≈ normal R.</li>
+        <li>Pure fat: \(\ce{C16H32O2 + 23 O2 -> 16 CO2 + 16 H2O}\), so \(\text{RQ} = 16/23 = 0.696\) ≈ <span class="k">0.7</span>; ↓ R.</li>
+        <li>Mixed diet: about 0.82, the baseline.</li>
+      </ul>
+      <h2>Clinical uses <small>p20</small></h2>
+      <ul>
+        <li>Assessment of substrate utilization and nutritional assessment in ICU patients.</li>
+        <li><span class="k">Cardiopulmonary Exercise Testing</span> (CPET) uses it to find the anaerobic threshold (AT) and <span class="k">maximal effort</span> (RER above 1.1).</li>
+        <li>Anaerobic glucose use: \(\ce{C6H12O6 -> 2 C3H6O3 + 2 ATP}\) (lactate).</li>
+        <li>Then excess lactate is buffered by bicarbonate → additional CO<sub>2</sub>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The patient consumes a ketogenic diet (high fat and low carbohydrate). When asked about RER values during CPET (Cardiopulmonary Exercise Testing), which of the following is correct for: • Resting state • After maximum exercise <span class="src">AC80</span>
+        <div class="opts"><span>1. 0.7, 1.1</span><span>2. 0.85, 1.1</span><span>3. 0.85, 1.0</span><span>4. 0.85, 1.1</span><span>5. 0.7, 1.0</span></div></li>
+      <li>The patient consumes a high carbohydrate diet. When asked about RER values during CPET (Cardiopulmonary Exercise Testing), which of the following is correct for: • Resting state • After maximum exercise <span class="src">AC81</span>
+        <div class="opts"><span>A. 0.7, 1.1</span><span>B. 1.0, 1.1</span><span>C. 0.7, 1.0</span><span>D. 0.85, 1.1</span><span>E. 0.85, 1.0</span></div></li>
+      <li>After 48 hours of fasting, which of the following metabolic changes is most likely to occur? <span class="src">AC81</span>
+        <div class="opts"><span>A. Decreased RER, increased ketone production</span><span>B. Decreased respiratory exchange ratio, increased glycogen breakdown</span><span>C. Increased respiratory exchange ratio, high carb as source of energy</span><span>D. Increased insulin secretion and increased hepatic glycogen synthesis</span><span>E. Increased malonyl-CoA concentration and decreased fatty acid oxidation</span></div></li>
+      <li>A 20-year-old man undergoes indirect calorimetry. His measured VCO₂ is 180 mL/min, VO₂ is 240 mL/min, and estimated energy expenditure is 1611 kcal/day. Which of the following statements is correct? <span class="src">AC81</span>
+        <div class="opts"><span>A. Using fat as a main energy source</span><span>B. Activity เป็นแบบ steady <span class="gloss">(activity is steady)</span></span><span>C. EE is incorrect</span><span>D. The measured energy expenditure is incompatible with the VO₂ and VCO₂ values</span><span>E. Anaerobic metabolism is the major source of ATP production</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Fat gives RER 0.7 at rest; maximal effort is RER above 1.1. Recall note: options 2 and 4 are printed identically.</p>
+    <p><b>2. B</b> Carbohydrate gives RER 1.0 at rest; maximal effort is RER above 1.1. Fat-like 0.7 would suit the ketogenic diet.</p>
+    <p><b>3. A</b> Fasting shifts fuel to fat, so RER falls toward 0.7; ketone production rises (not in the handout).</p>
+    <p><b>4. A</b> RER = 180/240 = 0.75, nearest fat (0.7). 345.6 L O<sub>2</sub>/day × 4.6–5.0 kcal/L ≈ 1,590–1,730 fits 1,611, so D fails.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 8 of 11</span><span><b>Pages 22–23</b> · p. 9</span></div>
+  <h1>Physical activity, food and hormones as factors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Activity and food <small>p22</small></h2>
+      <ul>
+        <li>Energy use per hour rises with activity: sleeping 65 Cal, sitting at rest 100, running (5.3 miles per hour) 570, and <span class="k">walking up stairs rapidly</span> 1,100.</li>
+        <li><span class="k">Diet-induced thermogenesis</span> (DIT, thermic effect of food, TEF, specific dynamic action, SDA) is the energetic cost of digestion, absorption and assimilation.</li>
+        <li>After a meal, metabolic rate climbs from baseline to a peak, then falls back over time.</li>
+      </ul>
+      <h2>Hormones <small>p23</small></h2>
+      <ul>
+        <li><span class="k">Thyroid hormones</span>, catecholamines (epinephrine, norepinephrine), male sex hormone (testosterone) and growth hormone all affect it.</li>
+        <li><span class="k">Hypothyroid</span> → BMR below normal, down to −45% with no thyroid hormone secretion.</li>
+        <li>Hyperthyroid → BMR above normal.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following MOST likely affects metabolic rate in healthy adults? <span class="src">AC80</span>
+        <div class="opts"><span>1. Thyroid hormones</span><span>2. Diet-induced thermogenesis</span><span>3. Body weight : body surface area ratio</span><span>4. Amount of lean muscle mass</span><span>5. Emotional state</span></div></li>
+      <li>Which of the following conditions is most likely to decrease BMR <span class="src">AC81</span>
+        <div class="opts"><span>A. hypothyroidnism</span><span>B. anxiety</span><span>C. exercise</span><span>D. shortly after meal</span><span>E. exposure to low temperature environment</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 1</b> Long key: thyroid hormones, main BMR regulator (not in the handout). Recall note: the short key says 3; slides rank no option; answer uncertain.</p>
+    <p><b>2. A</b> Hypothyroidism lowers BMR; anxiety, exercise, a recent meal and cold all raise metabolic rate.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 9 of 11</span><span><b>Pages 24–24</b> · p. 10</span></div>
+  <h1>Age, sex and other factors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Age and sex <small>p24</small></h2>
+      <ul>
+        <li>Basal metabolism per m² falls with age, and males run above females; <span class="k">lean muscle mass</span> is the factor listed.</li>
+      </ul>
+      <h2>Other factors <small>p24</small></h2>
+      <ul>
+        <li>Height, weight and body surface area, genetics and emotional state also matter.</li>
+        <li>Environmental temperature acts in a U-shape: below body temperature (BT), <span class="k">shivering</span> produces heat; above BT, metabolism accelerates.</li>
+        <li>Acute versus chronic exposure and adaptation modify the response.</li>
+        <li>Fever → <span class="k">10–12.5%</span> per 1 °C.</li>
+        <li>Lactation and pregnancy ↑; malnutrition and starvation ↓.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How does environmental temperature below and above body temperature affect metabolic rate? <span class="src">Check</span></li>
+      <li>Name two states that raise metabolic rate and two that lower it. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> It is U-shaped: below body temperature shivering produces heat, above it metabolism accelerates.</p>
+    <p><b>2.</b> Raise: lactation, pregnancy (also fever). Lower: malnutrition, starvation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 10 of 11</span><span><b>Pages 26–27</b> · p. 11</span></div>
+  <h1>Components of total energy expenditure</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Total energy expenditure <small>p26</small></h2>
+      <ul>
+        <li>\[\text{TEE} = \text{AEE} + \text{DIT} + \text{REE}\]</li>
+        <li>TEE (total energy expenditure): the total amount of energy humans need to function.</li>
+        <li>AEE (physical activity-related energy expenditure; exercise and nonexercise physical activity thermogenesis): <span class="k">32%</span>.</li>
+        <li>DIT (diet-induced thermogenesis, thermic effect of feeding, TEF): <span class="k">8%</span>.</li>
+        <li>REE (resting energy expenditure, resting metabolic rate, RMR): <span class="k">60%</span>.</li>
+      </ul>
+      <h2>Basal versus resting <small>p27</small></h2>
+      <ul>
+        <li>Basal energy expenditure (BEE) = basal metabolic rate (BMR) = the <span class="k">minimum energy expenditure</span> for the body to exist.</li>
+        <li>REE = RMR = resting metabolism, <span class="k">50–70%</span> of total EE, measured awake and in a thermoneutral state.</li>
+        <li>\(\text{BMR} \le \text{REE}\)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A person has a TEE of 2,500 kcal/day, split AEE 32%, DIT 8% and REE 60%. Find each component in kcal/day. <span class="src">Check</span></li>
+      <li>Which is smaller or equal, BMR or REE? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> AEE 0.32 × 2,500 = 800; DIT 0.08 × 2,500 = 200; REE 0.60 × 2,500 = 1,500 kcal/day (sum 2,500).</p>
+    <p><b>2.</b> BMR ≤ REE: BMR is the minimum expenditure, while REE is measured awake in a thermoneutral state.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Topic 11 of 11</span><span><b>Pages 28–29</b> · p. 12</span></div>
+  <h1>Measurement conditions and take-home message</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="13-calorimetry-and-metabolic-rate-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Preparing for a BMR, RMR or REE test <small>p28</small></h2>
+      <ul>
+        <li>Fast from food (excluding water) for 5 hr, ideally 8–12 hr.</li>
+        <li>Abstain from alcohol and nicotine (including smoking) for 2 hr.</li>
+        <li>Abstain from caffeine for <span class="k">4</span> hr.</li>
+        <li>Abstain from moderate exercise for 2 hr and strenuous exercise for <span class="k">14</span> hr.</li>
+        <li>Get a restful sleep the night before; eliminate all mental and physical excitement.</li>
+        <li>Rest at least 10–20 min before measurement.</li>
+        <li>Measure in a comfortable temperature, 68–77 °F (<span class="k">20–25</span> °C).</li>
+        <li>No physical activity during the test (but awake).</li>
+      </ul>
+      <h2>Take-home message <small>p29</small></h2>
+      <ul>
+        <li>Energy balance: energy input = energy output, so food + O<sub>2</sub> = CO<sub>2</sub> + water + heat + work.</li>
+        <li><span class="k">Direct calorimetry</span> measures total body heat production directly.</li>
+        <li>Indirect calorimetry measures O<sub>2</sub> consumption and uses the <span class="k">energy equivalent</span> of O<sub>2</sub>.</li>
+        <li>RER (equal to RQ) = CO<sub>2</sub> production / O<sub>2</sub> consumption, normal <span class="k">0.8</span>.</li>
+        <li>The lecture closes on the factors affecting metabolic rate and on BMR versus REE.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A subject exercised moderately 1 hour ago and drank coffee 3 hours ago. Which two preparation rules does this break? <span class="src">Check</span></li>
+      <li>In what temperature range should BMR be measured? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Moderate exercise needs 2 hr of abstention and caffeine needs 4 hr; both fall short.</p>
+    <p><b>2.</b> A comfortable 68–77 °F (20–25 °C).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Summary 1 of 2</span><span><b>Pages 4–17</b> · p. 13</span></div>
+  <h1>Energy balance and calorimetry</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Definitions and energy balance <small>p4–10</small></h2>
+      <ul>
+        <li>Metabolic rate is the heat liberated by the body’s chemical reactions per unit of time.</li>
+        <li>Energy input (food) = energy output (heat plus work), by the first law of thermodynamics.</li>
+        <li>1 Cal = 1 kcal = <span class="k">1,000 cal</span>.</li>
+      </ul>
+      <h2>Measuring metabolic rate <small>p12–17</small></h2>
+      <ul>
+        <li><span class="k">Direct calorimetry</span> measures body heat, while indirect calorimetry measures O<sub>2</sub> use.</li>
+        <li>Energy equivalent of O<sub>2</sub>: glucose 5.01, fat 4.70, protein 4.60 and mixed diet <span class="k">4.825</span> kcal/L.</li>
+        <li>\(\text{Metabolic rate (kcal/day)} = \text{O}_2\text{ (L/day)} \times \text{kcal per L}\)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: A person uses 300 L of O<sub>2</sub> per day on a mixed diet. Estimate the metabolic rate. <span class="src">Check</span></li>
+      <li>Think: Why can measuring O<sub>2</sub> consumption estimate heat production? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 300 L/day × 4.825 kcal/L ≈ 1,448 kcal/day.</p>
+    <p><b>2.</b> O<sub>2</sub> metabolized with each nutrient releases a known energy per liter, so O<sub>2</sub> use converts to energy output.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Calorimetry and metabolic rate · Summary 2 of 2</span><span><b>Pages 19–29</b> · p. 14</span></div>
+  <h1>Exchange ratio, influences and expenditure</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>RER <small>p19–20</small></h2>
+      <ul>
+        <li>RER = CO<sub>2</sub> produced / O<sub>2</sub> consumed; carbohydrate <span class="k">1.0</span>, protein about 0.8, fat <span class="k">0.7</span>, mixed diet about 0.82.</li>
+        <li>RER above 1.1 marks maximal effort in exercise testing.</li>
+      </ul>
+      <h2>Influences on metabolic rate <small>p22–24</small></h2>
+      <ul>
+        <li><span class="k">Thyroid hormones</span>, catecholamines, testosterone, growth hormone, activity, food, age, sex, temperature and fever all matter.</li>
+        <li>Fever → 10–12.5% per 1 °C; starvation and malnutrition ↓.</li>
+      </ul>
+      <h2>Energy expenditure components <small>p26–29</small></h2>
+      <ul>
+        <li>\(\text{TEE} = \text{AEE} + \text{DIT} + \text{REE}\), with REE about 60% of TEE.</li>
+        <li>BMR is the <span class="k">minimum</span> expenditure, and BMR ≤ REE.</li>
+        <li>BMR tests need fasting, no caffeine for 4 hr, and a comfortable temperature of 20–25 °C.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: VCO₂ is 200 mL/min and VO₂ is 250 mL/min. Find the RER and the likely fuel. <span class="src">Check</span></li>
+      <li>Quiz: By about how much does metabolic rate rise at a fever of 2 °C above normal? <span class="src">Check</span></li>
+      <li>Think: Why does burning fat give a low RER? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> RER = 200/250 = 0.8, matching protein and the normal mixed-diet baseline.</p>
+    <p><b>2.</b> About 20–25%, since fever raises it 10–12.5% per 1 °C.</p>
+    <p><b>3.</b> Fat oxidation uses 23 O<sub>2</sub> per 16 CO<sub>2</sub> (0.696), so little CO<sub>2</sub> comes out per O<sub>2</sub> used.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>
